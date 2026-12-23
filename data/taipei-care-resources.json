@@ -1,0 +1,480 @@
+{
+  "meta": {
+    "title": "臺北市照顧資源資料（iSupport V3）",
+    "description": "失智症照顧者在臺北市可以申請的照顧資源與補助。每項資源依照顧者的思考順序分 7 段欄位；每個數字、資格、電話都對應 sources 裡的來源編號。蒐集過程與網站清單見 taipei-care-resources-sources.md。",
+    "region": "臺北市",
+    "schema_version": "0.2-draft",
+    "collected_at": "2026-10-31",
+    "collection_method": "AI 整理",
+    "review_status": "未經研究者審核",
+    "source_rule": "數字與資格只取政府網站、法規資料庫或政府開放資料；新聞與民間網站只當線索，不寫進欄位。",
+    "null_rule": "官方來源沒寫的欄位填 null，並在同層的 note 欄寫原因。不推測。null 只是資料狀態，前台不顯示「未確認」；逐項判定放、替代、待查或不放，見 taipei-care-resources-review.md（2026-11-01 使用者決定）。",
+    "units_file": "taipei-dementia-units.json",
+    "action_levels": {
+      "A": "直接辦理：有正式線上申請、預約或進度查詢入口",
+      "B": "聯絡辦理：由電話、臨櫃或特定窗口受理",
+      "C": "轉介辦理：由照管專員、個案管理員、醫院或其他專業角色轉介",
+      "D": "事前準備：尚不能送件，可以先整理必要資訊",
+      "E": "僅供參考：看完沒有明確行動，不放在主要流程"
+    },
+    "action_resources_rule": "action_resources 是情境頁用的欄位。primary_action_url 只放可直接辦理、預約或查詢的深層連結；沒有線上入口時填 null，改用 contact_role、contact_phone。PDF 與法規放來源欄位。值為 null 的欄位前台不顯示。 card_summary 到 detail_source_ids 是情境頁的服務安排欄位（2026-11-02 加入）。正式版前台只顯示 researcher_approved 為 true 的資源。",
+    "stages": [
+      { "key": "need_ids", "stage": 1, "label": "我現在需要什麼幫助" },
+      { "key": "what_you_get", "stage": 2, "label": "有哪些資源、能拿到什麼" },
+      { "key": "eligibility", "stage": 3, "label": "我符合嗎" },
+      { "key": "services", "stage": 4, "label": "可以申請哪些服務" },
+      { "key": "steps[].prepare / steps[].duration", "stage": 5, "label": "要準備什麼、要多久" },
+      { "key": "steps[].channels", "stage": 6, "label": "正式申請" },
+      { "key": "steps[].after_submit", "stage": 7, "label": "我的申請：去哪裡查進度、誰會聯絡我" }
+    ],
+    "share_note": "分享懶人包（給家人或負責執行的家人）由 eligibility、steps[].prepare、steps[].channels、sources 組成，不另外存資料。"
+  },
+
+  "needs": [
+    { "id": "manpower", "label": "有人來幫忙照顧", "note": "草稿分類，待研究者確認" },
+    { "id": "money", "label": "錢：補助、津貼", "note": "草稿分類，待研究者確認" },
+    { "id": "respite", "label": "照顧者想休息", "note": "草稿分類，待研究者確認" },
+    { "id": "equipment", "label": "輔具、居家環境改善", "note": "草稿分類，待研究者確認" },
+    { "id": "transport", "label": "就醫、復健的交通", "note": "草稿分類，待研究者確認" },
+    { "id": "diagnosis", "label": "家人剛確診或疑似失智，想知道去哪裡問", "note": "草稿分類，待研究者確認" }
+  ],
+
+  "life_situations": [
+    {
+      "id": "daytime_no_carer",
+      "question": "白天沒有人能照顧長輩，可以怎麼安排？",
+      "care_stage": "確診後照顧安排",
+      "resource_ids": ["home_care", "day_care", "family_care"],
+      "next_action_ids": ["ltc_apply", "ltc_progress"]
+    }
+  ],
+
+  "action_resources": [
+    {
+      "id": "home_care",
+      "title": "有人到家幫忙",
+      "life_situations": ["daytime_no_carer"],
+      "care_stage": "確診後照顧安排",
+      "problem_solved": "長輩在家時，有人到家協助洗澡、吃飯等日常照顧。",
+      "service_type": "居家服務",
+      "service_summary": "照顧服務員到家協助身體清潔、餵食、備餐、沐浴和洗頭，也能陪同外出或就醫。",
+      "card_summary": "長輩留在家裡，照顧服務員依照顧計畫到家協助。",
+      "place": "長輩自己的家。",
+      "schedule": "依照顧計畫按項目安排，例如協助沐浴、備餐、陪同就醫。陪伴服務以 30 分鐘為一個單位。",
+      "help_items": ["身體清潔、協助沐浴和洗頭", "餵食、備餐", "陪同外出或就醫"],
+      "to_arrange": ["居家服務按項目和時段排進照顧計畫。白天其他時間的照顧，由個案管理員和你一起規劃。", "家裡聘外籍看護、家庭幫傭或中階技術家庭看護時，不能使用居家服務。"],
+      "transport": "在家接受服務。",
+      "matching_note": "個案管理員依照顧計畫，連結居家服務單位。",
+      "detail_source_ids": ["s_1966_care", "s_law_t4", "s_law"],
+      "suitable_for": "長輩留在家裡，需要有人協助身體或日常照顧。",
+      "how_it_runs": "依照顧計畫，按服務項目到家。陪伴服務以 30 分鐘為一個單位。",
+      "eligibility": "長照評估達第 2 級以上。",
+      "limitations": ["家裡聘外籍看護、家庭幫傭或中階技術家庭看護時，不能使用居家服務。"],
+      "region": "臺北市",
+      "application_required": true,
+      "application_method": "先提出長照申請，到府評估後由個案管理員連結服務。",
+      "action_level": ["A", "C"],
+      "primary_action_label": "線上提出申請",
+      "primary_action_url": "https://ltc.health.gov.taipei/tplcPublic/front/applyNormal",
+      "contact_role": "個案管理員",
+      "contact_name": null,
+      "contact_phone": "1966",
+      "prepare_before_contact": ["申請表的服務種類勾選「居家服務」", "申請表的主要問題及需求（選填）可以寫：白天沒有人照顧長輩"],
+      "what_happens_next": "評估後，個案管理員和家屬討論照顧計畫，再連結提供服務的單位。",
+      "provider_matching_method": "個案管理員依照顧計畫連結長照特約單位。",
+      "unit_price": { "basis": "依項目計價，各等級相同（附表四）", "items": [ { "code": "BA07", "name": "協助沐浴及洗頭", "unit": "次", "price": 325 }, { "code": "BA05", "name": "餐食照顧（備餐）", "unit": "次", "price": 310 }, { "code": "BA14", "name": "陪同就醫", "unit": "次（1.5 小時內）", "price": 685 }, { "code": "BA20", "name": "陪伴服務", "unit": "30 分鐘", "price": 175 } ] },
+      "source_title": "衛福部長照專區：照顧服務；照顧組合表",
+      "source_url": "https://1966.gov.tw/LTC/cp-6451-69935-207.html",
+      "source_type": "中央政府網頁、法規附表",
+      "source_version": "1966 頁面 2025-01-06 更新；給付辦法 2025-06-19 修正",
+      "source_ids": ["s_1966_care", "s_law_t4", "s_law", "s_1966_apply"],
+      "last_verified_at": "2026-11-02",
+      "verification_status": "雙 agent 查核完成，待研究者審核",
+      "reviewer": "Claude 主線、Claude Sonnet 獨立查核",
+      "researcher_approved": false
+    },
+    {
+      "id": "day_care",
+      "title": "白天到日照中心",
+      "life_situations": ["daytime_no_carer"],
+      "care_stage": "確診後照顧安排",
+      "problem_solved": "家人上班時，長輩白天有地方去，也有人照顧。",
+      "service_type": "日間照顧",
+      "service_summary": "長輩白天到日間照顧中心，有生活照顧、餐飲、健康促進和文康休閒活動，也提供家屬指導及諮詢。",
+      "card_summary": "長輩白天到日照中心，接受照顧、參加活動。",
+      "place": "日間照顧中心。",
+      "schedule": "分全日和半日。全日的起訖時間由各中心向主管機關登記，各中心不同。",
+      "help_items": ["生活照顧和餐飲", "健康促進、文康休閒活動", "家屬指導及諮詢"],
+      "to_arrange": ["接送：可以安排住家往返中心，另外計費，給付範圍在 10 公里內。", "各中心的起訖時間和開放日，由個案管理員媒合時協助確認。"],
+      "transport": "可以安排住家往返中心，另外計費。",
+      "matching_note": "個案管理員依照顧計畫，連結日間照顧中心。",
+      "detail_source_ids": ["s_1966_care", "s_law_t4"],
+      "suitable_for": "長輩白天可以出門，到中心接受照顧和參加活動。",
+      "how_it_runs": "長輩到中心接受服務，有全日和半日兩種。可以安排住家往返中心的接送，費用另計。",
+      "eligibility": "長照評估達第 2 級以上。",
+      "limitations": ["接送的給付範圍是住家到中心 10 公里以內，超過的費用要自付。"],
+      "region": "臺北市",
+      "application_required": true,
+      "application_method": "先提出長照申請，到府評估後由個案管理員連結服務。",
+      "action_level": ["A", "C"],
+      "primary_action_label": "線上提出申請",
+      "primary_action_url": "https://ltc.health.gov.taipei/tplcPublic/front/applyNormal",
+      "contact_role": "個案管理員",
+      "contact_name": null,
+      "contact_phone": "1966",
+      "prepare_before_contact": ["申請表的服務種類勾選「日間照顧服務」", "申請表的主要問題及需求（選填）可以寫：白天沒有人照顧長輩"],
+      "what_happens_next": "評估後，個案管理員和家屬討論照顧計畫，再連結日間照顧中心。",
+      "provider_matching_method": "個案管理員依照顧計畫連結長照特約單位。",
+      "unit_price": { "basis": "日間照顧全日，每日給付價（BB01～BB13）；半日約為一半（BB02 340、BB14 645）", "by_level": { "2": 675, "3": 840, "4": 920, "5": 1045, "6": 1130, "7": 1210, "8": 1285 }, "transport_per_trip": 115 },
+      "source_title": "衛福部長照專區：照顧服務；照顧組合表",
+      "source_url": "https://1966.gov.tw/LTC/cp-6451-69935-207.html",
+      "source_type": "中央政府網頁、法規附表",
+      "source_version": "1966 頁面 2025-01-06 更新；給付辦法 2025-06-19 修正",
+      "source_ids": ["s_1966_care", "s_law_t4", "s_law", "s_1966_apply"],
+      "last_verified_at": "2026-11-02",
+      "verification_status": "雙 agent 查核完成，待研究者審核",
+      "reviewer": "Claude 主線、Claude Sonnet 獨立查核",
+      "researcher_approved": false
+    },
+    {
+      "id": "family_care",
+      "title": "白天到托顧家庭",
+      "life_situations": ["daytime_no_carer"],
+      "care_stage": "確診後照顧安排",
+      "problem_solved": "家人上班時，長輩白天到照顧服務員家裡，有人照顧。",
+      "service_type": "家庭托顧",
+      "service_summary": "長輩到照顧服務員的家裡，接受身體照顧、日常生活照顧和安全性照顧，也提供備餐。",
+      "card_summary": "長輩白天到照顧服務員家裡，接受照顧。",
+      "place": "照顧服務員的家（托顧家庭）。",
+      "schedule": "分全日和半日。",
+      "help_items": ["身體照顧，例如如廁、沐浴、進食、服藥", "日常生活照顧，例如備餐、陪同就醫", "注意異常狀況，緊急時通報醫療機構"],
+      "to_arrange": ["臺北市社會局請想用家托的家庭，先聯絡受託單位參訪托顧家庭，再申請長照評估。", "接送：可以安排住家往返托顧家庭，另外計費，給付範圍在 10 公里內。", "服務時段由個案管理員媒合時協助確認。"],
+      "transport": "可以安排住家往返托顧家庭，另外計費。",
+      "matching_note": "個案管理員依照顧計畫，連結托顧家庭。",
+      "detail_source_ids": ["s_tp_family", "s_1966_care", "s_law_t4"],
+      "suitable_for": "長輩白天可以出門，家人想先看過托顧家庭的環境。",
+      "how_it_runs": "長輩到托顧家庭接受服務，有全日和半日兩種。可以安排住家往返托顧家庭的接送，費用另計。",
+      "eligibility": "長照評估達第 2 級以上。",
+      "limitations": ["接送的給付範圍是住家到托顧家庭 10 公里以內，超過的費用要自付。"],
+      "region": "臺北市",
+      "application_required": true,
+      "application_method": "先聯絡社會局的受託單位參訪托顧家庭。需要這項服務時，再向臺北市長期照顧管理中心申請評估。",
+      "action_level": ["B", "A", "C"],
+      "primary_action_label": "聯絡受託單位安排參訪",
+      "primary_action_url": null,
+      "contact_role": "臺北市社會局受託單位：社團法人中華民國士林靈糧堂社會福利協會",
+      "contact_name": null,
+      "contact_phone": "02-2893-0563",
+      "prepare_before_contact": ["電話裡說明想參訪托顧家庭", "申請時，服務種類勾選「家庭托顧服務」"],
+      "what_happens_next": "參訪後需要這項服務，再提出長照申請，由照管專員評估。",
+      "provider_matching_method": "個案管理員依照顧計畫連結長照特約單位。",
+      "unit_price": { "basis": "家庭托顧全日，每日給付價（BC01～BC13）；半日約為一半（BC02 315、BC14 520）", "by_level": { "2": 625, "3": 760, "4": 785, "5": 880, "6": 960, "7": 980, "8": 1040 }, "transport_per_trip": 115 },
+      "source_title": "臺北市社會局：家庭托顧",
+      "source_url": "https://dosw.gov.taipei/cp.aspx?n=C7C58613FCCDA57E",
+      "source_type": "臺北市政府網頁、法規附表",
+      "source_version": "社會局頁面 2026-09-30 更新；給付辦法 2025-06-19 修正",
+      "source_ids": ["s_tp_family", "s_1966_care", "s_law_t4", "s_law"],
+      "last_verified_at": "2026-11-02",
+      "verification_status": "雙 agent 查核完成，待研究者審核",
+      "reviewer": "Claude 主線、Claude Sonnet 獨立查核",
+      "researcher_approved": false
+    },
+    {
+      "id": "ltc_apply",
+      "title": "提出長照申請",
+      "life_situations": ["daytime_no_carer"],
+      "care_stage": "確診後照顧安排",
+      "problem_solved": "進入評估流程，之後才能使用長照服務。",
+      "service_type": "長照申請",
+      "service_summary": "線上或打電話提出申請。送出後由照管專員聯絡，還要經過到府評估、照顧計畫和媒合。",
+      "suitable_for": "第一次申請長照的家庭。已經有個案管理員的家庭，由原本的個案管理員調整照顧計畫。",
+      "how_it_runs": "線上申請不用登入，填驗證碼即可，不必上傳文件。沒有電子郵件時改打 1966。",
+      "eligibility": "長輩有失智症，或 65 歲以上（原住民 55 歲以上）、有身心障礙證明、正在接受急性後期整合照護計畫。",
+      "limitations": ["本頁只整理臺北市。", "送出申請不代表服務已核定。"],
+      "region": "臺北市",
+      "application_required": true,
+      "application_method": "線上申請、撥打 1966、聯絡臺北市照管中心，或住院時由出院準備銜接長照服務小組協助。",
+      "action_level": ["A", "B", "D"],
+      "primary_action_label": "線上提出申請",
+      "primary_action_url": "https://ltc.health.gov.taipei/tplcPublic/front/applyNormal",
+      "contact_role": "臺北市長期照顧管理中心",
+      "contact_name": null,
+      "contact_phone": "1966",
+      "prepare_before_contact": ["長輩的身分資料和地址", "聯絡人的電話和電子郵件", "長輩有沒有身心障礙證明、失智症確診", "想申請哪幾種服務"],
+      "what_happens_next": "照管專員電訪，到府評估後確認等級和額度。個案管理員和家屬討論照顧計畫，再媒合特約單位，開始服務。",
+      "provider_matching_method": "個案管理員依照顧計畫連結長照特約單位。",
+      "unit_price": null,
+      "source_title": "臺北市長期照顧資訊網：一般民眾線上申請",
+      "source_url": "https://ltc.health.gov.taipei/tplcPublic/front/applyNormal",
+      "source_type": "臺北市政府申辦系統",
+      "source_version": "2026-10-31 查閱",
+      "source_ids": ["s_tp_apply", "s_1966_apply", "s_1966_centers", "s_tp_flow", "s_law"],
+      "last_verified_at": "2026-11-02",
+      "verification_status": "雙 agent 查核完成，待研究者審核",
+      "reviewer": "Claude 主線、Claude Sonnet 獨立查核",
+      "researcher_approved": false
+    },
+    {
+      "id": "ltc_progress",
+      "title": "查詢申辦進度",
+      "life_situations": ["daytime_no_carer"],
+      "care_stage": "確診後照顧安排",
+      "problem_solved": "知道線上申請的案件辦到哪裡。",
+      "service_type": "長照申請",
+      "service_summary": "用案件編號、長輩身分證字號和驗證碼查詢。",
+      "suitable_for": "透過臺北市長期照顧資訊網線上申請的案件。",
+      "how_it_runs": null,
+      "eligibility": null,
+      "limitations": ["其他管道申請的案件，打 1966 查詢。"],
+      "region": "臺北市",
+      "application_required": false,
+      "application_method": null,
+      "action_level": ["A"],
+      "primary_action_label": "查詢申辦進度",
+      "primary_action_url": "https://ltc.health.gov.taipei/tplcPublic/front/applyInquire",
+      "contact_role": null,
+      "contact_name": null,
+      "contact_phone": "1966",
+      "prepare_before_contact": ["案件編號", "長輩的身分證字號"],
+      "what_happens_next": null,
+      "provider_matching_method": null,
+      "unit_price": null,
+      "source_title": "臺北市長期照顧資訊網：申辦進度查詢",
+      "source_url": "https://ltc.health.gov.taipei/tplcPublic/front/applyInquire",
+      "source_type": "臺北市政府申辦系統",
+      "source_version": "2026-10-31 查閱",
+      "source_ids": ["s_tp_inquire"],
+      "last_verified_at": "2026-11-02",
+      "verification_status": "雙 agent 查核完成，待研究者審核",
+      "reviewer": "Claude 主線、Claude Sonnet 獨立查核",
+      "researcher_approved": false
+    }
+  ],
+
+  "resources": [
+    {
+      "id": "ltc",
+      "official_name": "長期照顧服務",
+      "also_known_as": ["長照 2.0", "長照 3.0", "長照服務"],
+      "plain_summary": "長輩因失能或失智需要人照顧時，由照管專員到家評估失能程度，政府依等級給服務額度，用來支付居家照顧、日間照顧、專業服務、交通接送、輔具和喘息服務；家裡依經濟狀況自付 0%～30%。",
+      "plain_summary_source_ids": ["s_1966_apply", "s_law", "s_law_t5"],
+      "competent_authority": {
+        "name": "臺北市長期照顧管理中心（臺北市政府衛生局）",
+        "phone": "1966",
+        "phone_hours": "週一~週五 08:30-12:00、13:30-17:30",
+        "address": "臺北市中山區錦州街 233 號",
+        "source_ids": ["s_tp_portal", "s_tp_center"]
+      },
+
+      "need_ids": ["manpower", "respite", "equipment", "transport"],
+
+      "what_you_get": {
+        "benefit_types": ["服務額度：由長照特約單位提供服務，政府依額度支付"],
+        "benefit_types_note": "部分負擔由長照特約單位於服務提供後，向長照給付對象收取（給付辦法第 14 條）。",
+        "quotas": [
+          {
+            "item": "照顧及專業服務",
+            "period": "每月",
+            "unit": "新臺幣元",
+            "by_level": { "2": 10020, "3": 15460, "4": 18580, "5": 24100, "6": 28070, "7": 32090, "8": 36180 },
+            "note": "按月給付；以六個月為一期，剩餘額度可在照顧計畫核定當月起六個月內使用，期滿歸零（第 12 條）。",
+            "source_ids": ["s_law_t2", "s_law"]
+          },
+          {
+            "item": "交通接送服務（臺北市屬第一區）",
+            "period": "每月",
+            "unit": "新臺幣元",
+            "by_level": { "2-8": 1680 },
+            "note": "限用於就醫、復健或透析治療（第 8 條）。",
+            "source_ids": ["s_law_t2", "s_law_t3", "s_law"]
+          },
+          {
+            "item": "輔具及居家無障礙環境改善服務",
+            "period": "每三年",
+            "unit": "新臺幣元",
+            "by_level": { "2-8": { "第一組": 40000, "第二組": 60000 } },
+            "note": "第二組自 2026-07-01（民國 115 年 7 月 1 日）施行，第一組或第二組擇一申請；第二組的居家無障礙環境改善三年以二萬元為限。2026-06-30 以前已獲第一組給付者，滿三年後才能申請第二組（附表二備註、第 10 條）。",
+            "source_ids": ["s_law_t2", "s_law"]
+          },
+          {
+            "item": "喘息服務（家庭照顧者支持服務）",
+            "period": "每年",
+            "unit": "新臺幣元",
+            "by_level": { "2-6": 32340, "7-8": 48510 },
+            "note": "每年給付一次；使用期間內不得依其他法令申請相同性質的補助（第 12 條）。",
+            "source_ids": ["s_law_t2", "s_law"]
+          }
+        ],
+        "quotas_rule": "各項額度不得互相流用（第 7 條）。",
+        "copay": {
+          "categories": [
+            { "category": "第一類", "who": "列冊之低收入戶、中低收入戶，或符合領取中低收入老人生活津貼發給辦法第五條第一項第一款津貼資格者" },
+            { "category": "第二類", "who": "非屬第一類，符合領取中低收入老人生活津貼發給辦法第五條第一項第二款津貼或身心障礙者生活補助資格者" },
+            { "category": "第三類", "who": "前二類以外者" }
+          ],
+          "rates_percent": [
+            { "item": "照顧及專業服務", "第一類": 0, "第二類": 5, "第三類": 16 },
+            { "item": "交通接送服務（第一區，臺北市）", "第一類": 0, "第二類": 10, "第三類": 30 },
+            { "item": "輔具及居家無障礙環境改善服務", "第一類": 0, "第二類": 10, "第三類": 30 },
+            { "item": "喘息服務", "第一類": 0, "第二類": 5, "第三類": 16 }
+          ],
+          "note": "部分負擔費用以小數點後無條件捨去計算（附表五備註）。長照身分別異動時，照顧計畫於變更當日生效（第 14 條）。",
+          "source_ids": ["s_law", "s_law_t5"]
+        }
+      },
+
+      "eligibility": {
+        "rule": "因身心失能，且符合下列任一項；經照管中心評估為長照需要等級第 2～8 級，才給付服務（第 1 級不給付）。",
+        "questions": [
+          { "id": "age", "question": "長輩 65 歲以上嗎？（原住民 55 歲以上）", "source_ids": ["s_law"] },
+          { "id": "disability_card", "question": "長輩有身心障礙證明嗎？", "source_ids": ["s_law"] },
+          { "id": "dementia", "question": "長輩有失智症嗎？", "note": "衛福部 1966 頁面：50 歲以上失智症者，自 2026-01-01 起新增 49 歲以下失智症者；法規第 2 條寫「失智症」，未設年齡。", "source_ids": ["s_law", "s_1966_apply"] },
+          { "id": "pac", "question": "長輩正在接受健保署「急性後期整合照護計畫」嗎？", "source_ids": ["s_law"] },
+          { "id": "taipei_resident", "question": "長輩住在臺北市嗎？", "note": "臺北市線上申請頁：「非本市(臺北市)長照服務對象，如您需要任何協助，請撥打1966諮詢。」", "source_ids": ["s_tp_apply"] }
+        ],
+        "limits": [
+          { "text": "住在全日住宿式機構或團體家屋的人，不適用這套給付，另有規定照顧。", "source_ids": ["s_law"] },
+          { "text": "家裡有聘外籍家庭看護工（或家庭幫傭、中階技術家庭看護）時，照顧及專業服務額度只給 30%，而且不能用在居家照顧服務。", "source_ids": ["s_law"] },
+          { "text": "沒有家庭照顧者或其他可協助照顧的人，或正在接受身心障礙臨時及短期照顧服務時，不給喘息服務額度。", "source_ids": ["s_law"] }
+        ]
+      },
+
+      "services": {
+        "note": "臺北市線上申請表「欲申請服務之種類」的 10 個選項，可複選。白話說明只寫官方頁面有寫的；沒寫的填 null，第 2 層補查。",
+        "items": [
+          { "name": "居家服務", "plain": "照顧服務員到家協助身體清潔、餵食、備餐、沐浴和洗頭，也能陪同外出或就醫。", "source_ids": ["s_tp_apply", "s_1966_care"] },
+          { "name": "日間照顧服務", "plain": "長輩白天到日間照顧中心，有生活照顧、餐飲、健康促進和文康休閒活動，也提供家屬指導及諮詢。", "source_ids": ["s_tp_apply", "s_1966_care"] },
+          { "name": "家庭托顧服務", "plain": "長輩到照顧服務員的家裡，接受身體照顧和日常生活照顧。", "source_ids": ["s_tp_apply", "s_1966_care", "s_tp_family"] },
+          { "name": "社區式照顧服務", "plain": null, "plain_note": "已讀的官方頁沒有說明。", "source_ids": ["s_tp_apply"] },
+          { "name": "專業服務", "plain": "物理治療師、職能治療師、語言治療師、護理師、營養師、心理師等專業人員提供的服務。", "source_ids": ["s_tp_apply", "s_1966_apply"] },
+          { "name": "交通接送服務", "plain": "就醫及復健的交通接送。", "source_ids": ["s_tp_apply", "s_1966_apply", "s_law"] },
+          { "name": "輔具及居家無障礙改善服務", "plain": "家人需要輔具，或居家環境要裝扶手、移除門檻等改善工程。", "source_ids": ["s_tp_apply", "s_1966_apply"] },
+          { "name": "喘息服務", "plain": "家中主要照顧者需要休息時申請。", "source_ids": ["s_tp_apply", "s_1966_apply"] },
+          { "name": "營養餐飲服務", "plain": null, "plain_note": "已讀的官方頁沒有說明，也不在給付辦法第 8 條的服務內容裡，可能屬於其他計畫，待查。", "source_ids": ["s_tp_apply"] },
+          { "name": "機構服務", "plain": null, "plain_note": "已讀的官方頁沒有說明。給付辦法第 2 條規定全日住宿式服務另依法令辦理，這個選項跟住宿式服務機構使用者補助的關係待查。", "source_ids": ["s_tp_apply"] }
+        ]
+      },
+
+      "steps": [
+        {
+          "order": 1,
+          "name": "提出申請",
+          "who_acts": "家屬或長輩本人",
+          "prepare": {
+            "items": [
+              "長輩的姓名、身分證字號、生日、性別",
+              "長輩的居住地址與戶籍地址（要填到里、鄰）",
+              "長輩的市話（區碼＋號碼）",
+              "長輩是否為原住民（山地／平地／否）",
+              "長輩有沒有身心障礙手冊或證明（有／無／申請中／其他）",
+              "長輩有沒有失智症確診（有／無）",
+              "聯絡人的姓名、與長輩的關係、市話、手機、電子郵件",
+              "想申請哪幾種服務（見 services，可複選）",
+              "長輩或家裡的主要問題及需求（選填）"
+            ],
+            "note": "以上是臺北市線上申請表的欄位。表單沒有上傳文件的欄位，不必附診斷書或證明影本。沒有電子郵件的人，臺北市請改打 1966。",
+            "source_ids": ["s_tp_apply"]
+          },
+          "channels": [
+            {
+              "type": "線上",
+              "name": "臺北市長期照顧資訊網：一般民眾線上申請",
+              "url": "https://ltc.health.gov.taipei/tplcPublic/front/applyNormal",
+              "login": "不用登入或憑證，填驗證碼即可",
+              "online_level": "線上送件，之後照管專員會電訪、到府評估",
+              "requires": "電子郵件信箱",
+              "source_ids": ["s_tp_apply"]
+            },
+            {
+              "type": "電話",
+              "name": "長照服務專線",
+              "phone": "1966",
+              "hours": "週一~週五 08:30-12:00、13:30-17:30",
+              "source_ids": ["s_tp_portal", "s_1966_apply"]
+            },
+            {
+              "type": "臨櫃或電話",
+              "name": "臺北市長期照顧管理中心",
+              "address": "臺北市中山區錦州街 233 號",
+              "phone": "1966",
+              "note": "各區服務站的名稱與地址在第 3 層整理。",
+              "source_ids": ["s_tp_center", "s_1966_apply"]
+            },
+            {
+              "type": "住院期間",
+              "name": "醫院的出院準備銜接長照服務小組",
+              "note": "住院中就可以由醫院小組協助申請；參與醫院名單在出院準備服務項目整理。",
+              "source_ids": ["s_1966_apply"]
+            }
+          ],
+          "duration": null,
+          "duration_note": "送件本身沒有等待時間的規定。",
+          "after_submit": {
+            "notify": ["電子郵件通知信", "手機簡訊"],
+            "progress_check": {
+              "url": "https://ltc.health.gov.taipei/tplcPublic/front/applyInquire",
+              "inputs": ["案件編號", "被照顧者身分證字號", "驗證碼"],
+              "limit": "只能查透過臺北市長期照顧資訊網線上申請的案件；其他管道申請的，打 1966 詢問。"
+            },
+            "next_contact": "臺北市長期照顧管理中心的照管專員",
+            "source_ids": ["s_tp_apply", "s_tp_inquire", "s_tp_flow"]
+          }
+        },
+        {
+          "order": 2,
+          "name": "照管專員電訪、到府評估",
+          "who_acts": "臺北市長期照顧管理中心照管專員",
+          "description": "照管中心先初步篩選，符合收案條件的進行訪視及評估，核定長照需要等級（第 2～8 級）、給付額度與照顧問題清單。評估為第 1 級的不開案，改提供諮詢或轉介醫療機構、社區據點等資源。",
+          "prepare": null,
+          "prepare_note": "已讀的官方頁沒寫評估時要準備什麼、誰要在場。",
+          "duration": "一般案件：24 小時內完成電訪，1 日內完成評估。緊急案件：8 小時內完成電訪，1 日內完成評估，並與 A 單位共同訪視。",
+          "duration_note": "照抄臺北市照管中心個案管理流程圖（114.11.27 修訂）的註 1；圖上沒有說明「1 日內完成評估」從哪個時間點起算、指的是初篩或到府評估。",
+          "source_ids": ["s_tp_flow", "s_law"]
+        },
+        {
+          "order": 3,
+          "name": "擬定照顧計畫、連結服務",
+          "who_acts": "照管專員、社區整合型服務中心（A 單位）個案管理員",
+          "description": "與個案管理員討論需要的服務項目，擬定照顧計畫及連結服務；照顧計畫經照管中心核定後，協調長照特約單位提供服務。家屬可以決定是否同意申請。",
+          "prepare": null,
+          "prepare_note": "已讀的官方頁沒寫。",
+          "duration": null,
+          "duration_note": "已讀的官方頁沒寫。",
+          "source_ids": ["s_1966_apply", "s_tp_flow", "s_law"]
+        },
+        {
+          "order": 4,
+          "name": "開始使用服務、定期複評",
+          "who_acts": "長照服務特約單位；照管中心定期複評",
+          "description": "由長照服務特約單位提供服務，服務後收取部分負擔。照管中心依中央公告的期間複評，重新核定等級與額度。",
+          "prepare": null,
+          "duration": null,
+          "duration_note": "複評間隔依中央主管機關公告，已讀的頁面沒寫具體期間。",
+          "source_ids": ["s_1966_apply", "s_tp_flow", "s_law"]
+        }
+      ],
+
+      "units_ref": "taipei-dementia-units.json",
+      "units_note": "已收錄失智共照中心、失智據點、權責型失智據點。日照與小規模多機能名冊沒有收案條件，查核前不收錄。",
+
+      "sources": [
+        { "id": "s_1966_apply", "title": "申請長照服務", "publisher": "衛生福利部 長照專區（1966）", "attribute": "中央政府", "url": "https://1966.gov.tw/LTC/cp-6533-70777-207.html", "page_updated": null, "page_updated_note": "頁面沒寫更新日期", "retrieved_at": "2026-10-31" },
+        { "id": "s_law", "title": "長期照顧服務申請及給付辦法", "publisher": "全國法規資料庫", "attribute": "法規資料庫", "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059", "page_updated": "2025-06-19（民國 114 年 6 月 19 日修正）", "retrieved_at": "2026-10-31" },
+        { "id": "s_law_t2", "title": "附表二 長照需要等級及長照服務給付項目之額度修正規定", "publisher": "全國法規資料庫", "attribute": "法規資料庫", "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000398330&lan=C", "page_updated": "2025-06-19", "retrieved_at": "2026-10-31" },
+        { "id": "s_law_t3", "title": "附表三 交通接送服務給付分區表修正規定", "publisher": "全國法規資料庫", "attribute": "法規資料庫", "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000398334&lan=C", "page_updated": "2025-06-19", "retrieved_at": "2026-10-31" },
+        { "id": "s_law_t5", "title": "附表五 部分負擔比率修正規定", "publisher": "全國法規資料庫", "attribute": "法規資料庫", "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000398333&lan=C", "page_updated": "2025-06-19", "retrieved_at": "2026-10-31" },
+        { "id": "s_tp_flow", "title": "臺北市長期照顧管理中心長照個案管理流程（114.11.27 修訂，PDF）", "publisher": "臺北市政府衛生局", "attribute": "臺北市政府", "url": "https://health.gov.taipei/News_Content.aspx?n=4244BB51FC46A03C&sms=72730260368A9FA4&s=1E4AD066B4FF36FF", "page_updated": "2025-11-27", "retrieved_at": "2026-10-31" },
+        { "id": "s_tp_center", "title": "臺北市長期照顧管理中心", "publisher": "臺北市政府衛生局", "attribute": "臺北市政府", "url": "https://health.gov.taipei/News_Content.aspx?n=4244BB51FC46A03C&sms=72730260368A9FA4&s=718465B2053B7E77", "page_updated": "2025-10-01（上版日期）", "retrieved_at": "2026-10-31" },
+        { "id": "s_tp_portal", "title": "臺北市長期照顧資訊網（線上申請及查詢入口）", "publisher": "臺北市政府衛生局", "attribute": "臺北市政府", "url": "https://ltc.health.gov.taipei/tplcPublic/", "page_updated": null, "retrieved_at": "2026-10-31" },
+        { "id": "s_tp_apply", "title": "一般民眾線上申請（長照服務申請表）", "publisher": "臺北市長期照顧資訊網", "attribute": "臺北市政府", "url": "https://ltc.health.gov.taipei/tplcPublic/front/applyNormal", "page_updated": null, "retrieved_at": "2026-10-31" },
+        { "id": "s_tp_inquire", "title": "申辦進度查詢", "publisher": "臺北市長期照顧資訊網", "attribute": "臺北市政府", "url": "https://ltc.health.gov.taipei/tplcPublic/front/applyInquire", "page_updated": null, "retrieved_at": "2026-10-31" },
+        { "id": "s_1966_care", "title": "照顧服務", "publisher": "衛生福利部 長照專區（1966）", "attribute": "中央政府", "url": "https://1966.gov.tw/LTC/cp-6451-69935-207.html", "page_updated": "2025-01-06（114-01-06）", "retrieved_at": "2026-11-01" },
+        { "id": "s_1966_centers", "title": "各縣市長期照顧管理中心", "publisher": "衛生福利部 長照專區（1966）", "attribute": "中央政府", "url": "https://1966.gov.tw/LTC/cp-6443-69944-207.html", "page_updated": null, "retrieved_at": "2026-11-01" },
+        { "id": "s_law_t4", "title": "附表四 照顧組合表修正規定", "publisher": "全國法規資料庫", "attribute": "法規資料庫", "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000398331&lan=C", "page_updated": "2025-06-19", "retrieved_at": "2026-11-02" },
+        { "id": "s_tp_family", "title": "家庭托顧", "publisher": "臺北市政府社會局", "attribute": "臺北市政府", "url": "https://dosw.gov.taipei/cp.aspx?n=C7C58613FCCDA57E", "page_updated": "2026-09-30", "retrieved_at": "2026-11-02" },
+        { "id": "s_scale", "title": "衛福部公告修訂照顧管理評估量表", "publisher": "衛生福利部 長照專區（1966）", "attribute": "中央政府", "url": "https://1966.gov.tw/LTC/cp-6440-47563-207.html", "page_updated": "2019-05-09", "retrieved_at": "2026-11-01" },
+        { "id": "s_1966_discharge", "title": "出院準備銜接長照服務計畫", "publisher": "衛生福利部 長照專區（1966）", "attribute": "中央政府", "url": "https://1966.gov.tw/LTC/cp-6458-69942-207.html", "page_updated": "2026-09-24（115-09-24）", "retrieved_at": "2026-11-01" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="180" viewBox="0 0 460 180">
+  <rect width="460" height="180" fill="#f0fdf4" rx="8"/>
+  <!-- Navbar hint -->
+  <rect width="460" height="44" fill="#ffffff" rx="8"/>
+  <rect y="36" width="460" height="8" fill="#ffffff"/>
+  <circle cx="28" cy="22" r="8" fill="#16a34a" opacity="0.2"/>
+  <rect x="44" y="16" width="60" height="12" rx="4" fill="#16a34a" opacity="0.3"/>
+  <rect x="300" y="14" width="60" height="16" rx="8" fill="#16a34a" opacity="0.6"/>
+  <!-- Page title -->
+  <rect x="24" y="56" width="110" height="20" rx="4" fill="#166534" opacity="0.8"/>
+  <rect x="24" y="84" width="220" height="10" rx="3" fill="#86efac"/>
+  <rect x="24" y="100" width="170" height="10" rx="3" fill="#86efac"/>
+  <!-- Resource list items -->
+  <rect x="24" y="122" width="412" height="18" rx="5" fill="#16a34a" opacity="0.12"/>
+  <circle cx="38" cy="131" r="5" fill="#16a34a" opacity="0.5"/>
+  <rect x="50" y="127" width="120" height="8" rx="3" fill="#15803d" opacity="0.5"/>
+  <rect x="24" y="146" width="412" height="18" rx="5" fill="#16a34a" opacity="0.08"/>
+  <circle cx="38" cy="155" r="5" fill="#16a34a" opacity="0.4"/>
+  <rect x="50" y="151" width="100" height="8" rx="3" fill="#15803d" opacity="0.4"/>
+  <!-- Label -->
+  <text x="230" y="70" font-family="sans-serif" font-size="13" font-weight="600" fill="#166534" text-anchor="middle">照護資源</text>
+</svg>

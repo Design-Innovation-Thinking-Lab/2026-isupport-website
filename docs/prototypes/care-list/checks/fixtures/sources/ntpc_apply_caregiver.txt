@@ -1,0 +1,791 @@
+URL: https://www.careyou.ntpc.gov.tw/w/agecare/apply-caregiver
+FETCHED: 2026-11-08
+HTTP: 200
+---
+外籍看護 - 新北市高齡長期照顧處
+跳到主要內容區塊
+:::
+[https://www.careyou.ntpc.gov.tw/w/agecare/Index]
+首頁
+[https://www.careyou.ntpc.gov.tw/w/agecare/Index]
+NEWS
+焦點新聞
+[https://www.careyou.ntpc.gov.tw/w/agecare/news-focus]
+最新消息
+長照業務公告
+[https://www.careyou.ntpc.gov.tw/w/agecare/ann-care]
+中央函釋
+[https://www.careyou.ntpc.gov.tw/w/agecare/ann-central]
+活動訊息
+[https://www.careyou.ntpc.gov.tw/w/agecare/events]
+video
+[https://www.careyou.ntpc.gov.tw/w/agecare/video]
+本處徵才
+職缺公告
+[https://www.careyou.ntpc.gov.tw/w/agecare/recruit-jobs]
+初審公告
+[https://www.careyou.ntpc.gov.tw/w/agecare/recruit-review]
+錄取公告
+[https://www.careyou.ntpc.gov.tw/w/agecare/recruit-result]
+關於新北市高齡長期照顧處
+組織架構與沿革
+[https://www.careyou.ntpc.gov.tw/w/agecare/Organization]
+關於處長
+[https://www.careyou.ntpc.gov.tw/w/agecare/Director]
+業務職掌
+[https://www.careyou.ntpc.gov.tw/w/agecare/Duties]
+服務時間/交通資訊
+[https://www.careyou.ntpc.gov.tw/w/agecare/info-service]
+長照服務管理中心
+[https://www.careyou.ntpc.gov.tw/w/agecare/care-branch]
+民眾申請
+長照服務
+[https://www.careyou.ntpc.gov.tw/w/agecare/apply-care]
+身障鑑定
+[https://www.careyou.ntpc.gov.tw/w/agecare/apply-disability]
+醫療輔具
+[https://www.careyou.ntpc.gov.tw/w/agecare/apply-medical-aid]
+外籍看護
+[https://www.careyou.ntpc.gov.tw/w/agecare/apply-caregiver]
+爭議調處
+[https://www.careyou.ntpc.gov.tw/w/agecare/apply-mediation]
+民眾交通使用須知
+[https://www.careyou.ntpc.gov.tw/w/agecare/ltcts]
+無障礙車輛叫車資訊
+[https://www.careyou.ntpc.gov.tw/w/agecare/Welcab]
+服務介紹
+本市長照特約單位
+[https://www.careyou.ntpc.gov.tw/w/agecare/unit]
+新北市各區日照
+板橋、樹林
+板橋區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare001]
+樹林區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare002]
+中和、永和
+中和區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare003]
+永和區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare004]
+新莊、泰山、五股、林口
+新莊區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare005]
+林口區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare006]
+泰山區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare007]
+五股區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare008]
+三重、蘆洲、淡水
+三重區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare009]
+蘆洲區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare010]
+淡水區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare011]
+土城、三峽、鶯歌
+土城區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare012]
+三峽區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare013]
+鶯歌區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare014]
+新店、汐止
+新店區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare015]
+汐止區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare016]
+偏鄉區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare017]
+日托型據點
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare018]
+居家式與社區式服務
+個案管理(A碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-a]
+出院準備
+[https://www.careyou.ntpc.gov.tw/w/agecare/Discharge]
+居家式
+居家服務(BA碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-ba]
+交通服務(D碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-d]
+專業服務(C碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-c]
+送餐服務(OT碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-ot]
+居家醫師
+[https://www.careyou.ntpc.gov.tw/w/agecare/HomeDoctor]
+社區式
+日照服務(BB碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-bb]
+家庭托顧(BC碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-bc]
+喘息服務(G碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-g]
+聘僱外籍看護工家庭短期替代照顧服務(S碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-s]
+住宿式機構服務
+[https://www.careyou.ntpc.gov.tw/w/agecare/Residential]
+家庭照顧者支持服務
+[https://www.careyou.ntpc.gov.tw/w/agecare/Family]
+巷弄長照站
+[https://www.careyou.ntpc.gov.tw/w/agecare/Hubbased]
+長照創新
+三水喜相逢-長照創新園區
+[https://www.careyou.ntpc.gov.tw/w/agecare/Sanshui-Happy]
+有FU長照站
+[https://www.careyou.ntpc.gov.tw/w/agecare/YouFu]
+長照機構
+高齡幸福設施爭取回饋空間
+[https://www.careyou.ntpc.gov.tw/w/agecare/1150601saipsfe]
+新北市機構名冊
+[https://www.careyou.ntpc.gov.tw/w/agecare/InstitutionalRoster]
+長照機構申設
+居家式長照機構
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-home]
+社區式長照機構
+籌設
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-prepare]
+設立與變更
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-establish]
+住宿式長照機構
+法人設立與登記
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-corp-establish]
+機構籌設
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-org-prepare]
+機構設立
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-org-establish]
+長照服務特約
+個案管理(A碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-a]
+服務碼別
+居家服務(BA碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-ba]
+專業服務(C碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-c]
+交通接送服務(D碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-d]
+日照服務(BB碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-bb]
+家庭托顧服務(BC碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-bc]
+喘息服務(G碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-g]
+聘僱外籍看護工家庭短期替代照顧服務(S碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-s]
+居家醫師
+[https://www.careyou.ntpc.gov.tw/w/agecare/Home-Doctor]
+核銷專區
+[https://www.careyou.ntpc.gov.tw/w/agecare/ReimbursementZone]
+變更契約 (共通)
+[https://www.careyou.ntpc.gov.tw/w/agecare/ContractAmendment]
+(行政契約)安寧緩和照護社區網絡計畫
+[https://www.careyou.ntpc.gov.tw/w/agecare/NetworkProgram]
+115年不預先實地查核指標
+[https://www.careyou.ntpc.gov.tw/w/agecare/On-site]
+業務獎補助申請
+各補助項目
+[https://www.careyou.ntpc.gov.tw/w/agecare/Various-Subsidy-Item]
+出院準備醫院
+[https://www.careyou.ntpc.gov.tw/w/agecare/Hospital-Discharge]
+社區安寧特約單位
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/Menus/安寧緩和特約單位.pdf]
+新北市長照專業人員暨機構業務申辦網
+[https://www.careyou.ntpc.gov.tw/w/agecare/ltc-system]
+長照人員
+認證/登錄/報備
+認證
+[https://www.careyou.ntpc.gov.tw/w/agecare/Personnelcertificat]
+初次發證
+照顧服務人員(照顧服務員、生活服務員或家庭托顧服務員)
+[https://www.careyou.ntpc.gov.tw/w/agecare/CNA]
+居家服務督導員
+[https://www.careyou.ntpc.gov.tw/w/agecare/Caregiver]
+教保員、社會工作人員（包括社會工作師）及醫事人員
+[https://www.careyou.ntpc.gov.tw/w/agecare/Social-Worker]
+照顧管理人員(照顧管理專員及照顧管理督導)
+[https://www.careyou.ntpc.gov.tw/w/agecare/Case-Manager]
+社區整合型服務中心個案管理人員
+[https://www.careyou.ntpc.gov.tw/w/agecare/TypeACase-Manager]
+補發(遺失)
+[https://www.careyou.ntpc.gov.tw/w/agecare/ReportingforSuppor]
+換發(損壞或姓名證號變更)
+[https://www.careyou.ntpc.gov.tw/w/agecare/Change]
+更新(文件屆期或已逾期)
+[https://www.careyou.ntpc.gov.tw/w/agecare/renew]
+人員異動
+[https://www.careyou.ntpc.gov.tw/w/agecare/PersonnelChanges]
+人員訓練
+照服員訓練
+[https://www.careyou.ntpc.gov.tw/w/agecare/Caregiver--Training]
+居督訓練
+[https://www.careyou.ntpc.gov.tw/w/agecare/Resident-Supervisor]
+A個管員訓練
+[https://www.careyou.ntpc.gov.tw/w/agecare/A-tube-training]
+醫事人員再教育
+[https://www.careyou.ntpc.gov.tw/w/agecare/Continuing-Education]
+長照交通駕駛訓練
+[https://www.careyou.ntpc.gov.tw/w/agecare/Driver-Training]
+公開資訊
+長照宣導素材
+[https://www.careyou.ntpc.gov.tw/w/agecare/dl-promo]
+參考資料下載
+[https://www.careyou.ntpc.gov.tw/w/agecare/dl-handbook]
+長照整合計劃
+[https://www.careyou.ntpc.gov.tw/w/agecare/dl-public]
+人事園地
+[https://www.careyou.ntpc.gov.tw/w/agecare/HR]
+性別主流化
+[https://www.careyou.ntpc.gov.tw/w/agecare/GM]
+廉政專區
+廉政平臺
+[https://www.careyou.ntpc.gov.tw/w/agecare/Integrity]
+陽光法案
+[https://www.careyou.ntpc.gov.tw/w/agecare/sunlaw]
+會計專區-公務月報
+[https://www.careyou.ntpc.gov.tw/w/agecare/Account1]
+會計專區-年度預算、決算及經費報支
+[https://www.careyou.ntpc.gov.tw/w/agecare/Account2]
+促參專區
+銀新未來城
+[https://www.careyou.ntpc.gov.tw/w/agecare/SilverNew]
+違反長期照顧服務法裁處資訊專區
+[https://www.careyou.ntpc.gov.tw/w/agecare/violation]
+失智症共照網
+[https://www.missing.ntpc.gov.tw/w/missing/Index]
+首頁
+[https://www.careyou.ntpc.gov.tw/w/agecare/Index]
+NEWS
+焦點新聞
+[https://www.careyou.ntpc.gov.tw/w/agecare/news-focus]
+最新消息
+長照業務公告
+[https://www.careyou.ntpc.gov.tw/w/agecare/ann-care]
+中央函釋
+[https://www.careyou.ntpc.gov.tw/w/agecare/ann-central]
+活動訊息
+[https://www.careyou.ntpc.gov.tw/w/agecare/events]
+video
+[https://www.careyou.ntpc.gov.tw/w/agecare/video]
+本處徵才
+職缺公告
+[https://www.careyou.ntpc.gov.tw/w/agecare/recruit-jobs]
+初審公告
+[https://www.careyou.ntpc.gov.tw/w/agecare/recruit-review]
+錄取公告
+[https://www.careyou.ntpc.gov.tw/w/agecare/recruit-result]
+關於新北市高齡長期照顧處
+組織架構與沿革
+[https://www.careyou.ntpc.gov.tw/w/agecare/Organization]
+關於處長
+[https://www.careyou.ntpc.gov.tw/w/agecare/Director]
+業務職掌
+[https://www.careyou.ntpc.gov.tw/w/agecare/Duties]
+服務時間/交通資訊
+[https://www.careyou.ntpc.gov.tw/w/agecare/info-service]
+長照服務管理中心
+[https://www.careyou.ntpc.gov.tw/w/agecare/care-branch]
+民眾申請
+長照服務
+[https://www.careyou.ntpc.gov.tw/w/agecare/apply-care]
+身障鑑定
+[https://www.careyou.ntpc.gov.tw/w/agecare/apply-disability]
+醫療輔具
+[https://www.careyou.ntpc.gov.tw/w/agecare/apply-medical-aid]
+外籍看護
+[https://www.careyou.ntpc.gov.tw/w/agecare/apply-caregiver]
+爭議調處
+[https://www.careyou.ntpc.gov.tw/w/agecare/apply-mediation]
+民眾交通使用須知
+[https://www.careyou.ntpc.gov.tw/w/agecare/ltcts]
+無障礙車輛叫車資訊
+[https://www.careyou.ntpc.gov.tw/w/agecare/Welcab]
+服務介紹
+本市長照特約單位
+[https://www.careyou.ntpc.gov.tw/w/agecare/unit]
+新北市各區日照
+板橋、樹林
+板橋區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare001]
+樹林區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare002]
+中和、永和
+中和區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare003]
+永和區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare004]
+新莊、泰山、五股、林口
+新莊區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare005]
+林口區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare006]
+泰山區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare007]
+五股區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare008]
+三重、蘆洲、淡水
+三重區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare009]
+蘆洲區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare010]
+淡水區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare011]
+土城、三峽、鶯歌
+土城區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare012]
+三峽區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare013]
+鶯歌區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare014]
+新店、汐止
+新店區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare015]
+汐止區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare016]
+偏鄉區日照
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare017]
+日托型據點
+[https://www.careyou.ntpc.gov.tw/w/agecare/daycare018]
+居家式與社區式服務
+個案管理(A碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-a]
+出院準備
+[https://www.careyou.ntpc.gov.tw/w/agecare/Discharge]
+居家式
+居家服務(BA碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-ba]
+交通服務(D碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-d]
+專業服務(C碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-c]
+送餐服務(OT碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-ot]
+居家醫師
+[https://www.careyou.ntpc.gov.tw/w/agecare/HomeDoctor]
+社區式
+日照服務(BB碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-bb]
+家庭托顧(BC碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-bc]
+喘息服務(G碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-g]
+聘僱外籍看護工家庭短期替代照顧服務(S碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/service-s]
+住宿式機構服務
+[https://www.careyou.ntpc.gov.tw/w/agecare/Residential]
+家庭照顧者支持服務
+[https://www.careyou.ntpc.gov.tw/w/agecare/Family]
+巷弄長照站
+[https://www.careyou.ntpc.gov.tw/w/agecare/Hubbased]
+長照創新
+三水喜相逢-長照創新園區
+[https://www.careyou.ntpc.gov.tw/w/agecare/Sanshui-Happy]
+有FU長照站
+[https://www.careyou.ntpc.gov.tw/w/agecare/YouFu]
+長照機構
+高齡幸福設施爭取回饋空間
+[https://www.careyou.ntpc.gov.tw/w/agecare/1150601saipsfe]
+新北市機構名冊
+[https://www.careyou.ntpc.gov.tw/w/agecare/InstitutionalRoster]
+長照機構申設
+居家式長照機構
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-home]
+社區式長照機構
+籌設
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-prepare]
+設立與變更
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-establish]
+住宿式長照機構
+法人設立與登記
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-corp-establish]
+機構籌設
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-org-prepare]
+機構設立
+[https://www.careyou.ntpc.gov.tw/w/agecare/inst-org-establish]
+長照服務特約
+個案管理(A碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-a]
+服務碼別
+居家服務(BA碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-ba]
+專業服務(C碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-c]
+交通接送服務(D碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-d]
+日照服務(BB碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-bb]
+家庭托顧服務(BC碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-bc]
+喘息服務(G碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-g]
+聘僱外籍看護工家庭短期替代照顧服務(S碼)
+[https://www.careyou.ntpc.gov.tw/w/agecare/contract-s]
+居家醫師
+[https://www.careyou.ntpc.gov.tw/w/agecare/Home-Doctor]
+核銷專區
+[https://www.careyou.ntpc.gov.tw/w/agecare/ReimbursementZone]
+變更契約 (共通)
+[https://www.careyou.ntpc.gov.tw/w/agecare/ContractAmendment]
+(行政契約)安寧緩和照護社區網絡計畫
+[https://www.careyou.ntpc.gov.tw/w/agecare/NetworkProgram]
+115年不預先實地查核指標
+[https://www.careyou.ntpc.gov.tw/w/agecare/On-site]
+業務獎補助申請
+各補助項目
+[https://www.careyou.ntpc.gov.tw/w/agecare/Various-Subsidy-Item]
+出院準備醫院
+[https://www.careyou.ntpc.gov.tw/w/agecare/Hospital-Discharge]
+社區安寧特約單位
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/Menus/安寧緩和特約單位.pdf]
+新北市長照專業人員暨機構業務申辦網
+[https://www.careyou.ntpc.gov.tw/w/agecare/ltc-system]
+長照人員
+認證/登錄/報備
+認證
+[https://www.careyou.ntpc.gov.tw/w/agecare/Personnelcertificat]
+初次發證
+照顧服務人員(照顧服務員、生活服務員或家庭托顧服務員)
+[https://www.careyou.ntpc.gov.tw/w/agecare/CNA]
+居家服務督導員
+[https://www.careyou.ntpc.gov.tw/w/agecare/Caregiver]
+教保員、社會工作人員（包括社會工作師）及醫事人員
+[https://www.careyou.ntpc.gov.tw/w/agecare/Social-Worker]
+照顧管理人員(照顧管理專員及照顧管理督導)
+[https://www.careyou.ntpc.gov.tw/w/agecare/Case-Manager]
+社區整合型服務中心個案管理人員
+[https://www.careyou.ntpc.gov.tw/w/agecare/TypeACase-Manager]
+補發(遺失)
+[https://www.careyou.ntpc.gov.tw/w/agecare/ReportingforSuppor]
+換發(損壞或姓名證號變更)
+[https://www.careyou.ntpc.gov.tw/w/agecare/Change]
+更新(文件屆期或已逾期)
+[https://www.careyou.ntpc.gov.tw/w/agecare/renew]
+人員異動
+[https://www.careyou.ntpc.gov.tw/w/agecare/PersonnelChanges]
+人員訓練
+照服員訓練
+[https://www.careyou.ntpc.gov.tw/w/agecare/Caregiver--Training]
+居督訓練
+[https://www.careyou.ntpc.gov.tw/w/agecare/Resident-Supervisor]
+A個管員訓練
+[https://www.careyou.ntpc.gov.tw/w/agecare/A-tube-training]
+醫事人員再教育
+[https://www.careyou.ntpc.gov.tw/w/agecare/Continuing-Education]
+長照交通駕駛訓練
+[https://www.careyou.ntpc.gov.tw/w/agecare/Driver-Training]
+公開資訊
+長照宣導素材
+[https://www.careyou.ntpc.gov.tw/w/agecare/dl-promo]
+參考資料下載
+[https://www.careyou.ntpc.gov.tw/w/agecare/dl-handbook]
+長照整合計劃
+[https://www.careyou.ntpc.gov.tw/w/agecare/dl-public]
+人事園地
+[https://www.careyou.ntpc.gov.tw/w/agecare/HR]
+性別主流化
+[https://www.careyou.ntpc.gov.tw/w/agecare/GM]
+廉政專區
+廉政平臺
+[https://www.careyou.ntpc.gov.tw/w/agecare/Integrity]
+陽光法案
+[https://www.careyou.ntpc.gov.tw/w/agecare/sunlaw]
+會計專區-公務月報
+[https://www.careyou.ntpc.gov.tw/w/agecare/Account1]
+會計專區-年度預算、決算及經費報支
+[https://www.careyou.ntpc.gov.tw/w/agecare/Account2]
+促參專區
+銀新未來城
+[https://www.careyou.ntpc.gov.tw/w/agecare/SilverNew]
+違反長期照顧服務法裁處資訊專區
+[https://www.careyou.ntpc.gov.tw/w/agecare/violation]
+失智症共照網
+[https://www.missing.ntpc.gov.tw/w/missing/Index]
+:::
+首頁 [https://www.careyou.ntpc.gov.tw/w/agecare/index]
+民眾申請
+外籍看護
+外籍看護申審
+貼心提醒：
+因應新制，自115年1月1日起適用新版求才登記表、委託書及切結書，舊版本將不受理，請使用新版本申請。
+辦理外籍看護工相關業務時間：週一至週五08:30-12:30及13:30-17:30（國定假日除外），受理地址：新北市板橋區衛生所5樓（新北市板橋區英士路192號5樓），聯絡電話：(02)7716-3667分機15-22
+欲臨櫃辦理者請自行備妥身分證正本及正反面影本、相關文件正本及影本
+為便利民眾辦理申請外籍看護工申審前置作業，開放郵寄收件【郵寄地址：新北市板橋區英士路192-1號，註明新北市政府高齡長期照顧處（外籍看護工申請）】。 相關文件請參考下方附件
+申請聘僱外籍看護工應備文件
+檔案大小: 109373 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/申請聘僱外籍看護工應備文件_26080310383638913.pdf]
+由於目前「外籍看護工申審流程與國內照顧服務體系接軌方案」，各縣市「長期照顧管理中心」皆需向雇主介紹國內照顧服務資源及推介本國籍照顧服務員，並提供申請人國內長期照顧服務資源及聘僱本國籍照顧服務員補助(補助辦法 [https://www.health.ntpc.gov.tw/archive/file/%E9%9B%87%E4%B8%BB%E8%81%98%E5%83%B1%E6%9C%AC%E5%9C%8B%E7%B1%8D%E7%85%A7%E9%A1%A7%E6%9C%8D%E5%8B%99%E5%93%A1%E8%A3%9C%E5%8A%A9%E8%BE%A6%E6%B3%95(2).pdf] )等措施，目的在於促進本國照顧服務產業的發展，減少外籍看護工的依賴，健全發展我國的長期照顧體系。
+全國法規資料庫：https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0080019 [https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0080019]
+※外籍看護工申審受理⽅式分為二種（共11類，A、D、Q、E、J、K、R、S、T、V、U）。
+至醫院開立「病症暨失能診斷證明書」（A類）：被看護者可⾄「申請聘僱外國人從事家庭看護工作之專業評估被看護者醫療機構」進⾏⾝體診斷評估，由醫院協助填寫傳遞單並將整份評估表掛號郵寄至新北市政府高齡長期照顧處。
+多元認定免經病症暨失能診斷證明書專業評估（D、Q、E、J、K、R、S、T、V、U類）：請郵寄或攜帶相關文件至新北市政府高齡長期照顧處提出申請，如有相關問題可致電02-77163667轉15至22詢問。
+符合外國人從事就業服務法之特定身心障礙項目及代碼如下：
+資料表格
+特定身心障礙項目
+等級
+ICD代碼
+1、平衡機能障礙
+重度以上
+03
+2、智能障礙
+重度以上
+06
+3、植物人
+重度以上
+09
+4、失智症
+輕度以上
+10
+5、自閉症
+重度以上
+11
+6、染色體異常、先天代謝異常、其他先天缺陷
+重度以上
+16
+7、精神病
+重度以上
+12
+8、肢體障礙
+重度以上
+05
+9、罕見疾病
+重度以上
+15
+10、重要器官失去功能-呼吸器官
+重度以上
+07
+(b440、s430)
+11、重要器官失去功能-吞嚥機能
+中度以上
+07
+(b510)
+12、多重障礙(至少具有前述身心障礙項目之一)
+※以上申請資格皆可親洽或郵寄辦理，本局收到資料後會主動致電申請人並告知後續相關辦理事宜。
+※以上申請若需委託他人親洽辦理，請務必檢附申請人與被照顧者身分證正本與影本，另外附上委託書及受託人之身分證正本影本。
+※仲介公司送件如不便攜帶申請人及被照顧人身分證正本，可用影本加切結書辦理，但受委託人仍需檢附身分證正本影本(外籍人士為居留證正本影本)。
+外籍看護工巴氏量表到宅評估
+服務對象：
+實際居住在本 市，且符合下列條件之一者：
+全癱無法自行下床
+需24小時使用呼吸器或維生設備
+植物人
+領有極重度身心障礙手冊者
+受理窗口
+新北市政府高齡長期照顧處
+檢附資料
+到宅評估申請表
+申請人及被看護者身分證正反面影本各1份
+身心障礙手冊正反面影本
+診斷證明書正本（需備註：行動不便無法外出就醫，如被看護者安置機構(例如：呼吸照護或養護中心)需再加註：近期將返家照護）
+病歷摘要正本(就診、入院或出院)
+上述診斷書與病歷摘要，需於申請日起3個月內提出到宅評估
+申請方式
+掛號郵寄或親洽處理。
+*非申請人親洽需檢附委託書
+郵寄地址：220新北市板橋區英士路192之1號 新北市政府高齡長期照顧處收(信封上請註明「申請外籍看護工專用」)
+親洽地址：220新北市板橋區英士路192號5樓
+聯絡電話(02)77163667轉15-22(外勞業務組)
+服務費用
+出診訪視費(1名醫師及另1名醫事人員)：2000元
+評估鑑定費：病症暨失能診斷證明書500元及巴氏量表或 CDR量表500元
+交通費：來回計程車資，實支實付。
+※應備文件
+01申請聘僱外籍看護工基本資料傳遞單(11501起適用)
+檔案大小: 199748 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/01申請聘僱外籍看護工基本資料傳遞單(11501起適用).pdf]
+02照顧服務員求才登記表
+檔案大小: 190718 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/02照顧服務員求才登記表_26080310445932364.pdf]
+03委託書
+檔案大小: 73038 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/03委託書_26080310450033753.pdf]
+04切結書
+檔案大小: 102919 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/04切結書_26080310445983926.pdf]
+05相關身分證件影本備查單
+檔案大小: 51743 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/05相關身分證件影本備查單_26080310445880960.pdf]
+06病症暨失能診斷證明書(1121015起適用)
+檔案大小: 174469 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/06病症暨失能診斷證明書(1121015起適用)_26080310445829350.pdf]
+07巴氏量表到宅評估申請表
+檔案大小: 112920 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/07巴氏量表到宅評估申請表_26080310445777627.pdf]
+※參考資料
+08新北市政府外籍看護工申審前置階段標準作業流程圖250101修正
+檔案大小: 101730 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/08新北市政府外籍看護工申審前置階段標準作業流程圖250101修正.pdf]
+09新北市政府巴氏量表到宅評估標準作業流程圖
+檔案大小: 54685 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/09新北市政府巴氏量表到宅評估標準作業流程圖_26080310525146577.pdf]
+10申請聘僱外國人從事家庭看護工作之專業評估被看護者醫療機構名單
+檔案大小: 1235031 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/10申請聘僱外國人從事家庭看護工作之專業評估被看護者醫療機構名單_26080310525046520.pdf]
+11外籍看護工之到宅專業評估醫療機構暨注意事項
+檔案大小: 2643520 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/11外籍看護工之到宅專業評估醫療機構暨注意事項.pdf]
+12直接聘僱聯合服務中心提供雇主及移工聘僱諮詢說明
+檔案大小: 286120 kb
+[https://www.careyou.ntpc.gov.tw/WebUPD/agecare/apply-caregiver/12直接聘僱聯合服務中心提供雇主及移工聘僱諮詢說明_26080310533041906.pdf]
+頁尾選單展開
+首頁 [https://www.careyou.ntpc.gov.tw/w/agecare/Index]
+NEWS
+焦點新聞 [https://www.careyou.ntpc.gov.tw/w/agecare/news-focus]
+最新消息
+長照業務公告 [https://www.careyou.ntpc.gov.tw/w/agecare/ann-care]
+中央函釋 [https://www.careyou.ntpc.gov.tw/w/agecare/ann-central]
+活動訊息 [https://www.careyou.ntpc.gov.tw/w/agecare/events]
+video [https://www.careyou.ntpc.gov.tw/w/agecare/video]
+本處徵才
+職缺公告 [https://www.careyou.ntpc.gov.tw/w/agecare/recruit-jobs]
+初審公告 [https://www.careyou.ntpc.gov.tw/w/agecare/recruit-review]
+錄取公告 [https://www.careyou.ntpc.gov.tw/w/agecare/recruit-result]
+關於新北市高齡長期照顧處
+組織架構與沿革 [https://www.careyou.ntpc.gov.tw/w/agecare/Organization]
+關於處長 [https://www.careyou.ntpc.gov.tw/w/agecare/Director]
+業務職掌 [https://www.careyou.ntpc.gov.tw/w/agecare/Duties]
+服務時間/交通資訊 [https://www.careyou.ntpc.gov.tw/w/agecare/info-service]
+長照服務管理中心 [https://www.careyou.ntpc.gov.tw/w/agecare/care-branch]
+民眾申請
+長照服務 [https://www.careyou.ntpc.gov.tw/w/agecare/apply-care]
+身障鑑定 [https://www.careyou.ntpc.gov.tw/w/agecare/apply-disability]
+醫療輔具 [https://www.careyou.ntpc.gov.tw/w/agecare/apply-medical-aid]
+外籍看護 [https://www.careyou.ntpc.gov.tw/w/agecare/apply-caregiver]
+爭議調處 [https://www.careyou.ntpc.gov.tw/w/agecare/apply-mediation]
+民眾交通使用須知 [https://www.careyou.ntpc.gov.tw/w/agecare/ltcts]
+無障礙車輛叫車資訊 [https://www.careyou.ntpc.gov.tw/w/agecare/Welcab]
+服務介紹
+本市長照特約單位 [https://www.careyou.ntpc.gov.tw/w/agecare/unit]
+新北市各區日照
+板橋、樹林
+板橋區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare001]
+樹林區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare002]
+中和、永和
+中和區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare003]
+永和區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare004]
+新莊、泰山、五股、林口
+新莊區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare005]
+林口區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare006]
+泰山區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare007]
+五股區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare008]
+三重、蘆洲、淡水
+三重區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare009]
+蘆洲區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare010]
+淡水區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare011]
+土城、三峽、鶯歌
+土城區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare012]
+三峽區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare013]
+鶯歌區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare014]
+新店、汐止
+新店區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare015]
+汐止區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare016]
+偏鄉區日照 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare017]
+日托型據點 [https://www.careyou.ntpc.gov.tw/w/agecare/daycare018]
+居家式與社區式服務
+個案管理(A碼) [https://www.careyou.ntpc.gov.tw/w/agecare/service-a]
+出院準備 [https://www.careyou.ntpc.gov.tw/w/agecare/Discharge]
+居家式
+居家服務(BA碼) [https://www.careyou.ntpc.gov.tw/w/agecare/service-ba]
+交通服務(D碼) [https://www.careyou.ntpc.gov.tw/w/agecare/service-d]
+專業服務(C碼) [https://www.careyou.ntpc.gov.tw/w/agecare/service-c]
+送餐服務(OT碼) [https://www.careyou.ntpc.gov.tw/w/agecare/service-ot]
+居家醫師 [https://www.careyou.ntpc.gov.tw/w/agecare/HomeDoctor]
+社區式
+日照服務(BB碼) [https://www.careyou.ntpc.gov.tw/w/agecare/service-bb]
+家庭托顧(BC碼) [https://www.careyou.ntpc.gov.tw/w/agecare/service-bc]
+喘息服務(G碼) [https://www.careyou.ntpc.gov.tw/w/agecare/service-g]
+聘僱外籍看護工家庭短期替代照顧服務(S碼) [https://www.careyou.ntpc.gov.tw/w/agecare/service-s]
+住宿式機構服務 [https://www.careyou.ntpc.gov.tw/w/agecare/Residential]
+家庭照顧者支持服務 [https://www.careyou.ntpc.gov.tw/w/agecare/Family]
+巷弄長照站 [https://www.careyou.ntpc.gov.tw/w/agecare/Hubbased]
+長照創新
+三水喜相逢-長照創新園區 [https://www.careyou.ntpc.gov.tw/w/agecare/Sanshui-Happy]
+有FU長照站 [https://www.careyou.ntpc.gov.tw/w/agecare/YouFu]
+長照機構
+高齡幸福設施爭取回饋空間 [https://www.careyou.ntpc.gov.tw/w/agecare/1150601saipsfe]
+新北市機構名冊 [https://www.careyou.ntpc.gov.tw/w/agecare/InstitutionalRoster]
+長照機構申設
+居家式長照機構 [https://www.careyou.ntpc.gov.tw/w/agecare/inst-home]
+社區式長照機構
+籌設 [https://www.careyou.ntpc.gov.tw/w/agecare/inst-prepare]
+設立與變更 [https://www.careyou.ntpc.gov.tw/w/agecare/inst-establish]
+住宿式長照機構
+法人設立與登記 [https://www.careyou.ntpc.gov.tw/w/agecare/inst-corp-establish]
+機構籌設 [https://www.careyou.ntpc.gov.tw/w/agecare/inst-org-prepare]
+機構設立 [https://www.careyou.ntpc.gov.tw/w/agecare/inst-org-establish]
+長照服務特約
+個案管理(A碼) [https://www.careyou.ntpc.gov.tw/w/agecare/contract-a]
+服務碼別
+居家服務(BA碼) [https://www.careyou.ntpc.gov.tw/w/agecare/contract-ba]
+專業服務(C碼) [https://www.careyou.ntpc.gov.tw/w/agecare/contract-c]
+交通接送服務(D碼) [https://www.careyou.ntpc.gov.tw/w/agecare/contract-d]
+日照服務(BB碼) [https://www.careyou.ntpc.gov.tw/w/agecare/contract-bb]
+家庭托顧服務(BC碼) [https://www.careyou.ntpc.gov.tw/w/agecare/contract-bc]
+喘息服務(G碼) [https://www.careyou.ntpc.gov.tw/w/agecare/contract-g]
+聘僱外籍看護工家庭短期替代照顧服務(S碼) [https://www.careyou.ntpc.gov.tw/w/agecare/contract-s]
+居家醫師 [https://www.careyou.ntpc.gov.tw/w/agecare/Home-Doctor]
+核銷專區 [https://www.careyou.ntpc.gov.tw/w/agecare/ReimbursementZone]
+變更契約 (共通) [https://www.careyou.ntpc.gov.tw/w/agecare/ContractAmendment]
+(行政契約)安寧緩和照護社區網絡計畫 [https://www.careyou.ntpc.gov.tw/w/agecare/NetworkProgram]
+115年不預先實地查核指標 [https://www.careyou.ntpc.gov.tw/w/agecare/On-site]
+業務獎補助申請
+各補助項目 [https://www.careyou.ntpc.gov.tw/w/agecare/Various-Subsidy-Item]
+出院準備醫院 [https://www.careyou.ntpc.gov.tw/w/agecare/Hospital-Discharge]
+社區安寧特約單位
+新北市長照專業人員暨機構業務申辦網 [https://www.careyou.ntpc.gov.tw/w/agecare/ltc-system]
+長照人員
+認證/登錄/報備
+認證 [https://www.careyou.ntpc.gov.tw/w/agecare/Personnelcertificat]
+初次發證
+照顧服務人員(照顧服務員、生活服務員或家庭托顧服務員) [https://www.careyou.ntpc.gov.tw/w/agecare/CNA]
+居家服務督導員 [https://www.careyou.ntpc.gov.tw/w/agecare/Caregiver]
+教保員、社會工作人員（包括社會工作師）及醫事人員 [https://www.careyou.ntpc.gov.tw/w/agecare/Social-Worker]
+照顧管理人員(照顧管理專員及照顧管理督導) [https://www.careyou.ntpc.gov.tw/w/agecare/Case-Manager]
+社區整合型服務中心個案管理人員 [https://www.careyou.ntpc.gov.tw/w/agecare/TypeACase-Manager]
+補發(遺失) [https://www.careyou.ntpc.gov.tw/w/agecare/ReportingforSuppor]
+換發(損壞或姓名證號變更) [https://www.careyou.ntpc.gov.tw/w/agecare/Change]
+更新(文件屆期或已逾期) [https://www.careyou.ntpc.gov.tw/w/agecare/renew]
+人員異動 [https://www.careyou.ntpc.gov.tw/w/agecare/PersonnelChanges]
+人員訓練
+照服員訓練 [https://www.careyou.ntpc.gov.tw/w/agecare/Caregiver--Training]
+居督訓練 [https://www.careyou.ntpc.gov.tw/w/agecare/Resident-Supervisor]
+A個管員訓練 [https://www.careyou.ntpc.gov.tw/w/agecare/A-tube-training]
+醫事人員再教育 [https://www.careyou.ntpc.gov.tw/w/agecare/Continuing-Education]
+長照交通駕駛訓練 [https://www.careyou.ntpc.gov.tw/w/agecare/Driver-Training]
+公開資訊
+長照宣導素材 [https://www.careyou.ntpc.gov.tw/w/agecare/dl-promo]
+參考資料下載 [https://www.careyou.ntpc.gov.tw/w/agecare/dl-handbook]
+長照整合計劃 [https://www.careyou.ntpc.gov.tw/w/agecare/dl-public]
+人事園地 [https://www.careyou.ntpc.gov.tw/w/agecare/HR]
+性別主流化 [https://www.careyou.ntpc.gov.tw/w/agecare/GM]
+廉政專區
+廉政平臺 [https://www.careyou.ntpc.gov.tw/w/agecare/Integrity]
+陽光法案 [https://www.careyou.ntpc.gov.tw/w/agecare/sunlaw]
+會計專區-公務月報 [https://www.careyou.ntpc.gov.tw/w/agecare/Account1]
+會計專區-年度預算、決算及經費報支 [https://www.careyou.ntpc.gov.tw/w/agecare/Account2]
+促參專區
+銀新未來城 [https://www.careyou.ntpc.gov.tw/w/agecare/SilverNew]
+違反長期照顧服務法裁處資訊專區 [https://www.careyou.ntpc.gov.tw/w/agecare/violation]
+失智症共照網 [https://www.missing.ntpc.gov.tw/w/missing/Index]
+:::
+服務條款 [https://www.careyou.ntpc.gov.tw/w/agecare/terms]
+隱私權政策 [https://www.careyou.ntpc.gov.tw/w/agecare/PrivacyPolicy]
+資訊安全政策 [https://www.careyou.ntpc.gov.tw/w/agecare/security]
+網站導覽 [https://www.careyou.ntpc.gov.tw/w/agecare/SiteMap]
+電話總機： (02)22577155
+地址： 220205新北市板橋區英士路192-1號
+為民服務時間： 週一至週五08:30~12:30及13:30~17:30 (國定假日除外)
+申訴專線： 1999
+copyright©2025新北市政府高齡及長期照顧處.All Right Reserved.ce.
+瀏覽人數：6920
+網站最後更版時間：2026-06-16
+今日日期：2026-11-08
+有其他問題嗎？
+長照申請
+[https://service.ntpc.gov.tw/eservice/Ac124014.action]
+長照服務專線
+[tel:1966]
+各地衛生所
+[https://www.google.com.tw/maps/search/%E8%A1%9B%E7%94%9F%E6%89%80]
+申訴電話
+[tel:1999]
+返回頂部

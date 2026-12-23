@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="180" viewBox="0 0 460 180">
+  <rect width="460" height="180" fill="#eff6ff" rx="8"/>
+  <!-- Navbar hint -->
+  <rect width="460" height="44" fill="#ffffff" rx="8"/>
+  <rect y="36" width="460" height="8" fill="#ffffff"/>
+  <circle cx="28" cy="22" r="8" fill="#2563eb" opacity="0.2"/>
+  <rect x="44" y="16" width="60" height="12" rx="4" fill="#2563eb" opacity="0.3"/>
+  <rect x="300" y="14" width="60" height="16" rx="8" fill="#2563eb" opacity="0.7"/>
+  <!-- Page title area -->
+  <rect x="24" y="56" width="120" height="20" rx="4" fill="#1e40af" opacity="0.8"/>
+  <rect x="24" y="84" width="200" height="10" rx="3" fill="#93c5fd"/>
+  <rect x="24" y="100" width="160" height="10" rx="3" fill="#93c5fd"/>
+  <!-- Module cards -->
+  <rect x="24" y="122" width="120" height="44" rx="6" fill="#2563eb" opacity="0.15"/>
+  <rect x="32" y="130" width="60" height="8" rx="3" fill="#1d4ed8" opacity="0.6"/>
+  <rect x="32" y="144" width="40" height="6" rx="3" fill="#3b82f6" opacity="0.5"/>
+  <rect x="158" y="122" width="120" height="44" rx="6" fill="#2563eb" opacity="0.12"/>
+  <rect x="166" y="130" width="60" height="8" rx="3" fill="#1d4ed8" opacity="0.5"/>
+  <rect x="166" y="144" width="40" height="6" rx="3" fill="#3b82f6" opacity="0.4"/>
+  <rect x="292" y="122" width="120" height="44" rx="6" fill="#2563eb" opacity="0.10"/>
+  <rect x="300" y="130" width="60" height="8" rx="3" fill="#1d4ed8" opacity="0.4"/>
+  <rect x="300" y="144" width="40" height="6" rx="3" fill="#3b82f6" opacity="0.3"/>
+  <!-- Label -->
+  <text x="230" y="70" font-family="sans-serif" font-size="13" font-weight="600" fill="#1e40af" text-anchor="middle">學習課程</text>
+</svg>

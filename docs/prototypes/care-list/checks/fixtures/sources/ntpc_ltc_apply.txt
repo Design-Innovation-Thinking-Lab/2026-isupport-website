@@ -1,0 +1,461 @@
+URL: https://service.ntpc.gov.tw/eservice/Ac124014.action
+FETCHED: 2026-11-08
+HTTP: 200
+---
+新北市政府申辦E服務
+長期照顧服務
+跳到主要內容區塊
+:::
+回雲端櫃檯
+．網站導覽 [https://service.ntpc.gov.tw/service/SiteMap.action]
+．會員登入
+．會員註冊
+回雲端櫃檯
+您好
+登出
+漢堡選單icon
+我的申辦案件 [https://service.ntpc.gov.tw/eservice/MyCaseList.action]
+滿意度意見調查表 [https://docs.google.com/forms/d/e/1FAIpQLScJFpCl1d00B_1pN8anB39XUIfAMRzj9Irttcy8FaUlbLT2og/viewform?formkey=dG9ORjdQWTEyUFc1SWtYc0lpUXBUVVE6MQ#gid=3]
+機關案件處理期限表
+公所案件處理期限表
+免書證證明文件
+相關連結 [https://service.ntpc.gov.tw/eservice/RelatedLink.action]
+::: 現在位置：
+首頁
+健康醫療專區
+長期照顧服務
+線上申辦同意書
+以下說明詳述在使用線上申辦服務時， 您必須瞭解的相關事項，請您詳細閱讀！
+本作業係依循電子簽章法，建置安全及可信賴之網路環境，透過網際網路進行線上申辦。
+依電子簽章法第四條第一項及第九條第一項規定，為維護使用者之契約自由原則，
+本人同意以使用本系統產製具有電子簽章之電子文件作為通信及交易之基礎， 取代傳統公私領域之書面文件及簽名、蓋章確定之相關法律責任。
+申請人於使用網路作業進行線上申辦前應先查閱本網站各項最新消息及案件說明。
+申請人於步驟二資料檢視時，請詳細確認申請資料是否正確，一旦按下完成送出，本府立即受理您的案件，無法取消案件。
+申請人於步驟三受理完成，可將您的申辦案件資訊，進行列印或儲存申辦資訊，如您的線上申辦須郵寄資料亦可於本步驟列印郵寄封面及檢核表。
+本網站將保證您個人身分資料的私密性，在未徵求您同意前，
+不會任意將您的個人資料作任何商業用途，或洩漏給第三者。但以下狀況除外：
+6.1 基於法律規定。
+6.2 司法機關基於法定程序要求。
+6.3 您已於線上申辦使用免書證謄本服務，同意本府承辦同仁代為電子查調。
+6.4 為保障本網站或其他使用者之權益。
+申請人未遵守本同意書規定致生損害等，將自行負責。
+為求慎重周詳，保障申請人權益，本府得保有修改本同意書及使用規定的權利。
+本同意書未規定之事項，得依主管機關之相關法令規定及內部管理之相關規定辦理。
+申請人勾選「我同意」，並按下「確定」鍵後，視同申請人已仔細審閱明白上述各條規定，並完全同意遵守各條款之約定。
+我同意
+確定
+長期照顧服務
+申辦案件作業流程
+1
+填寫資料
+2
+檢視資料
+3
+受理完成
+*表示該欄位為必填
+申請人/代理人基本資料
+申請日期
+{{ac124014.caseDT}}
+姓名
+姓名
+{{applNameP}}
+公司名稱
+公司名稱
+{{applNameC}}
+性別
+男
+女
+其他
+不填答
+性別
+{{applSex=='M'?'男':applSex=='F'?'女':applSex=='U'?'其他':'不填答'}}
+身分證字號
+格式錯誤，請輸入AXXXXXXXXX格式!
+身分證字號
+{{applPid}}
+統一編號
+統一編號
+{{applCid}}
+聯絡人姓名
+聯絡人姓名
+{{applContName}}
+出生日期
+民國年
+月份
+日期
+範例:106年1月1日
+輸入出生日期超出最大範圍
+輸入出生日期小於最小範圍
+出生日期
+{{birthYear}}年{{birthMonth}}月{{birthDay}}日
+市內電話
+區碼
+電話號碼
+分機
+市內電話
+({{applPhoneArea}}) {{applPhone}} # {{applPhoneExt}}
+({{applPhoneArea}}) {{applPhone}}
+{{applPhone}} # {{applPhoneExt}}
+{{applPhoneExt}}
+行動電話
+市內及行動電話擇一輸入
+行動電話
+{{applMobile}}
+傳真號碼
+電子郵件
+Email 格式錯誤
+電子郵件
+{{applEmail}}
+通訊地址
+--請選擇--
+--請選擇--
+{{applTown.zipCode}}
+詳細地址
+字數過短
+通訊地址
+{{applCity.cityName}}{{applTown.areaName}}{{applAddr}}
+申辦內容
+需服務者基本資料
+姓名
+字數過短
+身分證字號
+格式錯誤，請輸入AXXXXXXXXX格式!
+性別
+男
+女
+出生日期
+民國
+前
+後
+民國年
+月份
+日期
+日期格式錯誤!
+日期格式錯誤!
+電話
+字數過短
+常用語言
+國語
+台語
+客家語
+其它
+常用語言(其它)
+通訊地址
+--請選擇--
+--請選擇--
+{{serviceContTown.zipCode}}
+詳細地址
+字數過短
+戶籍地址
+--請選擇--
+--請選擇--
+{{residenceTown.zipCode}}
+詳細地址
+字數過短
+目前是否領有身心障礙者手冊
+否
+是
+障礙別
+障礙程度
+極重
+重度
+中度
+輕度
+社會福利身分別
+一般戶老人
+中低收入老人
+低收入戶老人
+一般身心障礙者
+中低收入身心障礙者
+低收入戶身心障礙者
+其它
+社會福利身分別(其它)
+目前是否領有政府提供之其它照顧補助費用
+否
+是
+說明原因
+目前是否就業中
+否
+是
+目前需要服務者是否住在機構
+否
+是
+種類機構
+日間機構
+啟智班就學
+住宿型機構
+目前需要服務者是否在最近三個月內有住院(含急診經驗)
+否
+是
+原因
+目前需要服務者之居住狀況
+獨居
+固定與他人同住
+輪流與他人同住
+其它
+需要服務者之居住狀況(其他)
+目前是否聘請看護幫忙照顧
+否
+是
+國籍 本籍
+外籍
+是否罹患疾病(含急診經驗)
+否
+是
+疾病名稱
+在沒有人或輔具幫助的情形下，需要服務者無法完成下列哪些活動
+服務者無法完成活動
+吃飯
+上/下床
+室內外走動
+穿衣服
+洗澡
+上廁所
+欲申請服務種類(可複選，至少填一項)
+欲申請服務種類(可複選，至少填一項)
+照顧服務(居家服務/日間照顧/家庭托顧)
+復能照護(居家/社區復能/社區適應/營養吞嚥照護/居家無障礙空間規劃)
+喘息服務（居家喘息/日照喘息/機構喘息/小規模多機能夜間喘息/巷弄長照站臨托)
+交通接送
+居家無障礙環境改善
+輔具服務
+中低收入老人特別照顧津貼
+緊急救援通報系統
+營養餐飲服務
+主要聯絡人基本資料
+姓名
+字數過短
+身分證字號
+格式錯誤，請輸入AXXXXXXXXX格式!
+電話
+(H)
+字數過短
+(手機)
+格式錯誤，請輸入09XXXXXXXX格式!
+通訊地址
+--請選擇--
+--請選擇--
+{{contTown.zipCode}}
+詳細地址
+與需要服務者
+的關係或身分
+服務申請訊息來源
+親朋好友
+里長宣導
+宣導單張或宣導活動
+衛生所
+醫療院所人員告知
+民間團體
+電視
+廣播
+網路
+海報
+報紙
+跑馬燈
+捷運燈箱
+公車車體廣告
+計程車內單張
+手機簡訊
+其他
+應備證件
+應備證件
+應備證件上傳
+格式限制為avi,bmp,cgm,doc,docx,dxf,flc,fli,gif,h.264,jbig,iges,jpeg,isf,midi,mov,mp3,mpeg,mpeg-2,odf,odt,ods,odp,odg,pcx,pdf,png,ppt,pptx,rtf,step,svg,tif,tiff,wav,wdl,xls,xlsx,sml,jpg，全部附件不得超過20MB
+上傳檔案
+{{item.attachFile}}[已上傳]
+刪除上傳檔案
+附件描述{{item.attachDesc}}
+{{item.file.name}}
+刪除上傳檔案
+附件描述
+驗證碼
+圖形碼
+驗證碼輸入錯誤
+注意事項
+無
+重填
+下一步
+長期照顧服務
+申辦案件作業流程
+1
+填寫資料
+2
+檢視資料
+3
+受理完成
+申請人/代理人基本資料
+申請日期：
+{{ac124014.caseDT}}
+申請人姓名：
+{{applNameP}}
+申請人性別：
+{{applSex=='M'?'男':applSex=='F'?'女':applSex=='U'?'其他':'不填答'}}
+身分證字號：
+{{applPid}}
+市內電話：
+{{applPhoneArea}}-{{applPhone}} # {{applPhoneExt}}
+{{applPhoneArea}}-{{applPhone}}
+{{applPhone}} # {{applPhoneExt}}
+{{applPhone}}
+行動電話：
+{{applMobile}}
+傳真號碼：
+{{applFax}}
+電子郵件：
+{{applEmail}}
+通訊地址：
+{{applCity.cityName}}{{applTown.areaName}}{{applAddr}}
+申辦內容
+需服務者基本資料
+申請人姓名：
+{{serviceName}}
+身分證字號：
+{{servicePid}}
+性別：
+{{serviceSex=='1'?'男':'女'}}
+出生日期：
+{{servicePeriod == '1'? '民國前':'民國後'}} {{serviceBirthYear}}年 {{serviceBirthMonth}}月 {{serviceBirthDay}}日
+電話：
+{{servicePhone}}
+常用語言：
+國語
+台語
+客家語
+其它 : {{otherDesc}}
+通訊地址：
+{{serviceContCity.cityName}}{{serviceContTown.areaName}}{{serviceContAddr}}
+戶籍地址：
+{{residenceCity.cityName}}{{residenceTown.areaName}}{{residenceAddr}}
+目前是否領有身心障礙者手冊：
+否
+是 障礙別 : {{obstacleCode}}
+障礙程度：
+極重
+重度
+中度
+輕度
+社會福利身分別：
+一般戶老人
+中低收入老人
+低收入戶老人
+一般身心障礙者
+一般身心障礙者
+低收入戶身心障礙者
+其它 : {{otherDesc}}
+目前是否領有政府提供之其它照顧補助費用：
+否
+是 說明原因 : {{subsidyDesc}}
+目前是否就業中：
+否
+是
+目前需要服務者是否住在機構：
+否
+是
+種類機構：
+{{agencyType == '1' ? '日間機構' : agencyType == '2' ? '啟智班就學' : '住宿型機構'}}
+目前需要服務者是否在最近三個月內有住院(含急診經驗)：
+否
+是
+原因 : {{monthDesc}}
+目前需要服務者之居住狀況：
+獨居
+固定與他人住
+輪流與他人同住
+其他 : {{livingOtherDesc}}
+目前是否聘請看護幫忙照顧：
+否
+是 國籍 : {{careNationality == '1' ? '本籍' : '外籍'}}
+是否罹患疾病(含急診經驗)：
+否
+是 疾病名稱 : {{diseaseName}}
+在沒有人或輔具幫助的情形下，需要服務者無法完成下列哪些活動：
+{{unableDesc}}
+欲申請服務種類(可複選，至少填一項)：
+{{serviceDesc}}
+主要聯絡人基本資料
+申請人姓名：
+{{contName}}
+身分證字號：
+{{contPid}}
+市內電話：
+(H) {{contPhoneH}}、(手機) {{contMobile}}
+通訊地址：
+{{contCity.cityName}}{{contTown.areaName}}{{contAddr}}
+與需要服務者的關係或身分：
+{{contDesc}}
+服務申請訊息來源
+{{infoDesc}}
+應備證件
+我同意行使免書證謄本作業。
+我不同意行使免書證謄本作業，將自行檢附證件。
+應備證件上傳：
+{{filesDesc != "" ? filesDesc : "未上傳檔案"}}
+上一步
+下一步
+長期照顧服務
+申辦案件作業流程
+1
+填寫資料
+2
+檢視資料
+3
+受理完成
+申請日期：
+{{ac124014.caseDT}}
+案件編號：
+{{ac124014.caseNo}}
+案件查詢碼：
+{{ac124014.caseQueryCd}}
+親愛的市民您好：
+有關於您提出的案件相關資料我們收到了，感謝您的通知，並且給予我們服務的機會，我們會盡快處理！本府秘書處分案至權責機關之次日算起，單一機關處理期限為6個工作天，涉數個機關則為10個工作天，並將由主政機關統整後回復。若因案情複雜，致未能在規定期限內辦結，得辦理展期，惟全案原則不得超過30天。
+新北市政府敬上
+回首頁
+列印郵寄封面
+列印申辦資訊
+憑證驗證
+請插入憑證，輸入pin-code，登入後進行申辦
+密碼
+(PIN CODE)
+未安裝跨平台網頁元件！請先升級[跨平台網頁元件 [http://moica.nat.gov.tw/rac_plugin.html] ]
+此版本太舊，請先升級[跨平台網頁元件 [http://moica.nat.gov.tw/rac_plugin.html] ]
+PKCS#11版本資訊：
+驅動程式資訊：
+可用讀卡機：
+tbs:
+tbsEncoding:
+NONE
+base64
+hashAlgorithm:
+SHA1
+SHA256
+SHA384
+SHA512
+nonce:
+withCardSN:
+true
+false
+ResultSigned:
+姓名:
+身分證號統一編號:
+CertInfo:
+CertB64:
+returnCode:
+請使用者務必下載HiCOS卡片管理工具，並且使用HiCOS最新版本，方能完整支援自然人憑證之讀取及使用，以避免用戶PIN碼被鎖或是無法使用之情事發生。
+行動自然人驗證
+身分證字號
+1. 手機需要具備生物辨識功能，且需先安裝內政部之「行動自然人憑證」App ，可至
+App Store下載iOS版App(需要iOS版本15.0以上)或至Google Play下載Android版App(需
+要Android版本9.0以上)，並於App安裝完成後與行動自然人憑證帳號綁定。
+2. 沒有行動自然人憑證者請先至內政部網站註冊 (https://fido.moi.gov.tw/pt/main/login [https://fido.moi.gov.tw/pt/main/login] )
+，首次註冊仍然需要準備自然人憑證IC卡，並用電腦配合讀卡機操作，或用行動裝置的NFC功能靠卡操作
+本府聯絡資訊 [https://www.ntpc.gov.tw/ch/home.jsp?id=1313&parentpath=0,6] |
+為民服務櫃檯服務時間 [https://www.ntpc.gov.tw/ch/home.jsp?id=1102&parentpath=0,6] |
+政府網站資料開放宣告 [https://www.ntpc.gov.tw/ch/home.jsp?id=1104&parentpath=0,6]
+地 址：220242新北市板橋區中山路1段161號 [https://www.ntpc.gov.tw/ch/home.jsp?id=1448&parentpath=0,6]
+業務諮詢：02-29603456 (轉業務機關分機 [https://www.ntpc.gov.tw/ch/home.jsp?id=1313&parentpath=0,6] )
+建議最佳瀏覽器解析度為1024 x768
+建議使用Microsoft Edge、FireFox 、Safari 、Chrome 瀏覽器瀏覽本網站
+[https://accessibility.moda.gov.tw/Applications/Detail?category=20250813141049]
+[https://www.gov.tw/]
+瀏覽人次：0065941130
+回最上方

@@ -1,0 +1,100 @@
+URL: https://ltc.health.gov.taipei/tplcPublic/front/applyInquire
+FETCHED: 2026-11-04
+HTTP: 200
+NOTE: 取自 isupport-v3-collect 快照 s_tp_inquire（2026-11-08 curl 連不上，空回應）
+---
+跳到主要內容區塊
+
+關閉
+
+關鍵字
+
+搜尋
+
+Toggle navigation
+
+[https://ltc.health.gov.taipei/tplcPublic/]
+
+:::
+
+網站導覽 [https://ltc.health.gov.taipei/tplcPublic/front/sitemap]
+
+電子公佈欄 [https://ltc.health.gov.taipei/tplcPublic/front/bulletin]
+
+長照服務宣導 [https://ltc.health.gov.taipei/tplcPublic/front/propaganda]
+
+線上申請及查詢 [https://ltc.health.gov.taipei/tplcPublic/front/onlineService]
+
+首頁 [https://ltc.health.gov.taipei/tplcPublic/]
+
+線上申請及查詢 [https://ltc.health.gov.taipei/tplcPublic/front/onlineService]
+
+申辦進度查詢
+
+字體大小
+變更頁面字體大小：小
+
+變更頁面字體大小：中
+
+變更頁面字體大小：大
+
+:::
+申辦進度查詢
+
+(注意)請民眾確認是否透由「臺北長期照顧資訊網」線上申請長照服務，方可至此頁面查詢申辦進度。
+
+(注意)非透由「臺北市長期照顧資訊網」線上申請長照服務，如您需要任何協助，請打1966諮詢。
+
+案件編號
+
+被照顧者身分證字號
+
+驗證碼
+
+忘記編號 [https://ltc.health.gov.taipei/tplcPublic/front/applyForget]
+
+電子公佈欄
+
+常見問題 [https://ltc.health.gov.taipei/tplcPublic/front/bulletin?fe100Id=287853019]
+
+最新消息 [https://ltc.health.gov.taipei/tplcPublic/front/bulletin?fe100Id=293852176]
+
+長照服務宣傳
+
+長期照顧服務 [https://ltc.health.gov.taipei/tplcPublic/front/propaganda?fe200Id=287853011]
+
+失智服務 [https://ltc.health.gov.taipei/tplcPublic/front/propaganda?fe200Id=268449412]
+
+長照機構資訊 [https://ltc.health.gov.taipei/tplcPublic/front/propaganda?fe200Id=293851410]
+
+長期照顧專業人員 [https://ltc.health.gov.taipei/tplcPublic/front/propaganda?fe200Id=293851441]
+
+線上申請及查詢
+
+線上申請 [https://ltc.health.gov.taipei/tplcPublic/front/onlineService]
+
+查詢申辦進度 [https://ltc.health.gov.taipei/tplcPublic/front/applyInquire]
+
+:::
+
+長照服務專線1966
+
+服務時間：週一~週五 08:30-12:00、13:30-17:30
+
+地址：104022台北市中山區錦州街233號1樓
+
+Copyright © 2018 版權所有 臺北市政府衛生局
+
+網站更新日期：115/03/31
+
+今日瀏覽人次：1224
+
+累積瀏覽人次：1831868
+
+[https://www.gov.taipei/]
+[https://www.gov.tw/]
+[https://accessibility.moda.gov.tw/Applications/Detail?category=20260513100659]
+
+隱私權及資訊安全政策 [https://ltc.health.gov.tw/tplcPublic/front/bulletinDetail/2b033535-a498-4b74-abc3-d8ee0a290907] | 政府網站資料開放宣告 [https://health.gov.taipei/cp.aspx?n=5758A5944BF197D6&ccms_cs=1] | 網站導覽 [https://ltc.health.gov.taipei/tplcPublic/front/sitemap]
+
+瀏覽器建議使用 Google Chrome, Microsoft Edge 或 FireFox 最新版本

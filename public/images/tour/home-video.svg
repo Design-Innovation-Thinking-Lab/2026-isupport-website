@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="180" viewBox="0 0 460 180">
+  <rect width="460" height="180" fill="#faf5ff" rx="8"/>
+  <!-- Navbar hint -->
+  <rect width="460" height="44" fill="#ffffff" rx="8"/>
+  <rect y="36" width="460" height="8" fill="#ffffff"/>
+  <rect x="300" y="14" width="60" height="16" rx="8" fill="#7c3aed" opacity="0.6"/>
+  <!-- Section label -->
+  <rect x="24" y="56" width="140" height="16" rx="4" fill="#6d28d9" opacity="0.7"/>
+  <rect x="24" y="78" width="180" height="8" rx="3" fill="#c4b5fd"/>
+  <!-- Video grid (3 cards) -->
+  <rect x="24" y="98" width="120" height="68" rx="6" fill="#7c3aed" opacity="0.15"/>
+  <rect x="44" y="112" width="80" height="30" rx="4" fill="#7c3aed" opacity="0.25"/>
+  <circle cx="84" cy="127" r="10" fill="#7c3aed" opacity="0.5"/>
+  <polygon points="81,122 81,132 91,127" fill="white" opacity="0.9"/>
+  <rect x="32" y="152" width="60" height="6" rx="3" fill="#6d28d9" opacity="0.4"/>
+
+  <rect x="158" y="98" width="120" height="68" rx="6" fill="#7c3aed" opacity="0.12"/>
+  <rect x="178" y="112" width="80" height="30" rx="4" fill="#7c3aed" opacity="0.2"/>
+  <circle cx="218" cy="127" r="10" fill="#7c3aed" opacity="0.4"/>
+  <polygon points="215,122 215,132 225,127" fill="white" opacity="0.9"/>
+  <rect x="166" y="152" width="60" height="6" rx="3" fill="#6d28d9" opacity="0.3"/>
+
+  <rect x="292" y="98" width="120" height="68" rx="6" fill="#7c3aed" opacity="0.10"/>
+  <rect x="312" y="112" width="80" height="30" rx="4" fill="#7c3aed" opacity="0.18"/>
+  <circle cx="352" cy="127" r="10" fill="#7c3aed" opacity="0.35"/>
+  <polygon points="349,122 349,132 359,127" fill="white" opacity="0.9"/>
+  <rect x="300" y="152" width="60" height="6" rx="3" fill="#6d28d9" opacity="0.25"/>
+  <!-- Label -->
+  <text x="230" y="70" font-family="sans-serif" font-size="13" font-weight="600" fill="#5b21b6" text-anchor="middle">影片與有聲書課程</text>
+</svg>

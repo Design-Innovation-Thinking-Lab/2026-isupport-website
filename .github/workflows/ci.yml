@@ -1,0 +1,93 @@
+# Runs on every push. Uses a fake database address, so it never touches real data.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:1/ci_fake
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
+      # Retried once: downloading Google Fonts occasionally fails the Turbopack build.
+      - name: Build
+        run: |
+          npm run build || {
+            echo "::warning::next build failed once and was retried"
+            npm run build
+          }
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
+      AUTH_SECRET: ci-only-placeholder-not-a-real-secret
+      AUTH_TRUST_HOST: "true"
+      # Baked in at build time; must match e2e/support/test-env.ts.
+      NEXT_PUBLIC_POSTTEST_FORM_URL: https://forms.example.test/posttest?id={studyId}
+      NEXT_PUBLIC_RESEARCH_CONTACT: e2e-contact@example.test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Set up throwaway database
+        run: npx prisma migrate deploy
+      - name: Add sample content
+        run: |
+          npx --yes tsx@4 prisma/seed.ts
+          npx --yes tsx@4 prisma/seed-resources.ts
+      # Retried once: downloading Google Fonts occasionally fails the Turbopack build.
+      - name: Build
+        run: |
+          npm run build || {
+            echo "::warning::next build failed once and was retried"
+            npm run build
+          }
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Browser check
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-check-failure
+          path: test-results/
+          retention-days: 7

@@ -1,0 +1,8 @@
+# 每月檢查 npm 套件有沒有新版，有就開 Pull Request（做法見 README「定期更新套件」）
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5

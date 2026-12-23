@@ -1,0 +1,395 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id              Int       @id @default(autoincrement())
+  emailAddress    String?   @unique @map("email_address")
+  passwordDigest  String?   @map("password_digest")
+  lineId          String?   @unique @map("line_id")
+  lineDisplayName String?   @map("line_display_name")
+  phoneNumber     String?   @unique @map("phone_number")
+  tourCompleted   Boolean?  @map("tour_completed")
+  isAdmin         Boolean?  @map("is_admin")
+  userType        String?   @map("user_type")
+  caregiverType   String?   @map("caregiver_type")
+  isResearchStaff Boolean   @default(false) @map("is_research_staff")
+  emailVerifiedAt DateTime? @map("email_verified_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  sessions            AuthSession[]
+  profile             Profile?
+  progress            LearningProgress[]
+  quizResponses       QuizResponse[]
+  learningEvents      LearningEvent[]
+  verificationTokens  EmailVerificationToken[]
+  passwordResetTokens PasswordResetToken[]
+  logoutFeedback      LogoutFeedback[]
+  participant         Participant?
+  participantBindings ParticipantBinding[]
+  contactLogsWritten  ContactLog[]
+  pageViews           PageView[]
+  loginEvents         LoginEvent[]
+
+  @@map("users")
+}
+
+model AuthSession {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("sessions")
+}
+
+model Profile {
+  id                     Int       @id @default(autoincrement())
+  userId                 Int       @unique @map("user_id")
+  role                   String?
+  city                   String?
+  experienceYears        Int?      @map("experience_years")
+  subRole                String?   @map("sub_role")
+  careRelationship       String?   @map("care_relationship")
+  careStage              String?   @map("care_stage")
+  clinicalRole           String?   @map("clinical_role")
+  workplace              String?
+  ageBracket             String?   @map("age_bracket")
+  gender                 String?
+  educationLevel         String?   @map("education_level")
+  occupation             String?
+  researchConsentGranted Boolean?  @map("research_consent_granted")
+  researchConsentAt      DateTime? @map("research_consent_at")
+  researchConsentVersion String?   @map("research_consent_version")
+  tourDone               Boolean   @default(false) @map("tour_done")
+  createdAt              DateTime  @default(now()) @map("created_at")
+  updatedAt              DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("profiles")
+}
+
+model LearningModule {
+  id          Int      @id @default(autoincrement())
+  title       String?
+  description String?
+  difficulty  Int?
+  position    Int?
+  published   Boolean?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  lessons Lesson[]
+
+  @@map("learning_modules")
+}
+
+model Lesson {
+  id               Int      @id @default(autoincrement())
+  learningModuleId Int      @map("learning_module_id")
+  title            String?
+  audioUrl         String?  @map("audio_url")
+  durationSeconds  Int?     @map("duration_seconds")
+  position         Int?
+  description      String?
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  module         LearningModule     @relation(fields: [learningModuleId], references: [id])
+  quizQuestions  QuizQuestion[]
+  progress       LearningProgress[]
+  learningEvents LearningEvent[]
+
+  @@map("lessons")
+}
+
+model LearningProgress {
+  id                   Int       @id @default(autoincrement())
+  userId               Int       @map("user_id")
+  lessonId             Int       @map("lesson_id")
+  status               String?
+  lastPlaybackPosition Int?      @map("last_playback_position")
+  completedAt          DateTime? @map("completed_at")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
+
+  user   User   @relation(fields: [userId], references: [id])
+  lesson Lesson @relation(fields: [lessonId], references: [id])
+
+  @@unique([userId, lessonId])
+  @@map("learning_progresses")
+}
+
+enum LearningEventKind {
+  play
+  pause
+  resume
+  complete
+
+  @@map("learning_event_kind")
+}
+
+model LearningEvent {
+  id               Int               @id @default(autoincrement())
+  userId           Int               @map("user_id")
+  lessonId         Int               @map("lesson_id")
+  kind             LearningEventKind
+  playbackPosition Int               @map("playback_position")
+  createdAt        DateTime          @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id])
+  lesson Lesson @relation(fields: [lessonId], references: [id])
+
+  @@index([userId, createdAt])
+  @@map("learning_events")
+}
+
+model QuizQuestion {
+  id               Int      @id @default(autoincrement())
+  lessonId         Int      @map("lesson_id")
+  questionText     String   @map("question_text")
+  optionA          String   @map("option_a")
+  optionB          String   @map("option_b")
+  optionC          String   @map("option_c")
+  optionD          String   @map("option_d")
+  optionE          String?  @map("option_e")
+  correctOption    String   @map("correct_option")
+  explanation      String?
+  wrongExplanation String?  @map("wrong_explanation")
+  position         Int?     @default(1)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  lesson    Lesson         @relation(fields: [lessonId], references: [id])
+  responses QuizResponse[]
+
+  @@map("quiz_questions")
+}
+
+model QuizResponse {
+  id              Int      @id @default(autoincrement())
+  userId          Int      @map("user_id")
+  quizQuestionId  Int      @map("quiz_question_id")
+  selectedOptions String[] @map("selected_options")
+  isCorrect       Boolean  @map("is_correct")
+  attemptNumber   Int      @map("attempt_number")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  user         User         @relation(fields: [userId], references: [id])
+  quizQuestion QuizQuestion @relation(fields: [quizQuestionId], references: [id])
+
+  @@unique([userId, quizQuestionId, attemptNumber])
+  @@index([userId, createdAt])
+  @@index([userId, quizQuestionId])
+  @@map("quiz_responses")
+}
+
+model OtpCode {
+  id          Int      @id @default(autoincrement())
+  phoneNumber String   @map("phone_number")
+  code        String
+  expiresAt   DateTime @map("expires_at")
+  used        Boolean  @default(false)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("otp_codes")
+}
+
+model RateLimit {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  count     Int      @default(1)
+  windowEnd DateTime @map("window_end")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([windowEnd])
+  @@map("rate_limits")
+}
+
+model EmailVerificationToken {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  tokenDigest String    @map("token_digest")
+  expiresAt   DateTime  @map("expires_at")
+  usedAt      DateTime? @map("used_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([tokenDigest])
+  @@map("email_verification_tokens")
+}
+
+model PasswordResetToken {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  tokenDigest String    @map("token_digest")
+  expiresAt   DateTime  @map("expires_at")
+  usedAt      DateTime? @map("used_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([tokenDigest])
+  @@map("password_reset_tokens")
+}
+
+model LogoutFeedback {
+  id        Int      @id @default(autoincrement())
+  userId    Int?     @map("user_id")
+  sentiment String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("logout_feedbacks")
+}
+
+model ExternalResource {
+  id           Int       @id @default(autoincrement())
+  title        String?
+  url          String?
+  summary      String?
+  category     String?
+  thumbnailUrl String?   @map("thumbnail_url")
+  reviewedAt   DateTime? @map("reviewed_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@map("external_resources")
+}
+
+enum ParticipantStatus {
+  enrolled
+  completed
+  withdrawn
+
+  @@map("participant_status")
+}
+
+/// 受測者組別：介入組、等待組（收案當天綁定，收案後約一個月才開始使用）。可空，未設定的視同介入組計算使用天數。
+enum StudyGroup {
+  intervention
+  waitlist
+
+  @@map("study_group")
+}
+
+/// 研究受測者。資料由前測 Google Form 匯入，受測者在 /join 綁定自己的帳號後 userId 才有值。
+model Participant {
+  id               Int               @id @default(autoincrement())
+  /// 研究編號（如 F01），存去空白、轉大寫後的值
+  studyId          String            @unique @map("study_id")
+  userId           Int?              @unique @map("user_id")
+  fullName         String?           @map("full_name")
+  /// 聯絡電話；不用 User.phoneNumber（那欄唯一且屬於登入身分）
+  contactPhone     String?           @map("contact_phone")
+  /// 表單全部答案，題目標題為 key
+  formData         Json?             @map("form_data")
+  formSubmittedAt  DateTime?         @map("form_submitted_at")
+  status           ParticipantStatus @default(enrolled)
+  /// 狀態改成「已退出」的時間；改回其他狀態時清空。研究匯出只算這個時間之前的活動（研究者 2026-12-22 定）
+  withdrawnAt      DateTime?         @map("withdrawn_at")
+  /// 研究助理寫的備註（只有助理會改）
+  note             String?
+  /// 系統寫的標記（例如前測匯入的「編號重複」），助理在詳細頁只能看或清除，和 note 分開存才不會互相覆寫
+  systemNote       String?           @map("system_note")
+  /// 組別，由研究助理在詳細頁設定；空值代表還沒設定
+  studyGroup       StudyGroup?       @map("study_group")
+  /// 等待組開始使用的台北日期（只有日期）；非等待組一律為空
+  usageStartOn     DateTime?         @db.Date @map("usage_start_on")
+  importedAt       DateTime          @default(now()) @map("imported_at")
+  boundAt          DateTime?         @map("bound_at")
+  posttestOpenedAt DateTime?         @map("posttest_opened_at")
+  posttestDoneAt   DateTime?         @map("posttest_done_at")
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+
+  user        User?                @relation(fields: [userId], references: [id])
+  contactLogs ContactLog[]
+  bindings    ParticipantBinding[]
+
+  @@map("participants")
+}
+
+/// 綁定紀錄：受測者每次在 /join 綁定一筆、助理解除綁定時寫 unboundAt。
+/// 同一個帳號解除後重綁同一個編號時，Participant.boundAt 沿用第一次綁定的時間，舊活動才不會從匯出消失。
+model ParticipantBinding {
+  id            Int       @id @default(autoincrement())
+  participantId Int       @map("participant_id")
+  userId        Int       @map("user_id")
+  boundAt       DateTime  @map("bound_at")
+  unboundAt     DateTime? @map("unbound_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  participant Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id])
+
+  @@index([participantId, userId])
+  @@map("participant_bindings")
+}
+
+enum ContactOutcome {
+  answered
+  no_answer
+  rescheduled
+  other
+
+  @@map("contact_outcome")
+}
+
+/// 研究助理的電話關心紀錄
+model ContactLog {
+  id            Int            @id @default(autoincrement())
+  participantId Int            @map("participant_id")
+  staffUserId   Int            @map("staff_user_id")
+  contactedAt   DateTime       @map("contacted_at")
+  outcome       ContactOutcome
+  content       String?
+  nextContactAt DateTime?      @map("next_contact_at")
+  createdAt     DateTime       @default(now()) @map("created_at")
+
+  participant Participant @relation(fields: [participantId], references: [id])
+  staffUser   User        @relation(fields: [staffUserId], references: [id])
+
+  @@index([participantId, contactedAt])
+  @@map("contact_logs")
+}
+
+/// 登入者瀏覽照顧資源與照顧指南頁面的紀錄（路徑不含查詢字串）
+model PageView {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  path      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([userId, path, createdAt])
+  @@map("page_views")
+}
+
+/// 成功登入紀錄；method 為 line／email／phone
+model LoginEvent {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  method    String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+  @@map("login_events")
+}

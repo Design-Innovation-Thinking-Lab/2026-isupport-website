@@ -1,0 +1,3312 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant" id="mainAcScope" ng-app="ac124014App" ng-controller="ac124014Ctrl">
+<head>
+    
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>新北市政府申辦E服務</title>
+<link rel="shortcut icon" href="/eservice/images/ntpc.ico"/>
+
+
+<!-- Bootstrap -->
+<link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+<link href="css/bootstrap-select.min.css" rel="stylesheet" type="text/css">
+<script src="js/jquery.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/modernizr.min.js"></script>
+
+<!--pc-->
+<link href="css/main-style.css" rel="stylesheet" type="text/css">
+<link href="css/style.css" rel="stylesheet" type="text/css">
+
+<!--mobile-->
+<link rel="stylesheet" type="text/css" media="screen and (max-width: 991px)" href="css/main-mobile.css" >
+<link rel="stylesheet" type="text/css" media="screen and (max-width: 991px)" href="css/mobile.css" >
+
+<!-- 跑馬燈 -->
+<link type="text/css" rel="stylesheet" href="css/marquee.css" />
+<!--<script type="text/javascript" src="js/marquee.js"></script> 20210304 移除-->
+<script src="js/scroller-marquee.js"></script><!-- 20210304 更換新套件 -->
+
+
+<!-- 主選單 -->
+<link href="css/sm-core-css.css" rel="stylesheet" type="text/css">
+<link href="css/sm-blue.css" rel="stylesheet" type="text/css">
+<script src="js/mainmenu.js"></script>
+
+<!--slick-->
+<link href="css/slick.css" rel="stylesheet" type="text/css">
+<link href="css/slick-theme.css" rel="stylesheet" type="text/css">
+<script src="js/slick.min.js" type="text/javascript"></script>
+
+
+	
+<script type="text/javascript" src="/eservice/js/jquery.blockUI.js"></script>
+<script type="text/javascript" src="/eservice/js/angular.min.js"></script>
+
+<script type="text/javascript" src="/eservice/js/ui-bootstrap.min.js"></script>
+<!--<script type="text/javascript" src="/eservice/js/angular-locale_zh-tw.js"></script>                                 
+ <script type="text/javascript" src="/eservice/js/angular-cookies.min.js"></script>-->  
+
+<script type="text/javascript" src="/eservice/js/localize.js"></script>	
+<script type="text/javascript" src="/eservice/js/angular-translate.min.js"></script>
+<script type="text/javascript" src="/eservice/js/angular-sanitize.min.js"></script>
+<script type="text/javascript" src="/eservice/js/ui-bootstrap-tpls-0.11.2.min.js"></script>
+<script type="text/javascript" src="/eservice/js/dialogs-default-translations.min.js"></script>
+<script type="text/javascript" src="/eservice/js/dialogs.translations.zh_TW.js"></script>
+<script type="text/javascript" src="/eservice/js/dialogs.min.js"></script>
+<script type="text/javascript" src="/eservice/js/angular-localdate.js"></script>
+<script type="text/javascript" src="/eservice/js/angular-busy.min.js"></script>
+<script type="text/javascript" src="/eservice/js/angular-file-upload.min.js"></script>
+<script type="text/javascript" src="/eservice/js/angular-Thumb.js"></script>
+<script type="text/javascript" src="/eservice/js/html2canvas.js"></script>
+<script type="text/javascript" src="/eservice/js/jwt.js"></script>
+          
+<script type="text/javascript" src="/eservice/js/jquery.md5.js"></script>
+<script type="text/javascript" src="/eservice/js/common.js"></script>
+<script type="text/javascript" src="/eservice/js/jspdf.min.js"></script>
+<script type="text/javascript" src="/eservice/js/moment.js"></script>
+
+<script type="text/javascript" src="/eservice/js/jquery-ui.js"></script>
+<!-- <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css"> -->
+<link href="css/jquery-ui.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="/eservice/js/datepicker-zh-TW.js"></script>
+
+<script src="/eservice/popup/popMember.js"></script>
+<script src="/eservice/popup/popupCaseCancel.js"></script>
+<script>
+var contextPath = '/eservice';
+function returnHomeL() {
+	var id = $("#id").val();
+	if(id==''){
+		id = btoa(sessionId);
+		$("#id").val(id);
+	};
+	$("#showLinkForm").attr("action","/service/Index.action?dispatch=loginOk");
+	$("#showLinkForm").submit();
+}
+function returnHome() {
+	
+	$("#showLinkForm").attr("action","/service/Index.action");
+	$("#showLinkForm").submit();
+}
+function toHome() {
+	window.location = contextPath + "/Index.action";
+}
+function toAffiche() {
+	var url = "/eservice/Affiche.action";
+	window.open(url, '_blank','noopener');
+}
+function caseQuery() {
+	//var checkUrl = "/eservice/checkVerifyCodeCaseQuery.action";
+	if($("#caseNo").val() == ''){
+		alert('請輸入正確案件編號!');
+		$("#caseNo").focus();
+		return;
+	}
+	if($("#caseQueryCd").val() == ''){
+		alert('請輸入正確案件查詢碼!');
+		$("#caseQueryCd").focus();
+		return;
+	}
+	if($("#caseQueryVerifyCd").val() == ''){
+		alert('請輸入正確驗證碼!');
+		$("#caseQueryVerifyCd").focus();
+		return;
+	}
+	var re = new RegExp('[\'"\?*_%&]');
+	var caseNo = $("#caseNo").val();
+	if(re.test(caseNo)){
+		alert('請正確輸入案件編號、案件查詢碼及驗證碼!');
+		return;
+	}
+	var caseNoV = caseNo.substring(7,8);
+	if(caseNoV.charCodeAt(0)==8208 ||
+		caseNoV.charCodeAt(0)==8209 ||
+		caseNoV.charCodeAt(0)==8210 ||
+		caseNoV.charCodeAt(0)==8722 ||
+		caseNoV.charCodeAt(0)==8211 ||
+		caseNoV.charCodeAt(0)==8212 ||
+		caseNoV.charCodeAt(0)==65112 ||
+		caseNoV.charCodeAt(0)==65123 ||
+		caseNoV.charCodeAt(0)==65293 
+			){
+		caseNo = caseNo.substring(0,7) + "-" 
+			+ caseNo.substring(8,12);
+	}
+	var url = "/eservice/CaseQuery.action";
+	var cqform = $('<form action="' + url + '" method="post" target="_new" id = "cqform">' +
+		'<input type="text" name="caseNo" value="' +  caseNo + '" />' +
+		'<input type="text" name="caseQueryCd" value="' +  $("#caseQueryCd").val() + '" />' +
+		'<input type="text" name="caseQueryVerifyCd" value="' +  $("#caseQueryVerifyCd").val() + '" />' +
+		'</form>');
+	$('body').append(cqform);
+	$("#caseNo").val('');
+	$("#caseQueryCd").val('');
+	$("#caseQueryVerifyCd").val('');
+	cqform.submit();
+	$('#search-info').removeClass('in');
+	$('#search-info-a').addClass('collapsed');
+	cqform.remove();
+	setTimeout(function(){
+		reloadCaseQuery();		
+	},5000);
+}
+
+function Show(){		
+	$("#eyeShow")[0].style.display='none';
+	$("#eyeHide")[0].style.display='block';
+	$("#caseQueryCd").attr('type','text');
+}
+function Hide(){		
+	$("#eyeHide")[0].style.display='none';
+	$("#eyeShow")[0].style.display='block';
+	$("#caseQueryCd").attr('type','password');
+}
+</script>
+<script type="text/javascript">
+	var contextPath = "/eservice";
+	var displayName = '';
+	var wordId = '';
+	var account = '';
+	//var sessionId = '';
+	var sessionId = '';
+	var state;
+	var nonce;
+	var userInfoUrl;
+	var scope;
+	var clientSecrect;
+	var memberUrl;
+	
+	$(document).ready(function() {
+		if (!displayName) {
+			displayName = '';
+		}
+		refreshHeader(displayName);
+	});
+	
+	function refreshHeader(displayName) {
+		if (displayName) {
+			$("#siteMap1").show();
+			$("#siteMap2").hide();
+			$("#lbDisplayName").text(displayName);
+		} else {
+			$("#siteMap1").hide();
+			$("#siteMap2").show();
+			$("#LabelID").empty();
+		}
+	}
+	
+	function implicitLogin() {
+		state = "ST-" + (new Date()).getTime();
+		nonce = "NO-" + (new Date()).getTime();
+		var w = window.open('/eservice/memberService.action', 'oauth', 'width=500,height=700');
+	}
+	function setOauthParams(oauthParamsPassed) {
+    	this.oauthParams = oauthParamsPassed;
+	}
+	function getOAuthParams() {
+	    return this.oauthParams;
+	}
+	function callApi() {
+		
+    	var params = this.getOAuthParams();
+    	var id_token = params['id_token'];
+        var token = jwt.WebTokenParser.parse(id_token);
+        var token_type = params['token_type'];
+        var access_token = params['access_token'];
+        if (params['error']) {
+	          alert(params['error_description']);
+		} else {					   	
+			$.ajax({
+			    method: 'POST',
+			    url: 'initLogin.action',
+			    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+			    dataType: "json",
+				success : function(response) {					
+		   			clientSecrect = response.clientSecrect;
+		   			userInfoUrl = response.userInfoUrl;
+	            	if (token.verify(clientSecrect) === false) {
+	              		alert("不正確的 id token ....");
+	            	} else {
+	      		   		$.ajaxSetup({
+	    			   		headers: {
+		    			     	'Authorization': token_type + ' ' + access_token
+	    			   		}
+	    				});
+						$.ajax({
+			                'url': userInfoUrl,
+	                		'method': 'POST',
+	                		'headers': {'Authorization': token_type + ' ' + access_token},
+	                		'dataType': 'json',
+	                		'success': function (data) {
+		                	 	$.ajax({
+	                      			'url': 'userToSessionLogin',
+	                      			'method': 'POST',
+	                      			'data': 'userInfo=' + JSON.stringify(data),
+	                      			'headers': {'Content-Type': 'application/x-www-form-urlencoded'},
+	                      			'dataType': 'json',
+	                      			'success': function (data) {
+	                      				var callApiUrl = '';
+				                      	if("/eservice/Index.action?dispatch=loginOk".includes(callApiUrl)){
+				                      		document.location = "/eservice/Index.action?dispatch=loginOk";
+				                      	}else{
+				                      		alert('Login Error');	
+				                      	}
+	                      			}
+	                   		 	});
+	                		}
+						});
+					}
+				},
+				error : function() {}
+		   		});		   	
+		}
+	}
+	
+    
+      function showMemberUrl() {
+    	  /* var url = ''; */
+    	  var url = '';
+    	  if (!displayName) {
+    		  memberUrl = url;
+    	  } else {
+    		  memberUrl = url + "/tokenLogin?accessToken=&status=";  
+    	  }
+    	  window.open(memberUrl, '_blank');
+      }
+  	function dispatchLogout(){
+		var url = "/eservice/Logout.action";
+
+		var cqform = $('<form action="' + url + '" method="post">' +
+					'<input type="text" name="dispatch" value="logout" />' +
+					'</form>');
+		$('body').append(cqform);
+		cqform.submit();
+	}
+  	function viewForm(type) {
+    	var url = "/eservice/exportTermTableGenAcFormPdf.action?";
+    	if(type=='1'){
+    		url+='type=U';
+    	}else if(type=='2'){
+    		url+='type=C';   		
+    	}else if(type=='3'){
+    		url+='type=N';   		
+    	}
+		window.open(url, '_blank' ,'width=700, height=700 , resizable=no','noopener');
+	};
+</script>
+<noscript> <p>您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態</p> </noscript>   
+    <title>長期照顧服務</title>
+    <script src="/eservice/popup/popMember.js"></script>
+    <script src="/eservice/js/dirPagination.js"></script>
+	<script src="/eservice/popup/popIsAgreeCheck.js"></script>
+    <script type="text/javascript">
+    	var gItemId = '124014';
+    	var gItemName = '長期照顧服務';
+		
+var app = angular.module('ac124014App', ['localization','ui.bootstrap','ui.bootstrap.datepicker','dialogs.main','pascalprecht.translate','dialogs.translations.zh_TW','angularUtils.directives.dirPagination','angularFileUpload','angular-thumbnail']);   
+
+app.controller('ac124014Ctrl',function($scope,$filter,$http,localize,$rootScope,$timeout,$translate,dialogs,FileUploader) {
+	  
+	
+
+	$scope.mode = '';
+	$scope.successFileList = [];
+	$scope.errorFileList = [];
+	
+	$scope.updateApplyCity = function (selectedValue) {
+	    $scope.applyTowns = selectedValue.areaList;
+	};
+	
+	$scope.updateCity = function (selectedValue) {
+	    $scope.selTowns = selectedValue.areaList;
+	};
+	
+	$scope.updateResidenceCity = function (selectedValue) {
+	    $scope.residenceTowns = selectedValue.areaList;
+	};
+	
+	$scope.updateContCity = function (selectedValue) {
+	    $scope.contTowns = selectedValue.areaList;
+	};
+	
+    var controller = $scope.controller = {
+	        isImage: function(item) {
+	            var type = '|' + item.type.slice(item.type.lastIndexOf('/') + 1) + '|';
+	            return 'avi|bmp|cgm|doc|docx|dxf|flc|fli|gif|h.264|jbig|iges|jpeg|isf|midi|mov|mp3|mpeg|mpeg-2|odf|odt|ods|odp|odg|pcx|pdf|png|ppt|pptx|rtf|step|svg|tif|tiff|wav|wdl|xls|xlsx|sml|jpg'.indexOf(type) !== -1;
+	        }
+	};
+	
+    var uploader = $scope.uploader = new FileUploader({
+        url: 'upAcAttach.action',
+        queueLimit :10
+	});
+	
+	uploader.filters.push({
+	        name: 'customFilter',
+	        fn: function(item /*{File|FileLikeObject}*/, options) {
+	            return this.queue.length < 10;
+	        }
+	});
+
+	uploader.onBeforeUploadItem = function(item) {
+		var existIdx = ($scope.existFileList == undefined) ? 0 : $scope.existFileList.length;
+		existIdx += ($scope.removeFileList == undefined) ? 0 : $scope.removeFileList.length;
+		 
+		formData = [{
+			caseNo: $scope.ac124014.caseNo,
+			fileSeq:item.index + existIdx,
+			fileDesc:item.fileDesc==undefined?'':item.fileDesc,
+			uploaderType : item._file.uploaderType==undefined ? 'P':item._file.uploaderType
+		}];
+		Array.prototype.push.apply(item.formData, formData);
+	};
+
+	$scope.doLogin = function() {
+		var noCertificate = 'Y';
+		if (noCertificate && noCertificate == 'Y') {
+			$scope.doAgree();
+		} else {
+			document.location = "Ac124014.action?userMode=login";
+		}
+	};
+
+	/**
+	 * 登入後按下確定統一呼叫此method, 裡面的程式目前戰定是這樣
+	 */
+	$scope.doVerify = function() {
+		var applCertifyCid = $("#userId");	//login.jsp的欄位，用來儲存憑證序號
+
+		//呼叫登入action，接下去流程
+		$http({
+				method: 'GET',
+				url: 'verifyAc124014.action',
+				data: 'applCertifyCid=' + applCertifyCid
+		}).success(function(response) {
+			if (response.errMessage) {
+				alert(response.errMessage);
+			} else {
+				$scope.doAgree();
+
+				//$scope.mode = 'add';
+				//location.reload();
+			}
+		});
+	};
+	
+	$scope.doCancel = function() {
+		 
+	};
+	
+	$scope.doAgree = function() {
+		$(".right_block").css("background-color", "#fff");
+		
+		$http({
+			    method: 'POST',
+			    url: 'addAc124014.action'
+		}).success(function(response) {
+			console.log("agree response:" + response);
+			$scope.ac124014 = response.ac124014;
+			$scope.Citys = response.citys;
+			$scope.lockInput = response.lockInput;
+			
+			$scope.servicePeriod = '2';
+			$scope.unableEat = 'N';
+			$scope.unableBed = 'N';
+			$scope.unableWalking = 'N';
+			$scope.unableWear = 'N';
+			$scope.unableBath = 'N';
+			$scope.unableToilet = 'N';
+			$scope.serviceHomeService= 'N'; 
+		    $scope.serviceHomeRespite = 'N';
+		    $scope.serviceEmergency= 'N';
+		    $scope.serviceHomeImprove = 'N';
+		    $scope.serviceHomeHealthCare = 'N';
+		    $scope.serviceHomeNutrition = 'N';
+		    $scope.serviceHomeRehabilitate = 'N';
+		    $scope.serviceAgencyWheezing = 'N';
+		    $scope.serviceDayCare = 'N';
+		    $scope.serviceCommuRehabilitate = 'N'; 
+		    $scope.serviceHomeCare = 'N';
+		    $scope.serviceHomePharmacist = 'N'; 
+		    $scope.serviceElderlyFood = 'N';
+		    $scope.serviceTrafficShuttl = 'N';
+		    $scope.serviceElderlyAids = 'N';
+		    $scope.serviceHospiceCare = 'N';
+			$scope.infoFriend = 'N';
+			$scope.infoLeaderAdvocacy = 'N';
+			$scope.infoOutreachActivities = 'N';
+		    $scope.infoMedicalStaff = 'N';
+			$scope.infoCivilGroup = 'N';
+			$scope.infoTv = 'N';
+			$scope.infoBroadcast = 'N';
+			$scope.infoNetwork = 'N';
+			$scope.infoPoster = 'N';
+			$scope.infoNewspaper = 'N';
+			$scope.infoMarquee = 'N';
+			$scope.infoMrtLightbox = 'N';
+			$scope.infoBusBodyAdverst = 'N';
+			$scope.infoTaxBodySheet = 'N';
+			$scope.infoSms = 'N';
+			$scope.infoOther = 'N';
+			if($scope.lockInput) {
+				fillAcCommonField($scope.ac124014);
+			}
+			var obj = $filter('filter')($scope.Citys, function (c) {return c.cityName == '新北市'})[0];
+			$scope.serviceContCity = obj;
+			$scope.updateCity(obj);
+			$scope.residenceCity = obj;
+			$scope.updateResidenceCity(obj);
+			$scope.contCity = obj;
+			$scope.updateContCity(obj);
+			if(!$scope.lockapplCity){
+				$scope.applCity = obj;
+				$scope.updateApplyCity(obj);
+			}
+			$scope.mode = 'add';
+		});
+	};
+	
+	angular.element(document).ready(function () {
+		$('.right_block').css('visibility', 'visible');
+		var isMocia =  'N';
+		$scope.isMocia = isMocia;
+		if(angular.equals($scope.mode,'modify')) {
+	      $(".right_block").css("background-color", "#fff");
+		  $.blockUI({ message: '<h1>資料處理中，請稍候!</h1>' });
+		  $http({
+				 method: 'POST',
+				 url: 'modifyAc124014.action',
+				 data: "modifyCaseNo="+'',
+				 headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+			 }).success(function(response) {
+			   
+				$scope.ac124014 = response.ac124014;
+				$scope.existFileList = response.ac124014.attachList;
+				if($scope.existFileList && uploader){
+				   uploader.queueLimit=uploader.queueLimit-($scope.existFileList.length);
+				}
+				$scope.Citys = response.citys;
+				$scope.lockInput = response.lockInput;
+			   
+				if($scope.lockInput) {
+				   fillAcCommonField($scope.ac124014);
+				}
+			   
+				$scope.serviceName = $scope.ac124014.serviceName;
+				$scope.servicePid = $scope.ac124014.servicePid;
+				$scope.serviceSex = $scope.ac124014.serviceSex;
+				$scope.servicePeriod = $scope.ac124014.servicePeriod;
+				
+				if($scope.ac124014.serviceBirthday != null && $scope.ac124014.serviceBirthday != undefined){
+					var serviceBirthday = new Date($scope.ac124014.serviceBirthday);
+					if($scope.ac124014.servicePeriod == '1')
+						$scope.serviceBirthYear = 1911 - serviceBirthday.getFullYear();
+					else
+						$scope.serviceBirthYear = serviceBirthday.getFullYear()-1911;
+					$scope.serviceBirthMonth = serviceBirthday.getMonth()+1;
+					$scope.serviceBirthDay = serviceBirthday.getDate();
+				}
+				
+				$scope.servicePhone = $scope.ac124014.servicePhone;
+				$scope.language = $scope.ac124014.serviceLanguage;
+				$scope.languageOther = $scope.ac124014.serviceLanguageOther;
+				
+				var dfCity1 = $filter('filter')($scope.Citys, function (c) {return c.cityName == $scope.ac124014.serviceContCity;})[0];
+				$scope.serviceContCity = dfCity1;
+				$scope.updateCity(dfCity1);
+				var dfTown1 = $filter('filter')($scope.selTowns, function (c) {return c.areaName == $scope.ac124014.serviceContTown;})[0];
+				$scope.serviceContTown = dfTown1;
+				$scope.serviceContAddr = $scope.ac124014.serviceContAddr;
+				
+				var dfCity2 = $filter('filter')($scope.Citys, function (c) {return c.cityName == $scope.ac124014.serviceResidenceCity;})[0];
+				$scope.residenceCity = dfCity2;
+				$scope.updateResidenceCity(dfCity2);
+				var dfTown2 = $filter('filter')($scope.residenceTowns, function (c) {return c.areaName == $scope.ac124014.serviceResidenceTown;})[0];
+				$scope.residenceTown = dfTown2;
+				$scope.residenceAddr = $scope.ac124014.serviceResidenceAddr;
+				
+				$scope.isHandicapped = $scope.ac124014.serviceIsHandicapped;
+				$scope.obstacleCode = $scope.ac124014.serviceObstacleCode;
+				$scope.obstacleDegree = $scope.ac124014.serviceObstacleDegree;
+				$scope.idCode = $scope.ac124014.serviceIdCode;
+				$scope.otherDesc = $scope.ac124014.serviceOtherDesc;
+				$scope.isSubsidy = $scope.ac124014.serviceIsSubsidy;
+				$scope.subsidyDesc = $scope.ac124014.serviceSubsidyDesc;
+				$scope.isEmployment = $scope.ac124014.serviceIsEmployment;
+				$scope.isLive = $scope.ac124014.serviceIsLive;
+				$scope.agencyType = $scope.ac124014.serviceAgencyType;
+				$scope.monthHopital = $scope.ac124014.service3monthHopital;
+				$scope.monthDesc = $scope.ac124014.service3monthDesc;
+				$scope.livingCondition = $scope.ac124014.serviceLivingCondition;
+				$scope.livingOtherDesc = $scope.ac124014.serviceLivingOtherDesc;
+				$scope.isHiredCare = $scope.ac124014.serviceIsHiredCare;
+				$scope.careNationality = $scope.ac124014.serviceCareNationality;
+				$scope.isDisease = $scope.ac124014.serviceIsDisease;
+				$scope.diseaseName = $scope.ac124014.serviceDiseaseName;
+				$scope.unableEat = $scope.ac124014.serviceUnableEat;
+				$scope.unableBed = $scope.ac124014.serviceUnableBed;
+				$scope.unableWalking = $scope.ac124014.serviceUnableWalking;
+				$scope.unableWear = $scope.ac124014.serviceUnableWear;
+				$scope.unableBath = $scope.ac124014.serviceUnableBath;
+				$scope.unableToilet = $scope.ac124014.serviceUnableToilet;
+				$scope.serviceHomeService = $scope.ac124014.serviceHomeService;
+				$scope.serviceHomeRespite = $scope.ac124014.serviceHomeRespite;
+				$scope.serviceEmergency = $scope.ac124014.serviceEmergency;
+				$scope.serviceHomeImprove = $scope.ac124014.serviceHomeImprove;
+				$scope.serviceHomeHealthCare = $scope.ac124014.serviceHomeHealthCare;
+				$scope.serviceHomeNutrition = $scope.ac124014.serviceHomeNutrition;
+				$scope.serviceHomeRehabilitate = $scope.ac124014.serviceHomeRehabilitate;
+				$scope.serviceAgencyWheezing = $scope.ac124014.serviceAgencyWheezing;
+				$scope.serviceDayCare = $scope.ac124014.serviceDayCare;
+				$scope.serviceCommuRehabilitate = $scope.ac124014.serviceCommuRehabilitate;
+				$scope.serviceHomeCare = $scope.ac124014.serviceHomeCare;
+				$scope.serviceHomePharmacist = $scope.ac124014.serviceHomePharmacist;
+				$scope.serviceElderlyFood = $scope.ac124014.serviceElderlyFood;
+				$scope.serviceTrafficShuttl = $scope.ac124014.serviceTrafficShuttl;
+				$scope.serviceElderlyAids = $scope.ac124014.serviceElderlyAids;
+				$scope.serviceHospiceCare = $scope.ac124014.serviceHospiceCare;
+				$scope.contName = $scope.ac124014.contName;
+				$scope.contPid = $scope.ac124014.contPid;
+				$scope.contPhoneH = $scope.ac124014.contPhoneH;
+				//$scope.contPhoneO = $scope.ac124014.contPhoneO;
+				$scope.contMobile = $scope.ac124014.contMobile;
+				$scope.contIdentity = $scope.ac124014.contIdentity;
+				$scope.contDesc = $scope.ac124014.contDesc;
+				
+				var dfCity3 = $filter('filter')($scope.Citys, function (c) {return c.cityName == $scope.ac124014.contCity;})[0];
+				$scope.contCity = dfCity3;
+				$scope.updateContCity(dfCity3);
+				var dfTown3 = $filter('filter')($scope.contTowns, function (c) {return c.areaName == $scope.ac124014.contTown;})[0];
+				$scope.contTown = dfTown3;
+				$scope.contAddr = $scope.ac124014.contAddr;
+				
+				$scope.infoFriend = $scope.ac124014.infoFriend;
+				$scope.infoLeaderAdvocacy = $scope.ac124014.infoLeaderAdvocacy;
+				$scope.infoOutreachActivities = $scope.ac124014.infoOutreachActivities;
+				$scope.infoMedicalStaff = $scope.ac124014.infoMedicalStaff;
+				$scope.infoCivilGroup = $scope.ac124014.infoCivilGroup;
+				$scope.infoTv = $scope.ac124014.infoTv;
+				$scope.infoBroadcast = $scope.ac124014.infoBroadcast;
+				$scope.infoNetwork = $scope.ac124014.infoNetwork;
+				$scope.infoPoster = $scope.ac124014.infoPoster;
+				$scope.infoNewspaper = $scope.ac124014.infoNewspaper;
+				$scope.infoMarquee = $scope.ac124014.infoMarquee;
+				$scope.infoMrtLightbox = $scope.ac124014.infoMrtLightbox;
+				$scope.infoBusBodyAdverst = $scope.ac124014.infoBusBodyAdverst;
+				$scope.infoTaxBodySheet = $scope.ac124014.infoTaxBodySheet;
+				$scope.infoSms = $scope.ac124014.infoSms;
+				$scope.infoOther = $scope.ac124014.infoOther;
+				
+				if($("#applAcceptDept").is('select')){
+				   $('#applAcceptDept option[value="'+ $scope.ac124014.applAcceptDept +'"]').attr("selected",true);
+				   changeDept();
+				   $scope.applAcceptDept = $scope.ac124014.applAcceptDept;
+				}
+				$.unblockUI();
+		  });
+	  }
+	});
+
+	$scope.doSave  = function(ac124014) {
+		$scope.fileList = [];
+		$("input").css( "border-color", "" );
+		$("select").css( "border-color", "" );
+		$("checkbox").css( "border-color", "" );
+		$("radio").css( "border-color", "" );
+		if(uploader.queue.length > 0) {
+			var fileName = '';
+			var item;
+			var queue;
+			var nameflag = true;
+			var Vtype = '|png|jpg|jpeg|gif|bmp|doc|docx|xlsx|xls|pdf|zip|rar|txt|rtf|mpg|mpeg|avi|wmv|3gp|rm|mov|dat|vob|wav|mp4|ods|odt|odp|odg|';
+			for(var i=0; i<uploader.queue.length ; i++){
+				item = uploader.queue[i].file;
+				queue = uploader.queue[i];
+				fileName = '|' +item.name.slice(item.name.lastIndexOf('.') + 1)+ '|';
+				if(Vtype.indexOf(fileName.toLowerCase()) == -1){
+					alert('警告!!,'+ item.name+',檔案格式錯誤!');
+					return;
+				}else{
+					$scope.fileList.push({
+						attachFile: item.name,
+				    });
+				}
+			}
+
+		}/*
+		if($scope.fileList.length>0){
+			$scope.result = [];$scope.repeat = [];
+			angular.forEach($scope.fileList, function(value, key){
+				var fileN =  value.attachFile;
+				if($scope.result.length){
+					var obj = $filter('filter')($scope.result, function (element) {return element.attachFile === fileN ;})[0];
+					if(!obj){
+						$scope.result.push(value);
+					}else{
+						$scope.repeat.push(value);
+					}
+				}else{
+					$scope.result.push(value);
+				}
+			});
+		}*/
+		 $http.defaults.headers.post["Content-Type"] = "application/x-www-form-urlencoded";
+		 if(!vaildForm()){
+				alert($scope.vaildErrMsg);
+				return;
+			}
+		 //check ROCDate
+		 if(!isValidRocDate(parseInt($scope.birthYear)+1911,$scope.birthMonth,$scope.birthDay)) {
+		  alert('出生日期格式錯誤!');
+		  return;
+		 }
+		 if(!angular.isUndefinedOrNull($scope.applPid) && $scope.applPid != ''){
+			 if(!checkTwID($scope.applPid)) {
+				 alert('身分證字號格式錯誤!');
+				 return;
+			 }
+		 }
+		 if(!angular.isUndefinedOrNull($scope.servicePid) && $scope.servicePid != ''){
+			 if(!checkTwID($scope.servicePid)) {
+				 alert('需服務者身份證字號格式錯誤!');
+				 return;
+			 }
+		 }
+		 if(!angular.isUndefinedOrNull($scope.contPid) && $scope.contPid != ''){
+			 if(!checkTwID($scope.contPid)) {
+				 alert('主要聯絡人身份證字號格式錯誤!');
+				 return;
+			 }
+		 }
+		 if(!($scope.serviceBirthYear == undefined && $scope.serviceBirthMonth == undefined && $scope.serviceBirthDay == undefined)
+			&& !($scope.serviceBirthYear != undefined && $scope.serviceBirthMonth != undefined && $scope.serviceBirthDay != undefined)){
+			 alert('出生日期請填寫完整!');
+			 return;
+		 }
+			 
+		 if($scope.serviceBirthYear != undefined && $scope.serviceBirthMonth != undefined && $scope.serviceBirthDay != undefined ){
+			 if(!isValidRocDate(parseInt($scope.serviceBirthYear)+1911, $scope.serviceBirthMonth, $scope.serviceBirthDay)) {
+				 alert('出生日期格式錯誤!');
+				 return;
+			 }
+		 }
+		 
+		 var chServiceTypeCheckedCount = 0;
+		 var chServiceTypeList = $('[name=serviceType]');
+         for (var i = 0; i < chServiceTypeList.length; i++) {
+             if ( chServiceTypeList[i].checked) {
+            	 chServiceTypeCheckedCount ++;
+             }
+         }
+		 if(chServiceTypeCheckedCount<1){
+			 alert('欲申請服務種類至少選擇一項!');
+			 return;
+		 }
+		 
+		 if($scope.language == '4' && ($scope.languageOther == undefined || $scope.languageOther.trim() == '')){
+			 alert('6.常用語言為其他，請填寫語言!');
+			 return;
+		 }
+		 if($scope.isHandicapped == 'Y' && 
+		     ($scope.obstacleCode == undefined || $scope.obstacleCode.trim() == '' ||
+			   ($scope.obstacleDegree != '1' && $scope.obstacleDegree != '2' 
+				 && $scope.obstacleDegree != '3' && $scope.obstacleDegree != '4'))){
+			 alert('9.領有身心障礙者手冊，請填寫障礙別和選擇障礙程度!');
+			 return;
+		 }
+		 if($scope.idCode == '7' && ($scope.otherDesc == undefined || $scope.otherDesc.trim() == '')){
+			 alert('10.社會福利身分別為其他，請填寫身分別!');
+			 return;
+		 }
+		 if($scope.isSubsidy == 'Y' && ($scope.subsidyDesc == undefined || $scope.subsidyDesc.trim() == '')){
+			 alert('11.領有政府提供之其它照顧補助費用，請填寫說明原因!');
+			 return;
+		 }
+		 if($scope.isLive == 'Y' && ($scope.agencyType != '1' && $scope.agencyType != '2' && $scope.agencyType != '3')){
+			 alert('13.需要服務者住在機構，請選擇種類機構!');
+			 return;
+		 }
+		 if($scope.monthHopital == 'Y' && ($scope.monthDesc == undefined || $scope.monthDesc.trim() == '')){
+			 alert('14.需要服務者在最近三個月內有住院(含急診經驗)，請填寫原因!');
+			 return;
+		 }
+		 if($scope.livingCondition == '4' && ($scope.livingOtherDesc == undefined || $scope.livingOtherDesc.trim() == '')){
+			 alert('15.需要服務者之居住狀況為其他，請填寫居住狀況!');
+			 return;
+		 }
+		 if($scope.isHiredCare == 'Y' && ($scope.careNationality != '1' && $scope.careNationality != '2')){
+			 alert('16.有聘請看護幫忙照顧，請選擇看護國籍!');
+			 return;
+		 }
+		 if($scope.isDisease == 'Y' && ($scope.diseaseName == undefined || $scope.diseaseName.trim() == '')){
+			 alert('17.罹患疾病，請填寫疾病名稱!');
+			 return;
+		 }
+		 /*
+		 if($scope.contIdentity == '14' && ($scope.contDesc == undefined || $scope.contDesc.trim() == '')){
+			 alert('4.與需要服務者的關係或身分為其他，請填寫說明!');
+			 return;
+		 }*/
+		 if($scope.serviceBirthYear != undefined && ($scope.servicePeriod !='1' && $scope.servicePeriod !='2')){
+			 alert('請選擇民國前或民國後!');
+			 return;
+		 }
+		 
+		if($scope.addForm.$error.required!=null){
+			if($scope.addForm.$error.required.length>0){
+				var cssId = '';
+				for(var i=0; i<$scope.addForm.$error.required.length ; i++){
+					cssId = $scope.addForm.$error.required[i].$name;
+					$('#'+cssId).css( "border-color", "red" );
+				}
+				
+				$scope.someErr = true;
+
+				//鎖定第一個欄位
+				if($scope.addForm.$invalid)
+			    {  
+			      // Got focus to the error field
+			    let invalidFields = [].slice.call(document.getElementsByClassName('ng-invalid'));
+			    invalidFields[1].focus();  
+
+			    }
+				alert('請確認紅色星星標記的欄位資料是否有填寫');
+				return;
+			}
+		}else{
+			$scope.someErr = false;
+		}
+		if(!$scope.lockapplCity){
+			if($scope.applTown.areaName  == ""){
+				$('#applTown').css( "border-color", "red" );
+				$('#applTown').focus();
+				alert('請確認紅色星星標記的欄位資料是否有填寫');
+				return;
+			}
+		}
+		putAcCommonField(ac124014);
+
+		 ac124014.serviceName = $scope.serviceName ;
+		 ac124014.servicePid = $scope.servicePid ;
+		 ac124014.serviceSex = $scope.serviceSex ;
+		 ac124014.servicePeriod = $scope.servicePeriod ;
+		 if($scope.serviceBirthYear != undefined && $scope.serviceBirthMonth != undefined && $scope.serviceBirthDay != undefined ){
+			 if($scope.servicePeriod =='1'){
+				 ac124014.serviceBirthday = 1911-parseInt($scope.serviceBirthYear) + "-" + $scope.serviceBirthMonth + "-" + $scope.serviceBirthDay;
+			 }
+			 else if($scope.servicePeriod =='2'){
+				 ac124014.serviceBirthday = parseInt($scope.serviceBirthYear) +1911 + "-" + $scope.serviceBirthMonth + "-" + $scope.serviceBirthDay; 
+			 }
+		 }
+		 ac124014.servicePhone = $scope.servicePhone ;
+		 ac124014.serviceLanguage = $scope.language ;
+		 ac124014.serviceLanguageOther = $scope.languageOther;
+		 ac124014.serviceContCity = $scope.serviceContCity.cityName;
+		 ac124014.serviceContTown = $scope.serviceContTown.areaName;
+		 ac124014.serviceContAddr = $scope.serviceContAddr ;
+		 ac124014.serviceResidenceCity  = $scope.residenceCity.cityName;
+		 ac124014.serviceResidenceTown = $scope.residenceTown.areaName;
+		 ac124014.serviceResidenceAddr = $scope.residenceAddr ;
+		 ac124014.serviceIsHandicapped = $scope.isHandicapped ;
+		 ac124014.serviceObstacleCode = $scope.obstacleCode ;
+		 ac124014.serviceObstacleDegree = $scope.obstacleDegree ;
+		 ac124014.serviceIdCode = $scope.idCode ;
+		 ac124014.serviceOtherDesc = $scope.otherDesc ;
+		 ac124014.serviceIsSubsidy = $scope.isSubsidy ;
+		 ac124014.serviceSubsidyDesc = $scope.subsidyDesc ;
+		 ac124014.serviceIsEmployment = $scope.isEmployment ;
+		 ac124014.serviceIsLive = $scope.isLive ;
+		 ac124014.serviceAgencyType = $scope.agencyType ;
+		 ac124014.service3monthHopital = $scope.monthHopital ;
+		 ac124014.service3monthDesc  = $scope.monthDesc ;
+		 ac124014.serviceLivingCondition = $scope.livingCondition ;
+		 ac124014.serviceLivingOtherDesc = $scope.livingOtherDesc ;
+		 ac124014.serviceIsHiredCare = $scope.isHiredCare ;
+		 ac124014.serviceCareNationality = $scope.careNationality ;
+		 ac124014.serviceIsDisease = $scope.isDisease ;
+		 ac124014.serviceDiseaseName = $scope.diseaseName ;
+		 ac124014.serviceUnableEat = $scope.unableEat ;
+		 ac124014.serviceUnableBed = $scope.unableBed ;
+		 ac124014.serviceUnableWalking  = $scope.unableWalking ;
+		 ac124014.serviceUnableWear = $scope.unableWear ;
+		 ac124014.serviceUnableBath = $scope.unableBath ;
+		 ac124014.serviceUnableToilet = $scope.unableToilet ;
+		 ac124014.serviceHomeService = $scope.serviceHomeService ;
+		 ac124014.serviceHomeRespite = $scope.serviceHomeRespite ;
+		 ac124014.serviceEmergency = $scope.serviceEmergency;
+		 ac124014.serviceHomeImprove = $scope.serviceHomeImprove ;
+		 ac124014.serviceHomeHealthCare = $scope.serviceHomeHealthCare ;
+		 ac124014.serviceHomeNutrition = $scope.serviceHomeNutrition ;
+		 ac124014.serviceHomeRehabilitate = $scope.serviceHomeRehabilitate ;
+		 ac124014.serviceAgencyWheezing = $scope.serviceAgencyWheezing ;
+		 ac124014.serviceDayCare = $scope.serviceDayCare ;
+		 ac124014.serviceCommuRehabilitate = $scope.serviceCommuRehabilitate ;
+		 ac124014.serviceHomeCare = $scope.serviceHomeCare ;
+		 ac124014.serviceHomePharmacist = $scope.serviceHomePharmacist ;
+		 ac124014.serviceElderlyFood = $scope.serviceElderlyFood ;
+		 ac124014.serviceTrafficShuttl = $scope.serviceTrafficShuttl ;
+		 ac124014.serviceElderlyAids = $scope.serviceElderlyAids ;
+		 ac124014.serviceHospiceCare = $scope.serviceHospiceCare ;
+		 ac124014.contName = $scope.contName ;
+		 ac124014.contPid = $scope.contPid ;
+		 ac124014.contPhoneH = $scope.contPhoneH ;
+		 //ac124014.contPhoneO = $scope.contPhoneO ;
+		 ac124014.contMobile = $scope.contMobile ;
+		 ac124014.contIdentity = $scope.contIdentity ;
+		 ac124014.contDesc = $scope.contDesc ;
+		 
+		 if($scope.contCity != undefined){
+			 ac124014.contCity = $scope.contCity.cityName;
+		 }
+		 if($scope.contTown != undefined){
+			 ac124014.contTown  = $scope.contTown.areaName;
+		 }
+		 ac124014.contAddr = $scope.contAddr ;
+		 ac124014.infoFriend = $scope.infoFriend ;
+		 ac124014.infoLeaderAdvocacy = $scope.infoLeaderAdvocacy ;
+		 ac124014.infoOutreachActivities = $scope.infoOutreachActivities ;
+		 ac124014.infoDepHealth= $scope.infoDepHealth ;
+		 ac124014.infoMedicalStaff= $scope.infoMedicalStaff ;
+		 ac124014.infoCivilGroup= $scope.infoCivilGroup ;
+		 ac124014.infoTv  = $scope.infoTv ;
+		 ac124014.infoBroadcast = $scope.infoBroadcast ;
+		 ac124014.infoNetwork= $scope.infoNetwork ;
+		 ac124014.infoPoster= $scope.infoPoster ;
+		 ac124014.infoNewspaper = $scope.infoNewspaper ;
+		 ac124014.infoMarquee= $scope.infoMarquee ;
+		 ac124014.infoMrtLightbox= $scope.infoMrtLightbox ;
+		 ac124014.infoBusBodyAdverst= $scope.infoBusBodyAdverst ;
+		 ac124014.infoTaxBodySheet = $scope.infoTaxBodySheet ;
+		 ac124014.infoSms = $scope.infoSms ;
+		 ac124014.infoOther= $scope.infoOther ;
+		 if(ac124014.infoFriend=="N"&&ac124014.infoLeaderAdvocacy=="N"&&ac124014.infoOutreachActivities=="N"&&
+			 ac124014.infoMedicalStaff=="N"&&ac124014.infoCivilGroup=="N"&&ac124014.infoTv=="N"&&ac124014.infoDepHealth=="N"&&
+			 ac124014.infoBroadcast=="N"&&ac124014.infoNetwork=="N"&&ac124014.infoPoster=="N"&&
+			 ac124014.infoNewspaper=="N"&&ac124014.infoMarquee=="N"&&ac124014.infoMrtLightbox=="N"&&
+			 ac124014.infoBusBodyAdverst=="N"&&ac124014.infoTaxBodySheet=="N"&&ac124014.infoSms=="N"&&ac124014.infoOther=="N"){
+			 alert('服務申請訊息來源至少選擇一項!');
+			 return;
+		 }
+		 ac124014.verifyCode=$scope.verifyCode;
+		 	
+		 $.blockUI({ message: '<h1>處理中, 請稍候!</h1>' });
+		 $http({
+			    method: 'POST',
+			    url: 'saveAc124014.action',
+			    data: "editData=" + encodeURIComponent(angular.toJson(ac124014)),
+			    	//+"&fileDtlData=" + encodeURIComponent(angular.toJson($scope.fileList)),
+			    headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+		}).success(function(response) {
+			console.log("send response:" + response.ac124014);
+			$scope.ac124014 = response.ac124014;
+			
+			//字串-在沒有人或輔具幫助的情形下，需要服務者無法完成下列哪些活動
+			$scope.unableDesc = "";
+			if($scope.ac124014.serviceUnableEat == "Y"){
+				$scope.unableDesc += "、吃飯";
+			}
+			if($scope.ac124014.serviceUnableBed == "Y"){
+				$scope.unableDesc += "、上/下床";
+			}
+			if($scope.ac124014.serviceUnableWalking == "Y"){
+				$scope.unableDesc += "、室內外走動";
+			}
+			if($scope.ac124014.serviceUnableWear == "Y"){
+				$scope.unableDesc += "、穿衣服";
+			}
+			if($scope.ac124014.serviceUnableBath == "Y"){
+				$scope.unableDesc += "、洗澡";
+			}
+			if($scope.ac124014.serviceUnableToilet == "Y"){
+				$scope.unableDesc += "、上廁所";
+			}
+			if($scope.unableDesc != ""){
+				$scope.unableDesc = $scope.unableDesc.substr(1);
+			}
+			
+			//字串-欲申請服務種類(可複選，至少填一項)
+			$scope.serviceDesc = "";
+			if($scope.ac124014.serviceHomeService == "Y"){
+				$scope.serviceDesc += "、照顧服務(居家服務/日間照顧/家庭托顧)";
+			}
+			if($scope.ac124014.serviceCommuRehabilitate == "Y"){
+				$scope.serviceDesc += "、復能照護(居家/社區復能/社區適應/營養吞嚥照護/居家無障礙空間規劃)";
+			}
+			if($scope.ac124014.serviceHomeRespite == "Y"){
+				$scope.serviceDesc += "、喘息服務（居家喘息/日照喘息/機構喘息/小規模多機能夜間喘息/巷弄長照站臨托)";
+			}
+			if($scope.ac124014.serviceTrafficShuttl == "Y"){
+				$scope.serviceDesc += "、交通接送";
+			}
+			if($scope.ac124014.serviceHomeImprove == "Y"){
+				$scope.serviceDesc += "、居家無障礙環境改善";
+			}
+			if($scope.ac124014.serviceElderlyAids == "Y"){
+				$scope.serviceDesc += "、輔具服務";
+			}
+			if($scope.ac124014.serviceHospiceCare == "Y"){
+				$scope.serviceDesc += "、中低收入老人特別照顧津貼";
+			}
+			if($scope.ac124014.serviceEmergency == "Y"){
+				$scope.serviceDesc += "、緊急救援通報系統";
+			}
+			if($scope.ac124014.serviceElderlyFood == "Y"){
+				$scope.serviceDesc += "、營養餐飲服務";
+			}
+			if($scope.serviceDesc != ""){
+				$scope.serviceDesc = $scope.serviceDesc.substr(1);
+			}
+			
+			//字串-服務申請訊息來源
+			$scope.infoDesc = "";
+			if($scope.ac124014.infoFriend == "Y"){
+				$scope.infoDesc += "、親朋好友";
+			}
+			if($scope.ac124014.infoLeaderAdvocacy == "Y"){
+				$scope.infoDesc += "、里長宣導";
+			}
+			if($scope.ac124014.infoOutreachActivities == "Y"){
+				$scope.infoDesc += "、宣導單張或宣導活動";
+			}
+			if($scope.ac124014.infoDepHealth == "Y"){
+				$scope.infoDesc += "、衛生所";
+			}
+			if($scope.ac124014.infoMedicalStaff == "Y"){
+				$scope.infoDesc += "、醫療院所人員告知";
+			}
+			if($scope.ac124014.infoCivilGroup == "Y"){
+				$scope.infoDesc += "、民間團體";
+			}
+			if($scope.ac124014.infoTv == "Y"){
+				$scope.infoDesc += "、電視";
+			}
+			if($scope.ac124014.infoBroadcast == "Y"){
+				$scope.infoDesc += "、廣播";
+			}
+			if($scope.ac124014.infoPoster == "Y"){
+				$scope.infoDesc += "、海報";
+			}
+			if($scope.ac124014.infoNewspaper == "Y"){
+				$scope.infoDesc += "、報紙";
+			}
+			if($scope.ac124014.infoMarquee == "Y"){
+				$scope.infoDesc += "、跑馬燈";
+			}
+			if($scope.ac124014.infoMrtLightbox == "Y"){
+				$scope.infoDesc += "、捷運燈箱";
+			}
+			if($scope.ac124014.infoBusBodyAdverst == "Y"){
+				$scope.infoDesc += "、公車車體廣告";
+			}
+			if($scope.ac124014.infoTaxBodySheet == "Y"){
+				$scope.infoDesc += "、計程車內單張";
+			}
+			if($scope.ac124014.infoSms == "Y"){
+				$scope.infoDesc += "、手機簡訊";
+			}
+			if($scope.ac124014.infoOther == "Y"){
+				$scope.infoDesc += "、其他";
+			}
+			if($scope.serviceDesc != ""){
+				$scope.infoDesc = $scope.infoDesc.substr(1);
+			}
+			
+			//字串-應備證件上傳
+			$scope.filesDesc = "";
+			$scope.applyFileList = $scope.fileList;
+			angular.forEach($scope.applyFileList, function(d) {
+				if(d.attachDesc != "" && d.attachDesc != null){
+					$scope.filesDesc += "、" + d.attachFile + "(" + d.attachDesc + ")";
+				}else{
+					$scope.filesDesc += "、" + d.attachFile;
+				}
+			});
+			if($scope.filesDesc != ""){
+				$scope.filesDesc = $scope.filesDesc.substr(1);
+			}
+			
+			if(response.errMessage !='') {
+				alert(response.errMessage);
+			} else {
+				$scope.mode = 'confirm';
+				
+				if(!angular.isUndefinedOrNull($scope.serviceBirthYear) && $scope.serviceBirthYear != '')
+					$('.serviceBirth').show();
+				else
+					$('.serviceBirth').hide();
+			}
+			$.unblockUI();
+		});
+		
+   };
+   
+   $scope.doReset = function() {
+	   var dlg = dialogs.confirm('重填確認','您確定要重新填寫資料!?',{'size': 'sm'});
+		dlg.result.then(function(btn){
+			
+			 resetMainAc();
+			 var obj = $filter('filter')($scope.Citys, function (c) {return c.cityName == '新北市'})[0];
+				$scope.serviceContCity = obj;
+				$scope.updateCity(obj);
+				$scope.residenceCity = obj;
+				$scope.updateResidenceCity(obj);
+				$scope.contCity = obj;
+				$scope.updateContCity(obj);
+			  $scope.serviceName = '';
+			  $scope.servicePid = '';
+			  $scope.serviceSex = '';
+			  $scope.servicePeriod = '2';
+			  $scope.serviceBirthYear= '';
+			  $scope.serviceBirthMonth = '';
+			  $scope.serviceBirthDay = '';
+			  $scope.servicePhone = '';
+			  $scope.language = '';
+			  $scope.languageOther = '';			  
+			  $scope.serviceContTown = '';
+			  $scope.serviceContAddr = '';			  
+			  $scope.residenceTown = '';
+			  $scope.residenceAddr = '';
+			  $scope.isHandicapped = '';
+			  $scope.obstacleCode = '';
+			  $scope.obstacleDegree = '';
+			  $scope.idCode = '';
+			  $scope.otherDesc = '';
+			  $scope.isSubsidy = '';
+			  $scope.subsidyDesc = '';
+			  $scope.isEmployment = '';
+			  $scope.isLive = '';
+			  $scope.agencyType = '';
+			  $scope.monthHopital = '';
+			  $scope.monthDesc = '';
+			  $scope.livingCondition= ''; 
+			  $scope.livingOtherDesc = '';
+			  $scope.isHiredCare = '';
+			  $scope.careNationality = '';
+			  $scope.isDisease = '';
+			  $scope.diseaseName = '';
+			  $scope.unableEat = '';
+			  $scope.unableBed = '';
+			  $scope.unableWalking = '';
+			  $scope.unableWear = '';
+			  $scope.unableBath = '';
+			  $scope.unableToilet = '';
+			  $scope.serviceHomeService= ''; 
+			  $scope.serviceHomeRespite = '';
+			  $scope.serviceEmergency= '';
+			  $scope.serviceHomeImprove = '';
+			  $scope.serviceHomeHealthCare = '';
+			  $scope.serviceHomeNutrition = '';
+			  $scope.serviceHomeRehabilitate = '';
+			  $scope.serviceAgencyWheezing = '';
+			  $scope.serviceDayCare = '';
+			  $scope.serviceCommuRehabilitate = ''; 
+			  $scope.serviceHomeCare = '';
+			  $scope.serviceHomePharmacist = ''; 
+			  $scope.serviceElderlyFood = '';
+			  $scope.serviceTrafficShuttl = '';
+			  $scope.serviceElderlyAids = '';
+			  $scope.serviceHospiceCare = '';
+			  $scope.contName = '';
+			  $scope.contPid = '';
+			  $scope.contPhoneH = '';
+			  //$scope.contPhoneO = '';
+			  $scope.contMobile = '';
+			  $scope.contIdentity = '';
+			  $scope.contDesc = '';			  
+			  $scope.contTown = '';
+			  $scope.contAddr = '';
+			  $scope.infoFriend = '';
+			  $scope.infoLeaderAdvocacy = '';
+			  $scope.infoOutreachActivities = '';
+			  $scope.infoMedicalStaff = '';
+			  $scope.infoCivilGroup = '';
+			  $scope.infoTv = '';
+			  $scope.infoBroadcast = '';
+			  $scope.infoNetwork = '';
+			  $scope.infoPoster = '';
+			  $scope.infoNewspaper = '';
+			  $scope.infoMarquee = '';
+			  $scope.infoMrtLightbox = '';
+			  $scope.infoBusBodyAdverst = '';
+			  $scope.infoTaxBodySheet = '';
+			  $scope.infoSms = '';
+			  $scope.infoOther = '';
+			  
+			  uploader.clearQueue();
+		},function(btn){
+			// cancel do nothing
+		});
+   };
+   uploader.onSuccessItem=function(item, response, status, headers){
+		$scope.successFileList.push({
+			fileName: item.file.name,
+	    });
+		item.isUploaded = false;
+		item.formData = [];
+	}
+   uploader.onErrorItem =function(item, response, status, headers){
+		$scope.errorFileList.push({
+			fileName: item.file.name,
+	    });
+		$scope.uploaderSuccess = false;
+		item.isUploaded = false;
+		item.formData = [];
+	}
+
+   uploader.onCompleteAll  = function(){
+   	   var errorFile = '';
+   	   if($scope.uploaderSuccess){	
+   		   $http({
+   			   method: 'POST',
+   	   		   url: 'checkUploadAc124014.action',
+   	   		   data: "caseNo=" + $scope.ac124014.caseNo ,
+   	   		   headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+   		   }).success(function(response){
+   			   if(response.ckUpF){
+	   				html2canvas(angular.element("#acSnapShot"), {
+						onrendered: function(canvas) {
+							var imgData = canvas.toDataURL('image/png');
+							$http({
+								method: 'POST',
+								url: 'upAcPng.action',
+								data:'caseNo='+ $scope.ac124014.caseNo +'&pngData='+ encodeURIComponent(imgData)
+							}).success(function(response) {
+								$http({
+								    method: 'POST',
+									    url: 'postCaseAPI.action',
+									    data:"editData=" + encodeURIComponent(angular.toJson($scope.ac124014))
+									    	+ "&caseNo="+ $scope.ac124014.caseNo,
+									    headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+								}).success(function(response) {
+									$scope.mode = 'finish';
+									$.unblockUI();
+								});
+							});
+						}
+					});
+   			   }else{
+   				   updCaseStatus($scope.ac124014.caseNo);
+   				   var msg = '上傳檔案數不足\r\n很抱歉!!您上傳的案件不完整，缺少檔案如下，請再行檢視選取檔案資料並確認網路環境是否正常，謝謝。\r\n';
+   				   $scope.missFileList = response.fileList;
+   				   angular.forEach($scope.missFileList, function(d) {
+   					   errorFile += d.attachFile+'\r\n';
+   				   });
+   				   alert(msg+errorFile);
+   				   reloadCaseQuery();
+   				   $scope.verifyCode = '';
+   				   $scope.mode = 'add';
+   				   $.unblockUI();
+   			   }
+   		   });
+   	   }else{
+   		   updCaseStatus($scope.ac124014.caseNo);
+   		   var msg = '檔案上傳失敗\r\n很抱歉!!您上傳的檔案失敗，檔名如下，請檢視檔案是否存在或被鎖定，並確認網路環境是否正常，謝謝。\r\n';
+   		   angular.forEach($scope.errorFileList, function(d) {
+   			   errorFile += d.fileName+'\r\n';
+   		   });
+   		   alert(msg+errorFile);
+   		   reloadCaseQuery();
+   		   $scope.verifyCode = '';
+   		   $scope.mode = 'add';
+   		   $.unblockUI();
+   	   }
+      }
+	
+	
+	$scope.doSend = function(ac124014) {
+		$scope.ac124014.caseNo = null;
+		$scope.fileList = [];
+ 	    $scope.errorFileList= [];
+		window.scrollTo(0, 0);		
+    	var upcanvas = document.getElementById('scrCanvas');
+		$http.defaults.headers.post["Content-Type"] = "application/x-www-form-urlencoded";
+		if(uploader.queue.length > 0) {
+			for(var i=0; i<uploader.queue.length ; i++){
+				uploader.queue[i].file.name = i+1 + '_' + uploader.queue[i].file.name;
+				$scope.fileList.push({
+					attachFile: uploader.queue[i].file.name,
+					attachDesc : Math.floor((uploader.queue[i].file.size)/1024)   // 配合原先Bean的欄位暫時使用
+				});					
+			}
+		}
+		$scope.uploaderSuccess = true;
+		$.blockUI({ message: '<h1>處理中, 請稍候!</h1>' });
+		$http({
+			method: 'POST',
+			url: 'sendAc124014.action',
+			data:"editData=" + encodeURIComponent(angular.toJson(ac124014))
+				+"&fileDtlData=" + encodeURIComponent(angular.toJson($scope.fileList)),
+			headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+		}).success(function(response) {
+			$scope.ac124014 = response.ac124014;
+			//TODO  驗證實際是否真的寫入mst
+			/*
+			if($scope.ac124014.caseNo!=null && $scope.ac124014.caseN!=''){
+				
+			}*/
+			if(uploader.queue.length > 0) {
+				uploader.uploadAll();
+			}else{
+				html2canvas(angular.element("#acSnapShot"), {
+					onrendered: function(canvas) {
+						var imgData = canvas.toDataURL('image/png');
+						$http({
+							method: 'POST',
+							url: 'upAcPng.action',
+							data:'caseNo='+ $scope.ac124014.caseNo +'&pngData='+ encodeURIComponent(imgData)
+						}).success(function(response) {
+							$http({
+							    method: 'POST',
+								    url: 'postCaseAPI.action',
+								    data:"editData=" + encodeURIComponent(angular.toJson(ac124014))
+								    	+ "&caseNo="+ $scope.ac124014.caseNo,
+								    headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+							}).success(function(response) {
+								$scope.mode = 'finish';
+								$.unblockUI();
+							});
+						});
+					}
+				});
+			}
+		});
+	};
+	function updCaseStatus(caseNo){
+		$http({
+			method: 'POST',
+			url: 'updCaseStatusAc124014.action',
+			data:"modifyCaseNo=" + caseNo,
+		}).success(function(response) {
+				
+		});
+	}
+    $scope.doBackInput = function() {
+		$scope.mode = 'add';
+	};
+
+	$scope.rtnHome = function() {
+		document.location = "/eservice/Index.action";
+	};
+
+	$scope.exportAddress = function(ac124014) {
+		//var url = "/eservice/exportAddressGenAcFormPdf.action?caseNo=" + ac124014.caseNo;
+		var url = "/eservice/exportAddressGenAcFormPdf.action?pkey=" + ac124014.pkey;
+		window.open(url, "_blank");
+	};
+
+	$scope.exportReceipt = function(ac124014) {
+		//var url = "/eservice/exportReceiptGenAcFormPdf.action?caseNo=" + ac124014.caseNo;
+		var url = "/eservice/exportReceiptGenAcFormPdf.action?pkey=" + ac124014.pkey;
+		window.open(url, "_blank");
+	};
+	$scope.popMemberURL = function(x,y) {
+		var dlg = dialogs.create('popup/popMember.jsp','popMemberCtrl', {'P':x,'C':y}, {size:'lg',keyboard: true, backdrop: true, windowClass: 'my-class'});
+		dlg.result.then(function(unit){
+		},function(){
+		});
+    };
+    $scope.preApply = function() {
+    	$scope.showMoicaQrCode= 'N';
+		if (!$("#pidno").val()) {
+			alert('請先輸入身分證號！');
+			$("#pidno").focus();
+			return false;
+		}
+		var pidno = $("#pidno").val();
+		$http({
+			method: 'POST',
+			url: 'moicaVerifyLogin.action',
+			data: 'pidno=' + pidno,
+			dataType: "json",
+			headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+		}).success(function(response) {
+			if(response.callFido){
+				   $scope.showMoicaQrCode= 'Y';
+				   $scope.moicaQrCode = response.qrCode;
+			   }else{
+				   alert(response.errMessage);
+			   }
+		});
+	};
+	$scope.apply = function() {
+		$http({
+			method: 'POST',
+			url: 'moicaCheckLogin.action',
+			headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+		}).success(function(response) {
+			if(response.checkOk){
+				alert(response.returnStr);
+				$scope.doAgree();
+			}else{
+				alert(response.returnStr);
+			}
+		});
+	}
+});
+app.controller('popupIsAgreeCheckCtrl', popIsAgreeCheck);
+app.controller('popMemberCtrl', popMember);
+	</script>
+</head>
+
+<body>
+<a href="#content" class="sr-only sr-only-focusable" title="跳到主要內容區塊">跳到主要內容區塊</a>
+<div class="eapply-box">
+	<header>
+		
+<div class="bg-header">
+<div class="container"> 
+	<!-- LOGO -->
+	<div class="logo">		
+		<h1>
+			<a href="#" onclick="javascript:toHome();" title="新北市政府申辦e服務">
+				<img onclick="returnHome();" class="img-responsive" src="images/logo_apply.png" alt="新北市政府申辦e服務">
+			</a>
+		</h1>
+	</div>
+	<img src="images/icon_apply.png" alt="" class="logo-icon"/> 	
+	<!-- 快速連結區 -->
+	<div class="toplink-right">
+    	<div class="" id="siteMap2">
+    		<a href="#" title="快速連結區" accesskey="U">:::</a> 
+    		<a href="#" onclick="returnHome();" title="回雲端櫃檯">回雲端櫃檯</a>
+    		<a href="https://service.ntpc.gov.tw/service/SiteMap.action" title="至網站導覽">．網站導覽</a> 
+    		<a href="#" onclick="implicitLogin();" title="會員登入【另開視窗】">．會員登入</a> 
+    		<a id="popMember" href="#" data-ng-click="popMemberURL('https://member.ntpc.gov.tw/register','https://member.ntpc.gov.tw/register/company');" title="會員註冊【另開視窗】">．會員註冊</a>   	
+    	</div>
+    	<div class="" id="siteMap1">
+    		<a href="#" onclick="returnHomeL();" title="回雲端櫃檯">回雲端櫃檯</a>
+    		<a href="#"><label id="lbDisplayName"></label> 您好</a> 
+    		<a href="" onclick="dispatchLogout()" title="會員登出">登出</a>
+    	</div>
+    </div>
+    <div style="visibility:hidden;width:0;height:0;">
+  	<form role="form" id="showLinkForm" name="showLinkForm" 
+  				class="form-horizontal" target="_self" method="post">
+ 		<input name="id" id="id" type="hidden" value=""/>
+  	</form>
+  	</div>
+	<!-- 跑馬燈 -->
+	<div id="marquee" class="marquee" >
+		<div class="scroller">
+            <div class="scroller-text">
+            	<span ng-repeat="publish in publishResults">
+            	<!-- {{publish.title}} -->
+            	<span ng-bind-html="publish.title" onclick="toAffiche();"></span>
+            </span>
+        	</div>            		
+    	</div>
+    </div>
+	<!-- 跑馬燈 END-->        
+	<!-- 主選單 -->
+    <nav class="main-menu" data-spy="affix" data-offset-top="97"> 
+	<!--漢堡選單icon--> 
+    <a id="toggleMenu" class="toggleMenu" href="#" title="漢堡選單">
+    <span>漢堡選單icon</span>
+    	<div class="menu-icon-wrapper open" onclick="toggle(this)">
+		    <div class="menu-icon-first"></div>
+	    	<div class="menu-icon-second"></div>
+	    	<div class="menu-icon-thrid"></div>
+    	</div>
+	</a>
+	<div class="flex-box justify-content-center">
+    	<ul id="main-menu" class="sm sm-blue cbp-spmenu cbp-spmenu-left">
+        	<li>
+        		<a href="/eservice/MyCaseList.action" title="我的申辦案件">
+        			我的申辦案件</a>
+			</li>
+            <li>
+            	<a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/forms/d/e/1FAIpQLScJFpCl1d00B_1pN8anB39XUIfAMRzj9Irttcy8FaUlbLT2og/viewform?formkey=dG9ORjdQWTEyUFc1SWtYc0lpUXBUVVE6MQ#gid=3" title="滿意度意見調查表「另開新視窗」"> 
+            	<!-- <a href="/eservice/Survey.action" title="滿意度意見調查表">-->
+            		滿意度意見調查表</a>            	
+            </li>
+            <li><a href="#" onClick="viewForm('1');" title="機關案件處理期限表.pdf【另開視窗】">機關案件處理期限表</a></li>
+            <li><a href="#" onClick="viewForm('2');" title="公所案件處理期限表.pdf【另開視窗】">公所案件處理期限表</a></li>
+            <li><a href="#" onClick="viewForm('3');" title="免書證證明文件.pdf【另開視窗】">免書證證明文件</a></li>
+			<li><a href="/eservice/RelatedLink.action" title="相關連結">相關連結</a></li>
+		</ul>
+	</div>
+	</nav>
+</div>
+</div>
+   </header>
+   <main>
+   	<div class="bg-main">
+   		<div class="container">
+   			<div class="content-info">
+	   			<div class="flex-box justify-content-center">
+	   				<!-- 麵包屑 -->
+		            <ol id="breadcrumb" class="breadcrumb">
+		              <li><a id="content" href="#" title="內容區" accesskey="C">:::</a>&nbsp;&nbsp;現在位置：</li>
+		              <li><a href="#" title="首頁">首頁</a></li>
+		              <li><a href="#" title="健康醫療專區">健康醫療專區</a></li>
+		              <li class="active">長期照顧服務</li>
+		            </ol>
+		            
+		            <div ng-init="mode='letter'">
+					      <span id="letterArea" ng-show="mode == 'letter'">
+					          
+
+<h2>線上申辦同意書</h2>
+<hr>
+<div class="text-box">
+	<p>以下說明詳述在使用線上申辦服務時， 您必須瞭解的相關事項，請您詳細閱讀！</p>
+	<ol class="mb40">
+		<li>本作業係依循電子簽章法，建置安全及可信賴之網路環境，透過網際網路進行線上申辦。</li>
+		<li>依電子簽章法第四條第一項及第九條第一項規定，為維護使用者之契約自由原則，
+			本人同意以使用本系統產製具有電子簽章之電子文件作為通信及交易之基礎， 取代傳統公私領域之書面文件及簽名、蓋章確定之相關法律責任。</li>
+		<li>申請人於使用網路作業進行線上申辦前應先查閱本網站各項最新消息及案件說明。</li>
+		<li>申請人於步驟二資料檢視時，請詳細確認申請資料是否正確，一旦按下完成送出，本府立即受理您的案件，無法取消案件。</li>
+		<li>申請人於步驟三受理完成，可將您的申辦案件資訊，進行列印或儲存申辦資訊，如您的線上申辦須郵寄資料亦可於本步驟列印郵寄封面及檢核表。
+		</li>
+		<li>本網站將保證您個人身分資料的私密性，在未徵求您同意前，
+			不會任意將您的個人資料作任何商業用途，或洩漏給第三者。但以下狀況除外：
+			<ul>
+				<li>6.1 基於法律規定。</li>
+				<li>6.2 司法機關基於法定程序要求。</li>
+				<li>6.3 您已於線上申辦使用免書證謄本服務，同意本府承辦同仁代為電子查調。</li>
+				<li>6.4 為保障本網站或其他使用者之權益。</li>
+			</ul>
+		</li>
+		<li>申請人未遵守本同意書規定致生損害等，將自行負責。</li>
+		<li>為求慎重周詳，保障申請人權益，本府得保有修改本同意書及使用規定的權利。</li>
+		<li>本同意書未規定之事項，得依主管機關之相關法令規定及內部管理之相關規定辦理。</li>
+		<li>申請人勾選「我同意」，並按下「確定」鍵後，視同申請人已仔細審閱明白上述各條規定，並完全同意遵守各條款之約定。</li>
+	</ol>
+
+	<div class="text-center">
+		<div class="checkbox mb20">
+			<label> <input type="checkbox" value="1" id="chkAgree">
+				我同意
+			</label>
+		</div>
+		<button type="submit" id="btnAgree"
+			class="btn btn-lg btn-fill-darkblue max150"
+			data-ng-click="doLogin();" disabled="disabled">確定</button>
+	</div>
+	<script type="text/javascript">
+	$('#chkAgree').change(function () {
+		if ($(this).prop("checked")) {
+			$('#btnAgree').removeClass("disaggre_btn");
+			$('#btnAgree').addClass("aggre_btn");
+			$("#btnAgree").attr("disabled", false);
+		} else {
+			$('#btnAgree').removeClass("aggre_btn");
+			$('#btnAgree').addClass("disaggre_btn");
+			$("#btnAgree").attr("disabled", true);
+		}
+	})
+
+	$('#btnAgree').click(function () {
+		$.ajax({
+			url : "/Letter.action",
+			method : "POST",
+			dataType : "json",
+			data : {
+				"letter" : "true"
+			},
+			success : function(data, textStatus, jqXHR) {
+
+			},
+			error : function(jqXHR, textStatus, errorThrown) {
+				console.log("errorThrown : " + errorThrown);
+			}
+		});
+	});
+</script>
+</div> 
+					      </span>
+					      <span id="inputArea" ng-show="mode == 'add' || mode=='modify'">
+					          
+
+<h2 id="titleItemName">
+	長期照顧服務
+</h2>
+<hr>
+<div class="col-xs-12 col-md-12 pd0">
+	<!--申辦步驟進度條-->
+	<div class="step_outer">
+		<h3>申辦案件作業流程</h3>
+		<ul class="step-box">
+			<li class="active">
+				<div class="circle">1</div> <span class="font-blue">填寫資料</span>
+			</li>
+			<li>
+				<div class="circle">2</div> 檢視資料
+			</li>
+			<li>
+				<div class="circle">3</div> 受理完成
+			</li>
+		</ul>
+	</div>
+
+	<!--申辦表單-->
+	<div class="apply-form">
+		<p class="help-block font-red">*表示該欄位為必填</p>
+		<form role="form" name="addForm" class="form-horizontal"
+				ng-init='lockInput = false'>
+			<div class="item-heading">申請人/代理人基本資料</div>
+			<div class="item-body">
+				<div class="form-group">
+					<label for="" class="col-sm-3 col-md-2 control-label">申請日期</label>
+					<div class="col-sm-9">
+						<p class="form-control-static" id="">{{ac124014.caseDT}}</p>
+					</div>
+				</div>
+				
+
+<div class="form-group" ng-show="!lockapplNameP && userType == 'P'">
+	<label for="applNameP" class="col-sm-3 col-md-2 control-label required">姓名</label>
+	<div class="col-sm-4">
+		<input type="text" class="form-control" maxlength="200" id="applNameP"
+		name="applNameP" data-ng-model="applNameP" ng-required="userType=='P'">
+		<span
+		class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.applNameP.$touched && addForm.applNameP.$error.required"><span data-i18n="_RequiredLabel_"></span></span>
+	</div>
+</div>
+<div class="form-group" ng-show="lockapplNameP && userType == 'P'">
+	<label for="" class="col-sm-3 col-md-2 control-label required">姓名</label>
+	<div class="col-sm-4">{{applNameP}}</div>
+</div>
+
+<div class="form-group" ng-show="!lockapplNameC && userType == 'C'">
+	<label for="applNameC" class="col-sm-3 col-md-2 control-label required">公司名稱 </label>
+	<div class="col-sm-4"><input type="text" class="form-control" maxlength="20" id="applNameC"
+		name="applNameC" data-ng-model="applNameC" ng-required="userType=='C'">
+		<span
+		class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.applNameC.$dirty && addForm.applNameC.$error.required"><span data-i18n="_RequiredLabel_"></span></span>
+	</div>
+</div>
+<div class="form-group" ng-show="lockapplNameC && userType == 'C'">
+	<label for="" class="col-sm-3 col-md-2 control-label required">公司名稱 </label>
+	<div class="col-sm-4">{{applNameC}}</div>
+</div>
+
+<div class="form-group" ng-show="!lockapplSex && userType == 'P'">
+	<label for="" class="col-sm-3 col-md-2 control-label">性別</label>
+	<div class="col-sm-9">
+		<label class="radio-inline"><input type="radio" id="sex" name="sex" value="M" data-ng-model="applSex" >男</label>
+		<label class="radio-inline"><input type="radio" id="sex" name="sex" value="F" data-ng-model="applSex" >女</label>
+		<label class="radio-inline"><input type="radio" id="sex" name="sex" value="U" data-ng-model="applSex" >其他</label>
+		<label class="radio-inline"><input type="radio" id="sex" name="sex" value="" data-ng-model="applSex" >不填答</label>		
+	</div>
+</div>
+<div class="form-group" ng-show="lockapplSex && userType == 'P'">
+	<label for="" class="col-sm-3 col-md-2 control-label">性別</label>
+	<div class="col-sm-9">{{applSex=='M'?'男':applSex=='F'?'女':applSex=='U'?'其他':'不填答'}}</div>
+</div>
+
+<div class="form-group" ng-show="!lockapplPid && userType == 'P'">
+	<label for="idNum" class="col-sm-3 col-md-2 control-label required">身分證字號</label>
+	<div class="col-sm-4">
+		<input type="text" class="form-control" name="idNum" id="idNum" maxlength="10"
+		 ng-required="userType=='P'"
+		data-ng-model="applPid"> <!-- ng-pattern="/^([A-Z]|[a-z])([1|2|8|9]|[A-Z]|[a-z])\d{8}$/" -->
+		<span
+		class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.idNum.$touched && addForm.idNum.$error.required"><span data-i18n="_RequiredLabel_"></span></span> <span
+		class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.idNum.$touched && addForm.idNum.$error.pattern">格式錯誤，請輸入AXXXXXXXXX格式!</span>
+	</div>
+</div>
+<div class="form-group" ng-show="lockapplPid && userType == 'P'">
+	<label for="" class="col-sm-3 col-md-2 control-label required">身分證字號</label>
+	<div class="col-sm-4">{{applPid}}</div>
+</div>
+
+<div class="form-group" ng-show="!lockapplCid && userType == 'C'">
+	<label for="applCid" class="col-sm-3 col-md-2 control-label required">統一編號</label>
+	<div class="col-sm-4"><input type="text" class="form-control" name="applCid" id="applCid" maxlength="10"
+		data-ng-model="applCid" ng-required="userType=='C'">
+		<span
+		class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.applCid.$touched && addForm.applCid.$error.required"><span data-i18n="_RequiredLabel_"></span></span>
+	</div>
+</div>
+<div class="form-group" ng-show="lockapplCid && userType == 'C'">
+	<label for="" class="col-sm-3 col-md-2 control-label required">統一編號</label>
+	<div class="col-sm-4">{{applCid}}</div>
+</div>
+
+<div class="form-group" ng-show="!lockapplContName && userType == 'C'">
+	<label for="applContName" class="col-sm-3 col-md-2 control-label required">聯絡人姓名</label>
+	<div class="col-sm-4"><input type="text" class="form-control" maxlength="20"
+		name="applContName" data-ng-model="applContName" id="applContName">
+		<span
+		ng-show="addForm.applContName.$dirty && addForm.applContName.$error.required"
+		class="text-danger"><span data-i18n="_RequiredLabel_"></span></span>
+	</div>
+</div>
+<div class="form-group" ng-show="lockapplContName && userType == 'C'">
+	<label for="" class="col-sm-3 col-md-2 control-label required">聯絡人姓名</label>
+	<div class="col-sm-4">{{applContName}}</div>
+</div>
+
+<div class="form-group" ng-show="!lockbirth && userType == 'P'">
+	<label for="" class="col-sm-3 col-md-2 control-label">出生日期</label>
+	<div class="col-sm-8">
+		<div class="row">
+			<div class="col-sm-4 col-md-3 mb10 pdr4">
+		 		<label for="birthYear" class="sr-only">民國年</label> 
+                <input class="form-control" name="birthYear" type="number" id="birthYear" min="0" max="115" maxlength="3"
+			data-ng-model="birthYear" size="3" onblur="changeYear();" placeholder="民國年">
+			</div>
+			<div class="col-sm-4 col-md-3 mb10 pdr4 pdl4">
+			  	<label for="birthMonth" class="sr-only">月份</label> 
+				<input class="form-control" min="1" max="{{maxMonth}}" size="2" name="birthMonth" type="number" id="birthMonth" 
+				maxlength="2" data-ng-model="birthMonth" placeholder="月份">
+			</div>
+			<div class="col-sm-4 col-md-3 mb10 pdl4">
+				<label for="birthDay" class="sr-only">日期</label> 
+				<input class="form-control" name="birthDay" type="number" id="birthDay" 
+				maxlength="2" size="2" min="1" max="{{maxDay}}" data-ng-model="birthDay" placeholder="日期">
+			</div>
+		</div>
+		<p class="help-block font-red">範例:106年1月1日</p>
+		<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="(userType == 'P') && (addForm.birthYear.$touched || addForm.birthMonth.$touched || addForm.birthDay.$touched)
+    				&&(addForm.birthYear.$error.max || addForm.birthMonth.$error.max || addForm.birthDay.$error.max)">輸入出生日期超出最大範圍
+		</span>
+		<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="(userType == 'P') && (addForm.birthYear.$touched || addForm.birthMonth.$touched || addForm.birthDay.$touched)
+              				  &&(addForm.birthYear.$error.min || addForm.birthMonth.$error.min || addForm.birthDay.$error.min)">輸入出生日期小於最小範圍
+		</span>
+	</div>
+</div>
+<div class="form-group" ng-show="lockbirth && userType == 'P'">
+	<label for="" class="col-sm-3 col-md-2 control-label">出生日期</label>
+	<div class="col-sm-8">{{birthYear}}年{{birthMonth}}月{{birthDay}}日
+	</div>
+</div>
+<div class="form-group" ng-show="!lockapplPhone">
+	<label for="" class="col-sm-3 col-md-2 control-label">市內電話</label>
+	<div class="col-sm-8 col-md-6">
+		<div class="row">
+			<div class="col-sm-3 mb10 pdr4">
+				<label for="phoneArea" class="sr-only">區碼</label>
+				<input type="text" class="form-control" name="phoneArea" id="phoneArea" maxlength="3" size="2"
+		data-ng-model="applPhoneArea" placeholder="區碼">
+			</div>
+			<div class="col-sm-6 mb10 pdr4 pdl4">
+				<label for="applPhone" class="sr-only">電話號碼</label>
+				<input type="text" class="form-control" name="applPhone" id="applPhone" maxlength="8"
+		data-ng-model="applPhone" placeholder="電話號碼">
+			</div>
+			<div class="col-sm-3 mb10 pdl4">
+				<label for="phoneExt" class="sr-only">分機</label>
+				<input type="text" class="form-control" name="phoneExt" id="phoneExt" maxlength="5" size="4"
+		data-ng-model="applPhoneExt" placeholder="分機">
+			</div>
+		</div>
+	</div>
+</div>
+<div class="form-group" ng-show="lockapplPhone">
+	<label for="" class="col-sm-3 col-md-2 control-label">市內電話</label>
+	<div class="col-sm-8 col-md-6">
+		<span ng-if="applPhoneArea && applPhoneExt">
+          ({{applPhoneArea}}) {{applPhone}} # {{applPhoneExt}}
+		</span>
+		<span ng-if="applPhoneArea && !applPhoneExt">
+          ({{applPhoneArea}}) {{applPhone}}
+		</span>
+		<span ng-if="!applPhoneArea && applPhoneExt">
+          {{applPhone}} # {{applPhoneExt}}
+		</span>
+		<span ng-if="!applPhoneArea && !applPhoneExt">
+          {{applPhoneExt}}
+		</span>
+	</div>
+</div>
+<div class="form-group" ng-show="!lockapplMobile && userType == 'P'">
+    <label for="applMobile" class="col-sm-3 col-md-2 control-label">行動電話</label>
+    <div class="col-sm-4">
+    	<input type="text" class="form-control" name="applMobile" id="applMobile" maxlength="10" data-ng-model="applMobile"  placeholder="範例(09XXXXXXXX)"
+    		ng-pattern="/^09[0-9]{8}$/"/>
+       <p class="help-block font-red">市內及行動電話擇一輸入</p>
+	</div>
+</div>
+<div class="form-group" ng-show="lockapplMobile && userType == 'P'">
+    <label for="" class="col-sm-3 col-md-2 control-label">行動電話</label>
+    <div class="col-sm-4">
+    	{{applMobile}}
+	</div>
+</div>
+<div class="form-group">
+	<label for="applFax" class="col-sm-3 col-md-2 control-label">傳真號碼</label>
+	<div class="col-sm-4"><input type="text" class="form-control" name="applFax" maxlength="20"
+		id="applFax" data-ng-model="applFax"></div>
+</div>
+<div class="form-group" ng-show="!lockapplEmail">
+	<label for="applEmail" class="col-sm-3 col-md-2 control-label required">電子郵件</label>
+	<div class="col-sm-8"><input name="applEmail" class="form-control" type="email"
+		id="applEmail" size="50" data-ng-model="applEmail" maxlength="150"
+		required="required">
+		<span
+		class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.applEmail.$touched && addForm.applEmail.$error.required"><span data-i18n="_RequiredLabel_"></span></span> <span
+		class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.applEmail.$touched && addForm.applEmail.$error.email">Email 格式錯誤</span>
+	</div>
+</div>
+<div class="form-group"  ng-show="lockapplEmail">
+	<label for="" class="col-sm-3 col-md-2 control-label required">電子郵件</label>
+	<div class="col-sm-8">{{applEmail}}</div>
+</div>
+<div class="form-group" ng-show="!lockapplCity">
+	<label for="applCity" class="col-sm-3 col-md-2 control-label required">通訊地址</label>
+	<div class="col-sm-8">
+		<div class="row">
+			<div class="col-xs-12 col-sm-4 mb10 pdr4">
+				<select class="form-control" 
+				name="applCity" 
+				id="applCity" 
+				data-ng-model="applCity" 
+				ng-options="City.cityName for City in Citys" 
+				ng-change="updateApplyCity(applCity)" required="required">
+          			<option value="">--請選擇--</option>
+      	 		</select>
+			</div>
+			<div class="col-xs-12 col-sm-4 mb10 pdl4">
+				<select class="form-control" 
+				name="applTown" 
+				id="applTown" 
+				data-ng-model="applTown" 
+				ng-options="SelCity.areaName for  SelCity in applyTowns" 
+				required="required">
+          			<option value="">--請選擇--</option>
+        		</select>
+			</div>
+			<div class="col-xs-12 col-sm-4 mb10 pdr4">
+				<span class="form-text">{{applTown.zipCode}}</span>
+			</div>
+		</div>
+		<label for="applAddr" class="sr-only">詳細地址</label>
+		<input ng-minlength="5"class="form-control"  name="applAddr" type="text" id="applAddr" size="50" data-ng-model="applAddr" required="required" maxlength="180">
+		<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.applAddr.$touched && (addForm.applCity.$error.required || addForm.applTown.$error.required || addForm.applAddr.$error.required)"><span data-i18n="_RequiredLabel_"></span></span>
+		<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.applAddr.$touched && addForm.applAddr.$error.minlength" >字數過短</span>
+	</div>
+</div>
+<div class="form-group" ng-show="lockapplCity">
+	<label for="" class="col-sm-3 col-md-2 control-label required">通訊地址</label>
+	<div class="col-sm-8">
+		{{applCity.cityName}}{{applTown.areaName}}{{applAddr}}
+	</div>
+</div>
+			</div>
+				<div class="item-heading">申辦內容</div>
+				<h4 class="sub-title">需服務者基本資料</h4>
+				<hr>
+				<div class="item-body">
+					<div class="form-group">
+						<label for="serviceName" class="col-sm-3 col-md-2 control-label required">姓名</label>
+						<div class="col-sm-4">
+							<input name="serviceName" class="form-control" type="text"
+								id="serviceName" maxlength="200" data-ng-model="serviceName"
+								required="required" size="39" ng-minlength="2">
+								<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.serviceName.$touched && addForm.serviceName.$error.required"><span data-i18n="_RequiredLabel_"></span></span>
+						<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.serviceName.$touched && addForm.serviceName.$error.minlength">字數過短</span>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="servicePid" class="col-sm-3 col-md-2 control-label required">身分證字號</label>
+						<div class="col-sm-4">
+							<input type="text" name="servicePid" class="form-control"
+								id="servicePid" maxlength="10" size="32"
+								data-ng-model="servicePid" required="required"
+								ng-pattern="/^([A-Z]|[a-z])([1-2])\d{8}$/">
+								<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.servicePid.$touched && addForm.servicePid.$error.required"><span data-i18n="_RequiredLabel_"></span></span> 
+						<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.servicePid.$touched && addForm.servicePid.$error.pattern"> 格式錯誤，請輸入AXXXXXXXXX格式!</span>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="serviceSex" class="col-sm-3 col-md-2 control-label">性別</label>
+						<div class="col-sm-9">
+							<label class="radio-inline"> <input type="radio"
+								id="serviceSex" name="serviceSex" value="1"
+								data-ng-model="serviceSex"> 男
+							</label> <label class="radio-inline"> <input type="radio"
+								id="serviceSex" name="serviceSex" value="0"
+								data-ng-model="serviceSex"> 女
+							</label>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="inlineRadio7" class="col-sm-3 col-md-2 control-label">出生日期</label>
+						<div class="col-sm-8">
+							<div class="mb10">
+								<span class="form-text mr10">民國</span> <label
+									class="radio-inline"> <input type="radio"
+									name="inlineRadioOptions" id="inlineRadio7" value="option7">
+									前
+								</label> <label class="radio-inline"> <input type="radio"
+									name="inlineRadioOptions" id="inlineRadio8" value="option8">
+									後
+								</label>
+							</div>
+							<div class="row">
+								<div class="col-sm-4 col-md-3 mb10 pdr4">
+									<label for="serviceBirthYear" class="sr-only">民國年</label> <input
+										class="form-control" name="serviceBirthYear" type="number" id=serviceBirthYear
+										maxlength="3" min="0" max="115"
+										size="3" data-ng-model="serviceBirthYear" placeholder="民國年">
+								</div>
+								<div class="col-sm-4 col-md-3 mb10 pdr4 pdl4">
+									<label for="serviceBirthMonth" class="sr-only">月份</label> <input
+										class="form-control" name="serviceBirthMonth" type="number" id="serviceBirthMonth"
+										maxlength="2" min="1" max="12" size="2"
+										data-ng-model="serviceBirthMonth" placeholder="月份">
+								</div>
+								<div class="col-sm-4 col-md-3 mb10 pdl4">
+									<label for="serviceBirthDay" class="sr-only">日期</label> <input
+										class="form-control" name="serviceBirthDay" type="number" id="serviceBirthDay"
+										maxlength="2" min="1" max="31" size="2"
+										data-ng-model="serviceBirthDay" placeholder="日期">
+								</div>
+								<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="(addForm.serviceBirthYear.$touched || addForm.serviceBirthMonth.$touched || addForm.serviceBirthDay.$touched)
+					         &&(addForm.serviceBirthYear.$error.max || addForm.serviceBirthMonth.$error.max || addForm.serviceBirthDay.$error.max)">日期格式錯誤!</span>
+							<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="(addForm.serviceBirthYear.$touched || addForm.serviceBirthMonth.$touched || addForm.serviceBirthDay.$touched)
+					         &&(addForm.serviceBirthYear.$error.min || addForm.serviceBirthMonth.$error.min || addForm.serviceBirthDay.$error.min)">日期格式錯誤!</span>
+							</div>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="servicePhone" class="col-sm-3 col-md-2 control-label required">電話</label>
+						<div class="col-sm-4">
+							<input type="text" class="form-control" name="servicePhone"
+								id="servicePhone" ng-minlength="8"
+								placeholder="輸入範例:02-29603456#123"
+								data-ng-model="servicePhone" required="required">
+								<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.servicePhone.$touched && addForm.servicePhone.$error.required"><span data-i18n="_RequiredLabel_"></span></span>
+						<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.servicePhone.$touched && addForm.servicePhone.$error.minlength">字數過短</span>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="language" class="col-sm-3 col-md-2 control-label">常用語言</label>
+						<div class="col-sm-9">
+							<label class="radio-inline"> <input type="radio"
+								id="language" name="language" value="1" data-ng-model="language" />
+								國語
+							</label> <label class="radio-inline"> <input type="radio"
+								id="language" name="language" value="2" data-ng-model="language" />
+								台語
+							</label> <label class="radio-inline"> <input type="radio"
+								id="language" name="language" value="3" data-ng-model="language" />
+								客家語
+							</label> <label class="radio-inline"> <input type="radio"
+								id="language" name="language" value="4" data-ng-model="language" />
+								其它
+							</label> 
+								<label for="languageOther" class="sr-only">常用語言(其它)</label>
+								<input name="languageOther" class="form-control inline-block mt10 max150" type="text"
+								id="languageOther" maxlength="100" data-ng-model="languageOther">
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="serviceContCity" class="col-sm-3 col-md-2 control-label required">通訊地址</label>
+						<div class="col-sm-8">
+							<div class="row">
+								<div class="col-xs-12 col-sm-4 mb10 pdr4">
+									<select name="serviceContCity" class="form-control"
+										id="serviceContCity" data-ng-model="serviceContCity"
+										ng-options="City.cityName for City in Citys"
+										ng-change="updateCity(serviceContCity)" required="required">
+										<option value="">--請選擇--</option>
+									</select>
+								</div>
+								<div class="col-xs-12 col-sm-4 mb10 pdl4">
+									<select name="serviceContTown" class="form-control"
+										id="serviceContTown" data-ng-model="serviceContTown"
+										ng-options="SelCity.areaName for  SelCity in selTowns"
+										required="required">
+										<option value="">--請選擇--</option>
+									</select>
+								</div>
+								<div class="col-xs-12 col-sm-4 mb10 pdl4">
+									<span class="form-text">{{serviceContTown.zipCode}}</span>
+								</div>
+							</div>
+							<label for="serviceContAddr" class="sr-only">詳細地址</label> <input
+								name="serviceContAddr" class="form-control" ng-minlength="5"
+								type="text" id="serviceContAddr" size="50"
+								data-ng-model="serviceContAddr" required="required">
+								<span
+						class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.serviceContAddr.$touched && (addForm.serviceContCity.$error.required || addForm.serviceContTown.$error.required ||addForm.serviceContAddr.$error.required)"><span data-i18n="_RequiredLabel_"></span></span>
+						<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.serviceContAddr.$touched && addForm.serviceContAddr.$error.minlength">字數過短</span>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="residenceCity" class="col-sm-3 col-md-2 control-label required">戶籍地址</label>
+						<div class="col-sm-8">
+							<div class="row">
+								<div class="col-xs-12 col-sm-4 mb10 pdr4">
+									<select name="residenceCity" class="form-control"
+										id="residenceCity" data-ng-model="residenceCity"
+										ng-options="City.cityName for City in Citys"
+										ng-change="updateResidenceCity(residenceCity)"
+										required="required">
+										<option value="">--請選擇--</option>
+									</select>
+								</div>
+								<div class="col-xs-12 col-sm-4 mb10 pdl4">
+									<select name="residenceTown" class="form-control"
+										id="residenceTown" data-ng-model="residenceTown"
+										ng-options="SelCity.areaName for  SelCity in residenceTowns"
+										required="required">
+										<option value="">--請選擇--</option>
+									</select>
+								</div>
+								<div class="col-xs-12 col-sm-4 mb10 pdl4">
+									<span class="form-text">{{residenceTown.zipCode}}</span>
+								</div>
+							</div>
+							<label for="residenceAddr" class="sr-only">詳細地址</label> <input ng-minlength="5"
+								name="residenceAddr" class="form-control" type="text"
+								id="residenceAddr" size="50" data-ng-model="residenceAddr"
+								required="required">
+								 <span
+							class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.residenceAddr.$touched && (addForm.residenceCity.$error.required || addForm.residenceTown.$error.required ||addForm.residenceAddr.$error.required)"><span data-i18n="_RequiredLabel_"></span></span>
+							<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.residenceAddr.$touched && addForm.residenceAddr.$error.minlength" >字數過短</span>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="isHandicapped" class="col-sm-12 control-label text-left">目前是否領有身心障礙者手冊</label>
+						<div class="col-sm-12 form-inline">
+							<label class="radio-inline"> <input type="radio"
+								id="isHandicapped" name="isHandicapped"
+								value="N" data-ng-model="isHandicapped" /> 否
+							</label> <label class="radio-inline"> <input type="radio"
+								id="isHandicapped" name="isHandicapped"
+								value="Y" data-ng-model="isHandicapped" /> 是
+							</label>
+							<div class="inline-block">
+								<label for="obstacleCode" class="control-label">障礙別</label> <input
+									class="form-control inline-block mt10 max150"
+									name="obstacleCode" type="text" id="obstacleCode" maxlength="20"
+									data-ng-model="obstacleCode">
+							</div>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="obstacleDegree" class="col-sm-12 control-label text-left">障礙程度</label>
+						<div class="col-sm-12">
+							<label class="radio-inline"> <input type="radio"
+								id="obstacleDegree" name="obstacleDegree" value="1"
+								data-ng-model="obstacleDegree" /> 極重
+							</label> <label class="radio-inline"> <input type="radio"
+								id="obstacleDegree" name="obstacleDegree" value="2"
+								data-ng-model="obstacleDegree" /> 重度
+							</label> <label class="radio-inline"> <input type="radio"
+								id="obstacleDegree" name="obstacleDegree" value="3"
+								data-ng-model="obstacleDegree" /> 中度
+							</label> <label class="radio-inline"> <input type="radio"
+								id="obstacleDegree" name="obstacleDegree" value="4"
+								data-ng-model="obstacleDegree" /> 輕度
+							</label>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="idCode" class="col-sm-12 control-label text-left">社會福利身分別</label>
+						<div class="col-sm-12 form-inline">
+							<label class="radio-inline">
+								<input type="radio"id="idCode" name="idCode" value="1" data-ng-model="idCode" />一般戶老人
+							</label>
+							<label class="radio-inline">
+								<input type="radio" id="idCode" name="idCode" value="2" data-ng-model="idCode" />中低收入老人
+							</label>
+							<label class="radio-inline">
+								<input type="radio" id="idCode" name="idCode" value="3" data-ng-model="idCode" />低收入戶老人
+							</label>
+							<label class="radio-inline">
+								<input type="radio" id="idCode" name="idCode" value="4" data-ng-model="idCode" />一般身心障礙者
+							</label>
+							<label class="radio-inline">
+								<input type="radio" id="idCode" name="idCode" value="5" data-ng-model="idCode" />中低收入身心障礙者
+							</label>
+							<label class="radio-inline">
+								<input type="radio" id="idCode" name="idCode" value="6" data-ng-model="idCode" />低收入戶身心障礙者
+							</label>
+							<label class="radio-inline">
+								<input type="radio"id="idCode" name="idCode" value="7" data-ng-model="idCode" />其它
+							</label>
+							<label for="otherDesc" class="sr-only">社會福利身分別(其它)</label>
+							<input class="form-control inline-block mt10 max150" name="otherDesc" type="text" 
+								id="otherDesc" size="15" maxlength="100" data-ng-model="otherDesc">
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="isSubsidy" class="col-xs-12 control-label text-left">目前是否領有政府提供之其它照顧補助費用</label>
+						<div class="col-sm-12 form-inline">
+							<label class="radio-inline"> <input type="radio"
+								id="isSubsidy" name="isSubsidy" value="N"
+								data-ng-model="isSubsidy" /> 否
+							</label> <label class="radio-inline"> <input type="radio"
+								id="isSubsidy" name="isSubsidy" value="Y"
+								data-ng-model="isSubsidy" /> 是
+							</label>
+							<div class="inline-block">
+								<label for="subsidyDesc" class="control-label">說明原因</label> <input
+									class="form-control inline-block mt10 max200" name="subsidyDesc"
+									type="text" id="subsidyDesc" maxlength="100"
+									data-ng-model="subsidyDesc">
+							</div>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="isEmployment" class="col-sm-12 control-label text-left">目前是否就業中</label>
+						<div class="col-sm-12">
+							<label class="radio-inline"> <input type="radio"
+								id="isEmployment" name="isEmployment" value="N"
+								data-ng-model="isEmployment" /> 否
+							</label> <label class="radio-inline"> <input type="radio"
+								id="isEmployment" name="isEmployment" value="Y"
+								data-ng-model="isEmployment" /> 是
+							</label>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="isLive" class="col-xs-12 control-label text-left">目前需要服務者是否住在機構</label>
+						<div class="col-sm-12">
+							<label class="radio-inline"> <input type="radio"
+								id="isLive" name="isLive" value="N" data-ng-model="isLive" /> 否
+							</label> <label class="radio-inline"> <input type="radio"
+								id="isLive" name="isLive" value="Y" data-ng-model="isLive" /> 是
+							</label>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="agencyType" class="col-sm-12 control-label text-left">種類機構</label>
+						<div class="col-sm-12">
+							<label class="radio-inline"> <input type="radio"
+								id="agencyType" name="agencyType" value="1"
+								data-ng-model="agencyType" /> 日間機構
+							</label> <label class="radio-inline"> <input type="radio"
+								id="agencyType" name="agencyType" value="2"
+								data-ng-model="agencyType" /> 啟智班就學
+							</label> <label class="radio-inline"> <input type="radio"
+								id="agencyType" name="agencyType" value="3"
+								data-ng-model="agencyType" /> 住宿型機構
+							</label>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="monthHopital" class="col-xs-12 control-label text-left">目前需要服務者是否在最近三個月內有住院(含急診經驗)</label>
+						<div class="col-sm-12 form-inline">
+							<label class="radio-inline"> <input type="radio"
+								id="monthHopital" name="monthHopital" value="N"
+								data-ng-model="monthHopital" /> 否
+							</label> <label class="radio-inline"> <input type="radio"
+								id="monthHopital" name="monthHopital" value="Y"
+								data-ng-model="monthHopital" /> 是
+							</label>
+							<div class="inline-block">
+								<label for="monthDesc" class="control-label"> 原因</label> <input
+									class="form-control inline-block mt10 max200" name="monthDesc"
+									type="text" id="monthDesc" maxlength="100"
+									data-ng-model="monthDesc">
+							</div>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="livingCondition" class="col-xs-12 control-label text-left">目前需要服務者之居住狀況</label>
+						<div class="col-sm-12 form-inline">
+							<label class="radio-inline"> <input type="radio"
+								id="livingCondition" name="livingCondition" value="1"
+								data-ng-model="livingCondition" /> 獨居
+							</label> <label class="radio-inline"> <input type="radio"
+								id="livingCondition" name="livingCondition" value="2"
+								data-ng-model="livingCondition" /> 固定與他人同住
+							</label> <label class="radio-inline"> <input type="radio"
+								id="livingCondition" name="livingCondition" value="3"
+								data-ng-model="livingCondition" /> 輪流與他人同住
+							</label> <label class="radio-inline"> <input type="radio"
+								id="livingCondition" name="livingCondition" value="4"
+								data-ng-model="livingCondition" /> 其它
+							</label> 
+							<label for="livingOtherDesc" class="sr-only">需要服務者之居住狀況(其他)</label>
+							<input class="form-control inline-block mt10 max150"
+								name="livingOtherDesc" type="text" id="livingOtherDesc"
+								maxlength="100" size="15" data-ng-model="livingOtherDesc">
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="isHiredCare" class="col-xs-12 control-label text-left">目前是否聘請看護幫忙照顧</label>
+						<div class="col-sm-12">
+							<label class="radio-inline"> <input type="radio"
+								id="isHiredCare" name="isHiredCare" value="N"
+								data-ng-model="isHiredCare" /> 否
+							</label> <label class="radio-inline"> <input type="radio"
+								id="isHiredCare" name="isHiredCare" value="Y"
+								data-ng-model="isHiredCare" /> 是
+							</label> <span class="form-text ml10 mr10">國籍</span> <label
+								class="radio-inline"> <input type="radio"
+								id="careNationality" name="careNationality" value="1"
+								data-ng-model="careNationality" /> 本籍
+							</label> <label class="radio-inline"> <input type="radio"
+								id="careNationality" name="careNationality" value="2"
+								data-ng-model="careNationality" /> 外籍
+							</label>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="isDisease" class="col-xs-12 control-label text-left">是否罹患疾病(含急診經驗)</label>
+						<div class="col-sm-12 form-inline">
+							<label class="radio-inline"> <input type="radio"
+								id="isDisease" name="isDisease" value="N"
+								data-ng-model="isDisease" /> 否
+							</label> <label class="radio-inline"> <input type="radio"
+								id="isDisease" name="isDisease" value="Y"
+								data-ng-model="isDisease" /> 是
+							</label>
+							<div class="inline-block">
+								<label for="diseaseName" class="control-label"> 疾病名稱</label> <input
+									class="form-control inline-block mt10 max200" name="diseaseName"
+									type="text" id="diseaseName" maxlength="100"
+									data-ng-model="diseaseName">
+							</div>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="" class="col-xs-12 control-label text-left">在沒有人或輔具幫助的情形下，需要服務者無法完成下列哪些活動</label>
+						<div class="col-sm-9">
+							<fieldset>
+							<legend class="hidden">服務者無法完成活動</legend>
+							<label class="checkbox-inline"> <input type="checkbox"
+								id="unableEat" name="unableEat" ng-model="unableEat"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 吃飯
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="unableBed" name="unableBed" ng-model="unableBed"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 上/下床
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="unableWalking" name="unableWalking" ng-model="unableWalking"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 室內外走動
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="unableWear" name="unableWear" ng-model="unableWear"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 穿衣服
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="unableBath" name="unableBath" ng-model="unableBath"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 洗澡
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="unableToilet" name="unableToilet" ng-model="unableToilet"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 上廁所
+							</label>
+							</fieldset>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="" class="col-xs-12 control-label text-left required">欲申請服務種類(可複選，至少填一項)</label>
+						<div class="col-sm-9">
+						<fieldset>
+							<legend class="hidden">欲申請服務種類(可複選，至少填一項)</legend>
+							<label class="checkbox-inline"> <input type="checkbox"
+								id="serviceHomeService" name="serviceType"
+								ng-model="serviceHomeService" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 照顧服務(居家服務/日間照顧/家庭托顧)
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="serviceCommuRehabilitate" name="serviceType"
+								ng-model="serviceCommuRehabilitate" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 復能照護(居家/社區復能/社區適應/營養吞嚥照護/居家無障礙空間規劃)
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="serviceHomeRespite" name="serviceType"
+								ng-model="serviceHomeRespite" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 喘息服務（居家喘息/日照喘息/機構喘息/小規模多機能夜間喘息/巷弄長照站臨托)
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="serviceTrafficShuttl" name="serviceType"
+								ng-model="serviceTrafficShuttl" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 交通接送
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="serviceHomeImprove" name="serviceType"
+								ng-model="serviceHomeImprove" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 居家無障礙環境改善
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="serviceElderlyAids" name="serviceType"
+								ng-model="serviceElderlyAids" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 輔具服務
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="serviceHospiceCare" name="serviceType"
+								ng-model="serviceHospiceCare" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 中低收入老人特別照顧津貼
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="serviceEmergency" name="serviceType"
+								ng-model="serviceEmergency" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 緊急救援通報系統
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="serviceElderlyFood" name="serviceType"
+								ng-model="serviceElderlyFood" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 營養餐飲服務
+							</label>
+						</fieldset>
+						</div>
+					</div>
+					<h4 class="sub-title">主要聯絡人基本資料</h4>
+					<hr>
+					<div class="form-group">
+						<label for="contName" class="col-sm-3 col-md-2 control-label required">姓名</label>
+						<div class="col-sm-4">
+							<input name="contName" class="form-control" size="39"
+								ng-minlength="2" type="text" id="contName" maxlength="200"
+								data-ng-model="contName" required="required">
+								<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.contName.$touched && addForm.contName.$error.required"><span data-i18n="_RequiredLabel_"></span></span>
+							<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.contName.$touched && addForm.contName.$error.minlength">字數過短</span>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="contPid" class="col-sm-3 col-md-2 control-label required">身分證字號</label>
+						<div class="col-sm-4">
+							<input type="text" class="form-control" name="contPid"
+								id="contPid" maxlength="10" size="32"
+								ng-pattern="/^([A-Z]|[a-z])([1-2])\d{8}$/"
+								data-ng-model="contPid" required="required">
+								<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.contPid.$touched && addForm.contPid.$error.required"><span data-i18n="_RequiredLabel_"></span></span> 
+						<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.contPid.$touched && addForm.contPid.$error.pattern"> 格式錯誤，請輸入AXXXXXXXXX格式!</span>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="contPhoneH" class="col-sm-3 col-md-2 control-label required">電話</label>
+						<div class="col-sm-4">
+							<label class="form-text required">(H)</label> <input type="text"
+								class="form-control" ng-minlength="8"
+								placeholder="(輸入範例:02-29603456#1234)" name="contPhoneH"
+								id="contPhoneH" size="45" maxlength="20"
+								data-ng-model="contPhoneH" required="required">
+							<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.contPhoneH.$touched && addForm.contPhoneH.$error.required"><span data-i18n="_RequiredLabel_"></span></span>
+							<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.contPhoneH.$touched && addForm.contPhoneH.$error.minlength" >字數過短</span> 
+							<!-- 
+							<label for="contPhoneO" class="form-text required">(O)</label> 
+								<input class="form-control" size="45" name="contPhoneO" type="text"
+									id="contPhoneO" maxlength="20" data-ng-model="contPhoneO"
+									required="required"><span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.contPhoneO.$touched && addForm.contPhoneO.$error.required"><span data-i18n="_RequiredLabel_"></span></span> 
+							 -->
+							<label for="contMobile" class="form-text required">(手機)</label>
+							<input class="form-control" size="44" ng-pattern="/^09[0-9]{8}$/"
+								name="contMobile" type="text" id="contMobile" maxlength="20"
+								data-ng-model="contMobile" required="required"><span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.contMobile.$touched && addForm.contMobile.$error.required"><span data-i18n="_RequiredLabel_"></span></span>
+							<span class="glyphicon glyphicon-exclamation-sign text-danger" ng-show="addForm.contMobile.$touched && addForm.contMobile.$error.pattern"> 格式錯誤，請輸入09XXXXXXXX格式!</span>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="contCity" class="col-sm-3 col-md-2 control-label">通訊地址</label>
+						<div class="col-sm-8">
+							<div class="row">
+								<div class="col-xs-12 col-sm-4 mb10 pdr4">
+									<select class="form-control" name="contCity" id="contCity"
+										data-ng-model="contCity"
+										ng-options="City.cityName for City in Citys"
+										ng-change="updateContCity(contCity)">
+										<option value="">--請選擇--</option>
+									</select>
+								</div>
+								<div class="col-xs-12 col-sm-4 mb10 pdl4">
+									<select class="form-control" name="contTown" id="contTown"
+										data-ng-model="contTown"
+										ng-options="SelCity.areaName for  SelCity in contTowns">
+										<option value="">--請選擇--</option>
+									</select>
+								</div>
+								<div class="col-xs-12 col-sm-4 mb10 pdl4">
+									<span class="form-text">{{contTown.zipCode}}</span>
+								</div>
+							</div>
+							<label for="contAddr" class="sr-only">詳細地址</label> <input
+								class="form-control" name="contAddr" type="text" ng-minlength="5"
+								id="contAddr" maxlength="100" size="50" data-ng-model="contAddr">
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="contDesc" class="col-sm-3 col-md-2 control-label">與需要服務者<br/>的關係或身分</label>
+						<div class="col-sm-8">
+							<div class="row">
+								<div class="col-xs-12 col-sm-4 mb10 pdr4">
+									<input class="form-control" name="contDesc"
+									type="text" id="contDesc" size="10" maxlength="100" data-ng-model="contDesc">
+								</div>
+							</div>
+							<!-- 
+							<label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="1"
+								data-ng-model="contIdentity" /> 配偶
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="2"
+								data-ng-model="contIdentity" /> 未婚兒子
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="3"
+								data-ng-model="contIdentity" /> 未婚女兒
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="4"
+								data-ng-model="contIdentity" /> 已婚兒子
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="5"
+								data-ng-model="contIdentity" /> 媳婦
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="6"
+								data-ng-model="contIdentity" /> 已婚女兒
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="7"
+								data-ng-model="contIdentity" /> 女婿
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="8"
+								data-ng-model="contIdentity" /> 孫子/女
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="9"
+								data-ng-model="contIdentity" /> 父母
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="10"
+								data-ng-model="contIdentity" /> 兄弟/姐妹
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="11"
+								data-ng-model="contIdentity" /> 公婆
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="12"
+								data-ng-model="contIdentity" /> 岳父/母
+							</label> <label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="13"
+								data-ng-model="contIdentity" /> 朋友
+							</label>
+							<label class="radio-inline"> <input type="radio"
+								id="contIdentity" name="contIdentity" value="14"
+								data-ng-model="contIdentity" /> 其他
+							</label>
+							<div class="inline-block">
+								<label class="control-label"> 說明</label>
+							</div> -->
+						</div>
+					</div>
+					<h4 class="sub-title required">服務申請訊息來源</h4>
+					<hr>
+					<div class="form-group">
+						<div class="col-xs-12 form-inline">
+							<label class="checkbox-inline"> <input type="checkbox"
+								id="infoFriend" name="infoFriend" ng-model="infoFriend"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 親朋好友
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoLeaderAdvocacy" name="infoLeaderAdvocacy"
+								ng-model="infoLeaderAdvocacy" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 里長宣導
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoOutreachActivities" name="infoOutreachActivities"
+								ng-model="infoOutreachActivities" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 宣導單張或宣導活動
+							</label>
+							<label class="checkbox-inline"> <input type="checkbox"
+								id="infoDepHealth" name="infoDepHealth"
+								ng-model="infoDepHealth" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 衛生所
+							</label>
+							<label class="checkbox-inline"> <input type="checkbox"
+								id="infoMedicalStaff" name="infoMedicalStaff"
+								ng-model="infoMedicalStaff" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 醫療院所人員告知
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoCivilGroup" name="infoCivilGroup"
+								ng-model="infoCivilGroup" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 民間團體
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoTv" name="infoTv" ng-model="infoTv" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 電視
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoBroadcast" name="infoBroadcast" ng-model="infoBroadcast"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 廣播
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoNetwork" name="infoNetwork" ng-model="infoNetwork"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 網路
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoPoster" name="infoPoster" ng-model="infoPoster"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 海報
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoNewspaper" name="infoNewspaper" ng-model="infoNewspaper"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 報紙
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoMarquee" name="infoMarquee" ng-model="infoMarquee"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 跑馬燈
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoMrtLightbox" name="infoMrtLightbox"
+								ng-model="infoMrtLightbox" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 捷運燈箱
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoBusBodyAdverst" name="infoBusBodyAdverst"
+								ng-model="infoBusBodyAdverst" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 公車車體廣告
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoTaxBodySheet" name="infoTaxBodySheet"
+								ng-model="infoTaxBodySheet" ng-true-value="'Y'"
+								ng-false-value="'N'" /> 計程車內單張
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoSms" name="infoSms" ng-model="infoSms"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 手機簡訊
+							</label> <label class="checkbox-inline"> <input type="checkbox"
+								id="infoOther" name="infoOther" ng-model="infoOther"
+								ng-true-value="'Y'" ng-false-value="'N'" /> 其他
+							</label>
+						</div>
+					</div>
+					<h4 class="sub-title">應備證件</h4>
+					<hr>
+					<div class="form-group">
+						<label for="" class="col-sm-3 col-md-2 control-label">應備證件</label>
+						<div class="col-sm-9">
+							
+
+
+
+
+
+
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="" class="col-sm-3 col-md-2 control-label">應備證件上傳</label>
+						<div class="col-sm-9">
+							
+	
+	<!--  <p class="help-block font-red">*總附件數量不能超過10個</p>-->
+	<p class="help-block font-red">格式限制為avi,bmp,cgm,doc,docx,dxf,flc,fli,gif,h.264,jbig,iges,jpeg,isf,midi,mov,mp3,mpeg,mpeg-2,odf,odt,ods,odp,odg,pcx,pdf,png,ppt,pptx,rtf,step,svg,tif,tiff,wav,wdl,xls,xlsx,sml,jpg，全部附件不得超過20MB</p>
+	<!-- 上傳檔案 --> 
+	<!-- 檔案上傳按鈕 -->
+	<label class="btn btn-select mb10">
+		<input type="file" id="upload_img" nv-file-select="" uploader="uploader" style="display:none;" multiple
+			accept=".avi,.bmp,.cgm,.doc,.docx,.dxf,.flc,.fli,.gif,.h.264,.jbig,.iges,.jpeg,.isf,.midi,.mov,.mp3,.mpeg,.mpeg-2,.odf,.odt,.ods,.odp,.odg,.pcx,.pdf,.png,.ppt,.pptx,.rtf,.step,.svg,.tif,.tiff,.wav,.wdl,.xls,.xlsx,.sml,.jpg" />上傳檔案
+	</label>
+	<div class="col-md-13" style="margin-bottom: 0px" ng-show="uploader.queue!=0" >
+		
+		<div class="form-group" ng-repeat="item in existFileList">
+			<div class="col-xs-12">
+				<div class="input-group">
+					<input type="file" id="xampleInputFile" class="upload" accept=".avi,.bmp,.cgm,.doc,.docx,.dxf,.flc,.fli,.gif,.h.264,.jbig,.iges,.jpeg,.isf,.midi,.mov,.mp3,.mpeg,.mpeg-2,.odf,.odt,.ods,.odp,.odg,.pcx,.pdf,.png,.ppt,.pptx,.rtf,.step,.svg,.tif,.tiff,.wav,.wdl,.xls,.xlsx,.sml,.jpg">
+					<label for="xampleInputFile" class="mt10">{{item.attachFile}}</label>[已上傳]
+                 
+               		<!-- 檔案刪除按鈕 --> 
+                 	<span class="btn-table-cell">
+                 		<button class="btn btn-delete" type="button" ng-click="removeExistFile(item)"><span class="glyphicon glyphicon-trash"></span>刪除上傳檔案</button>
+                 	</span> 
+                 </div>
+                 <label class="sr-only" for="">附件描述</label>{{item.attachDesc}}
+			</div>
+		</div>
+		<div class="form-group" ng-repeat="item in uploader.queue track by $index">
+			<div class="col-xs-12">
+				<div class="input-group">
+					<input type="file" id="xampleInputFile" class="upload" style="display:none;"
+						accept=".avi,.bmp,.cgm,.doc,.docx,.dxf,.flc,.fli,.gif,.h.264,.jbig,.iges,.jpeg,.isf,.midi,.mov,.mp3,.mpeg,.mpeg-2,.odf,.odt,.ods,.odp,.odg,.pcx,.pdf,.png,.ppt,.pptx,.rtf,.step,.svg,.tif,.tiff,.wav,.wdl,.xls,.xlsx,.sml,.jpg">
+					<label for="xampleInputFile" class="mt10">{{item.file.name}}</label>
+					<div ng-if="controller.isImage(item._file)">
+						<div ng-thumb="{ file: item._file, height: 100 }"></div>		                       
+					</div>
+					<!-- 檔案刪除按鈕 --> 
+				    <span class="btn-table-cell">
+				    <button class="btn btn-delete" type="button" ng-click="item.remove()"><span class="glyphicon glyphicon-trash"></span>刪除上傳檔案</button>
+				    </span>
+				</div>
+				<label class="sr-only" for="mt10">附件描述
+				<input title="附件描述" id="mt10" type="text" class="form-control mt10" placeholder="附件描述" ng-model="item.fileDesc">
+				</label>
+			</div>
+		</div>
+		
+	</div>
+<script>
+angular.element(document).ready(function () {
+	var fscope = angular.element($("#mainAcScope")).scope();
+	
+	fscope.removeFileList = [];
+	fscope.removeExistFile = function(item){
+		fscope.removeFileList.push(item);
+		fscope.existFileList.splice(item, 1);
+		fscope.uploader.queueLimit=fscope.uploader.queueLimit+1;
+	}
+});
+</script>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="" class="col-sm-3 col-md-2 control-label required">驗證碼</label>
+						<div class="col-sm-4">
+							
+	<label for="atuh_gCode" class="sr-only">圖形碼</label>
+	<input class="form-control mb10" name="atuh_gCode" id="atuh_gCode" type="text" id="atuh_gCode" size="3" data-ng-model="verifyCode" maxlength="4" required="required">
+	<img id="authImage" src="GetImage" alt="圖形碼" width="65"> <a href="javascript:reloadCaseQuery();" title="重新取得圖形碼"><img src="/eservice/images/icon_refresh.jpg" alt="重新取得圖形碼"></a>
+	<span class="help-block" ng-show="addForm.atuh_gCode.$touched && addForm.atuh_gCode.$error.required" ><span class="glyphicon glyphicon-exclamation-sign text-danger">驗證碼輸入錯誤</span></span>
+<script type="text/javascript">
+var voicenum = 0;
+var sound_array = new Array();
+function reloadCaseQuery(){
+	document.getElementById('authImage').src = "GetImage?len=4&reload=" + new Date().getTime();
+}
+</script>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="" class="col-sm-3 col-md-2 control-label">注意事項</label>
+						<div class="col-sm-9">
+							
+<p class="form-control-static" style="white-space: pre-wrap;">
+無
+</p>
+						</div>
+					</div>
+				</div>			
+		</form>
+	</div>
+</div>
+<div class="col-xs-12 text-center mb40 mt10">
+	<button type="submit"
+		class="btn btn-lg btn-outline-darkblue max150 mb10 mr10"
+		data-ng-click="doReset();">重填</button>
+	<button type="submit"
+		class="btn btn-lg btn-fill-darkblue max150 mb10 mr10"
+		data-ng-click="doSave(ac124014);" >下一步</button><!-- ng-show="!addForm.$invalid || !addForm.$error" -->
+</div> 
+					      </span>
+					      <span id="confirmArea" ng-show="mode == 'confirm'">
+					          <?xml version="1.0" encoding="UTF-8" ?>
+
+
+       
+	  <h2>長期照顧服務</h2>
+	  <hr>
+	  <div class="col-xs-12 col-md-12 pd0">
+	  	<!--申辦步驟進度條-->
+		<div class="step_outer">
+			<h3>申辦案件作業流程</h3>
+			<ul class="step-box">
+				<li class="active completed">
+					<div class="circle">1</div>
+					 填寫資料
+				</li>
+				<li class="active">
+					<div class="circle">2</div>
+			                 <span class="font-blue">檢視資料</span>
+				</li>
+				<li>
+			                	<div class="circle">3</div>
+					受理完成
+				</li>
+			            </ul>
+			</div> 
+			<div class="case-info-box" id="acSnapShot">
+				<div class="item-heading">申請人/代理人基本資料</div>
+				<div class="item-body">
+                  <ul class="item-list">
+                    <li>
+                      <div class="title">申請日期：</div>
+                      <div class="right-box">{{ac124014.caseDT}}</div>
+                    </li>
+                    
+<li>
+	<div class="title">申請人姓名：</div>
+	<div class="right-box">{{applNameP}}</div>
+</li>
+<li>
+	<div class="title">申請人性別：</div>
+	<div class="right-box">{{applSex=='M'?'男':applSex=='F'?'女':applSex=='U'?'其他':'不填答'}}</div>
+</li>
+<li>
+	<div class="title">身分證字號：</div>
+	<div class="right-box">{{applPid}}</div>
+</li>
+<!--  
+<li>
+	<div class="title">出生日期：</div>
+	<div class="right-box">{{birthYear}}年{{birthMonth}}月{{birthDay}}日</div>
+</li>
+-->
+<li>
+	<div class="title">市內電話：</div>
+	<div class="right-box" ng-if="applPhoneArea && applPhoneExt">{{applPhoneArea}}-{{applPhone}} # {{applPhoneExt}}</div>
+	<div class="right-box" ng-if="applPhoneArea && !applPhoneExt">{{applPhoneArea}}-{{applPhone}}</div>
+	<div class="right-box" ng-if="!applPhoneArea && applPhoneExt">{{applPhone}} # {{applPhoneExt}}</div>
+	<div class="right-box" ng-if="!applPhoneArea && !applPhoneExt">{{applPhone}}</div>
+</li>
+<li>
+	<div class="title">行動電話：</div>
+	<div class="right-box">{{applMobile}}</div>
+</li>
+<li>
+	<div class="title">傳真號碼：</div>
+	<div class="right-box">{{applFax}}</div>
+</li>
+<li>
+	<div class="title">電子郵件：</div>
+	<div class="right-box">{{applEmail}}</div>
+</li>
+<li>
+	<div class="title">通訊地址：</div>
+	<div class="right-box">{{applCity.cityName}}{{applTown.areaName}}{{applAddr}}</div>
+</li>
+                  </ul>
+                </div>
+                <!--申辦表單-申辦內容-->
+                <div class="item-heading">申辦內容</div>
+                <div class="item-body">
+                  <h4 class="sub-title">需服務者基本資料</h4>
+                  <hr>
+                  <ul class="item-list">
+                    <li>
+                      <div class="title">申請人姓名：</div>
+                      <div class="right-box">{{serviceName}}</div>
+                    </li>
+                    <li>
+                      <div class="title">身分證字號：</div>
+                      <div class="right-box">{{servicePid}}</div>
+                    </li>
+                    <li>
+                      <div class="title">性別：</div>
+                      <div class="right-box">{{serviceSex=='1'?'男':'女'}}</div>
+                    </li>
+                    <li>
+                      <div class="title">出生日期：</div>
+                      <div class="right-box">{{servicePeriod == '1'? '民國前':'民國後'}} {{serviceBirthYear}}年 {{serviceBirthMonth}}月 {{serviceBirthDay}}日</div>
+                    </li>
+                    <li>
+                      <div class="title">電話：</div>
+                      <div class="right-box">{{servicePhone}}</div>
+                    </li>
+                    <li>
+                      <div class="title">常用語言：</div>
+                      <div class="right-box" ng-if="language == '1'">國語</div>
+                      <div class="right-box" ng-if="language == '2'">台語</div>
+                      <div class="right-box" ng-if="language == '3'">客家語</div>
+                      <div class="right-box" ng-if="language == '4'">其它&nbsp;:&nbsp;{{otherDesc}}</div>
+                    </li>
+                    <li>
+                      <div class="title">通訊地址：</div>
+                      <div class="right-box">{{serviceContCity.cityName}}{{serviceContTown.areaName}}{{serviceContAddr}}</div>
+                    </li>
+                    <li>
+                      <div class="title">戶籍地址：</div>
+                      <div class="right-box">{{residenceCity.cityName}}{{residenceTown.areaName}}{{residenceAddr}}</div>
+                    </li>
+                    <li>
+                      <div class="title">目前是否領有身心障礙者手冊：</div>
+                      <div class="right-box" ng-if="isHandicapped == 'N'">否</div>
+                     <div class="right-box" ng-if="isHandicapped == 'Y'"> 是&nbsp;&nbsp;障礙別&nbsp;:&nbsp;{{obstacleCode}}</div>
+                    </li>
+                    <li>
+                      <div class="title">障礙程度：</div>
+                      <div class="right-box" ng-if="obstacleDegree == '1'">極重</div>
+                      <div class="right-box" ng-if="obstacleDegree == '2'">重度</div>
+                      <div class="right-box" ng-if="obstacleDegree == '3'">中度</div>
+                      <div class="right-box" ng-if="obstacleDegree == '4'">輕度</div>
+                    </li>
+                    <li>
+                      <div class="title">社會福利身分別：</div>
+                      <div class="right-box" ng-if="idCode == '1'">一般戶老人</div>
+                      <div class="right-box" ng-if="idCode == '2'">中低收入老人</div>
+                      <div class="right-box" ng-if="idCode == '3'">低收入戶老人</div>
+                      <div class="right-box" ng-if="idCode == '4'">一般身心障礙者</div>
+                      <div class="right-box" ng-if="idCode == '5'">一般身心障礙者</div>
+                      <div class="right-box" ng-if="idCode == '6'">低收入戶身心障礙者</div>
+                      <div class="right-box" ng-if="idCode == '7'">其它&nbsp;:&nbsp;{{otherDesc}}</div>
+                    </li>
+                    <li>
+                      <div class="title">目前是否領有政府提供之其它照顧補助費用：</div>
+                      <div class="right-box" ng-if="isSubsidy == 'N'">否</div>
+                      <div class="right-box" ng-if="isSubsidy == 'Y'">是&nbsp;&nbsp;說明原因&nbsp;:&nbsp;{{subsidyDesc}}</div>
+                    </li>
+                    <li>
+                      <div class="title">目前是否就業中：</div>
+                      <div class="right-box" ng-if="isEmployment == 'N'">否</div>
+                      <div class="right-box" ng-if="isEmployment == 'Y'">是</div>
+                    </li>
+                    <li>
+                      <div class="title">目前需要服務者是否住在機構：</div>
+                      <div class="right-box" ng-if="isLive == 'N'">否</div>
+                      <div class="right-box" ng-if="isLive == 'Y'">是</div>
+                    </li>
+                    <li ng-if="isLive == 'Y'">
+                      <div class="title">種類機構：</div>
+                      <div class="right-box">{{agencyType == '1' ? '日間機構' : agencyType == '2' ? '啟智班就學' : '住宿型機構'}}</div>
+                    </li>
+                    <li>
+                      <div class="title">目前需要服務者是否在最近三個月內有住院(含急診經驗)：</div>
+                      <div class="right-box" ng-if="monthHopital == 'N'">否</div>
+                      <div class="right-box" ng-if="monthHopital == 'Y'">是&nbsp;&nbsp;
+	           	原因&nbsp;:&nbsp;{{monthDesc}}</div>
+                    </li>
+                    <li>
+                      <div class="title">目前需要服務者之居住狀況：</div>
+                      <div class="right-box" ng-if="livingCondition == '1'">獨居</div>
+                      <div class="right-box" ng-if="livingCondition == '2'">固定與他人住</div>
+	           	      <div class="right-box" ng-if="livingCondition == '3'">輪流與他人同住</div>
+                      <div class="right-box" ng-if="livingCondition == '4'">其他&nbsp;:&nbsp;{{livingOtherDesc}}</div>
+                    </li>
+                    <li>
+                      <div class="title">目前是否聘請看護幫忙照顧：</div>
+                      <div class="right-box" ng-if="isHiredCare == 'N'">否</div>
+                      <div class="right-box" ng-if="isHiredCare == 'Y'">是&nbsp;&nbsp;國籍&nbsp;:&nbsp;{{careNationality == '1' ? '本籍' : '外籍'}}</div>
+                    </li>
+                    <li>
+                      <div class="title">是否罹患疾病(含急診經驗)：</div>
+                      <div class="right-box" ng-if="isDisease == 'N'">否</div>
+                      <div class="right-box" ng-if="isDisease == 'Y'">是&nbsp;&nbsp;疾病名稱&nbsp;:&nbsp;{{diseaseName}}</div>
+                    </li>
+                    <li ng-show="unableDesc != ''">
+                      <div class="title">在沒有人或輔具幫助的情形下，需要服務者無法完成下列哪些活動：</div>
+                      <div class="right-box">{{unableDesc}}</div>
+                    </li>
+                    <li>
+                      <div class="title">欲申請服務種類(可複選，至少填一項)：</div>
+                      <div class="right-box">{{serviceDesc}}</div>
+                    </li>
+                  </ul>
+                  <h4 class="sub-title">主要聯絡人基本資料</h4>
+                  <hr>
+                  <ul class="item-list">
+                    <li>
+                      <div class="title">申請人姓名：</div>
+                      <div class="right-box">{{contName}}</div>
+                    </li>
+                    <li>
+                      <div class="title">身分證字號：</div>
+                      <div class="right-box">{{contPid}}</div>
+                    </li>
+                    <li>
+                      <div class="title">市內電話：</div>
+                      <div class="right-box">(H) {{contPhoneH}}、(手機) {{contMobile}}</div>
+                    </li>
+                    <li>
+                      <div class="title">通訊地址：</div>
+                      <div class="right-box">{{contCity.cityName}}{{contTown.areaName}}{{contAddr}}</div>
+                    </li>
+                    <li>
+                      <div class="title">與需要服務者的關係或身分：</div>
+                      <div class="right-box">{{contDesc}}</div>
+                    </li>
+                  </ul>
+                  <h4 class="sub-title required">服務申請訊息來源</h4>
+                  <hr>
+                  <ul class="item-list">
+                    <li>{{infoDesc}}</li>
+                  </ul>
+                  	<h4 class="sub-title">應備證件</h4>
+					<hr>
+					<ul class="item-list">
+						<li ng-show="isAgreeCheck!=''&&isAgreeCheck!=null">
+							<div class="title"></div>
+					    	<div class="right-box" ng-show="isAgreeCheck =='Y'">我同意行使免書證謄本作業。</div>
+					    	<div class="right-box" ng-show="isAgreeCheck =='N'">我不同意行使免書證謄本作業，將自行檢附證件。</div>
+					  	</li>
+						<li>
+							<div class="title">應備證件上傳：</div>
+					    	<div class="right-box">{{filesDesc != "" ? filesDesc : "未上傳檔案"}}</div>
+					  	</li>
+					</ul>
+                </div>
+			</div>
+			<div class="col-xs-12 text-center mb40 mt10">
+                <button type="submit" class="btn btn-lg btn-outline-darkblue max150 mb10 mr10" data-ng-click="doBackInput();">上一步</button>
+                <button type="submit" class="btn btn-lg btn-fill-darkblue max150 mb10 mr10" data-ng-click="doSend(ac124014);">下一步</button>
+			</div>
+	  </div> 
+					      </span>
+					      <span id="finishArea" ng-show="mode == 'finish'">
+					          <?xml version="1.0" encoding="UTF-8" ?>
+
+
+	<h2>
+		長期照顧服務
+	</h2>
+	<hr>     
+ 	<div class="col-xs-12 col-md-12 pd0"> 
+		<!--申辦步驟進度條-->
+		<div class="step_outer">
+			<h3>申辦案件作業流程</h3>
+			<ul class="step-box">
+				<li class="active completed">
+					<div class="circle">1</div>
+					  填寫資料
+				</li>
+				<li class="active completed">
+                    <div class="circle">2</div>
+                   	 檢視資料
+                </li>
+				<li class="active">
+                    <div class="circle">3</div>
+                    <span class="font-blue">受理完成</span>
+                </li>
+			</ul>
+		</div>
+		<!--申辦完成資訊-->
+		<div class="completed-massage">
+			<ul class="list-group">
+				<li class="list-group-item">
+					<div class="title">申請日期：</div>
+                    <div class="right-box">{{ac124014.caseDT}}</div>
+				</li>
+				<li class="list-group-item">
+                    <div class="title">案件編號：</div>
+                    <div class="right-box">{{ac124014.caseNo}}</div>
+				</li>
+				<li class="list-group-item">
+                    <div class="title">案件查詢碼：</div>
+                    <div class="right-box">{{ac124014.caseQueryCd}}</div>
+				</li>
+			</ul>
+		</div>
+		<div class="text-box">
+			<p>親愛的市民您好：</p>
+			<p>有關於您提出的案件相關資料我們收到了，感謝您的通知，並且給予我們服務的機會，我們會盡快處理！本府秘書處分案至權責機關之次日算起，單一機關處理期限為6個工作天，涉數個機關則為10個工作天，並將由主政機關統整後回復。若因案情複雜，致未能在規定期限內辦結，得辦理展期，惟全案原則不得超過30天。</p>
+			<p>新北市政府敬上</p>
+		</div>
+		<div class="col-xs-12 text-center mb40 mt10">
+			<button type="submit" class="btn btn-lg btn-fill-darkblue max150 mb10 mr10" data-ng-click="rtnHome();">回首頁</button>
+			<button type="submit" class="btn btn-lg btn-fill-darkblue max150 mb10 mr10" data-ng-click="exportAddress(ac124014);">列印郵寄封面</button>
+			<button type="submit" class="btn btn-lg btn-fill-darkblue max150 mb10 mr10" data-ng-click="exportReceipt(ac124014);">列印申辦資訊</button>
+		</div>
+	</div> 
+					      </span>
+					       <span id="loginArea" ng-show="mode == 'login'">
+					          
+
+<script type="text/javascript">
+	angular.element(document).ready(function () {
+		var mainScope = angular.element($("#mainAcScope")).scope();
+		if (mainScope.mode == 'login') {
+			$(".right_block").css("background-color", "transparent");
+			$(".right_block").css("box-shadow", "0 0px 0px #b5b5b5");
+			$(".login_block").css("width", "800px");
+		}
+		
+		$("#btnLogin").click(function() {
+			$(".right_block").css("background-color", "#fff");
+			$(".right_block").css("box-shadow", "0 1px 5px #b5b5b5");
+		});
+	});
+</script>
+
+
+
+<script type="text/javascript">
+    /**
+ * 顯示介面設定
+ */
+
+
+
+
+function moicaVerify() {
+	if (!$("#pidno").val()) {
+		alert('請先輸入身分證號！');
+	    $("#pidno").focus();
+	    return false;
+	}
+	var pidno = $("#pidno").val();
+	$.ajax({
+		method: 'POST',
+	    url: 'moicaVerifyLogin.action',
+	    data : 'pidno=' + pidno,
+        dataType: "json",
+	    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+	    success : function(response) {
+	    	alert(response.returnStr);
+	    }
+    });
+}
+
+
+function verify() {
+	console.log('click pinCode確認');
+    if (!$("#pincode").val()) {
+        alert('請先輸入卡片PIN-CODE！');
+        $("#pincode").focus();
+        return false;
+    }
+    var result = true;
+    $.ajax({
+        type : 'POST',
+        url  : contextPath + '/tokenLogin.action',
+        data : 'cardNo=' + cardNo,
+        dataType: "json",
+        success: function(res, textStatus) {
+			console.log('verify() success');
+        	if (res.errMessage) {
+                alert("取簽章資料發生異常:" + res.errMessage);
+                result = false;
+            } else {
+				//document.getElementById("tbs").value = res.result;
+				console.log('hicos  makeSignature() start');
+				makeSignature();
+				console.log('hicos  makeSignature() end');
+				console.log('state is ' + state);
+				if (state == 1) {
+					if(console){
+						console.info("doSign");
+					}
+					console.log('result is ' + result);
+					result = doSign();
+				}
+            	//result = doSign(res.result);
+            }
+        },
+        error : function(jqXHR, textStatus, errorThrown) {			
+        	alert("error: " + textStatus);
+        	result = false;
+        }
+    });
+    return result;
+}
+
+function doSign(signData) {
+	console.log('doSign NO1');
+	var ret=JSON.parse(signData);
+	signature=ret.signature;
+	state=1;
+	//document.getElementById("ResultSignedData").value=ret.signature;
+	//document.getElementById("returnCode").value=ret.ret_code;
+	if(ret.ret_code!=0){
+		alert(MajorErrorReason(ret.ret_code));
+		if(ret.last_error)
+			alert(MinorErrorReason(ret.last_error));
+		return false;
+	}else{
+	    if (!signature) {
+	        alert('無法取得簽章值，請確認您的讀卡機驅動程式已正確安裝！');
+	        return false;
+	    }
+	
+	    $.ajax({
+	        type : 'post',
+	        url  : contextPath + "/verifySignatureLogin.action",
+	        data : "signature=" + encodeURIComponent(signature),
+	        dataType: "json",
+	        success : function(res) {
+	            if (res.errMessage) {
+	                alert(res.errMessage);
+	                return false;
+	            } else {
+	                $("#userId").val(res.userId);
+	                cardType = "P";
+	                cardID = res.userId;
+	                alert("userId=[" + res.userId + "]");
+	                alert("cardType=[" + cardType + "]");
+	                $.ajax({
+	                    type : 'POST',
+	                    url  : contextPath + '/verifyUserLogin.action',
+	                    data : 'userId='+res.userId+'&cardType='+cardType + "&cardNo=" + cardNo + "&cardID=" + cardID + "&applName=" + res.applName,
+	                    dataType: "json",
+	                    success: function(res) {
+	                    	if (!res.errMessage) {
+	                    		console.log('doSign NO1');
+								var scope = angular.element($("#mainAcScope")).scope();
+	                    		scope.doVerify();
+	                    	} else {
+	                    		alert(res.errMessage);
+	                   		 	return false;
+	                    	}
+	                    },
+	                    error : function(jqXHR, textStatus, errorThrown) {
+	                    	//alert("error: " + textStatus);
+	                    	alert("登入失敗");
+	                    	return false;
+	                    }
+	            	});
+	            }
+	        },
+	        error : function(jqXHR, textStatus, errorThrown) {
+	            //alert(textStatus);
+	            alert("登入失敗");
+	            return false;
+	        }
+	    });
+	    return true;
+	}
+}
+
+function doSign() {
+	console.log('doSign NO2');
+	var today = new Date();
+	var dd = String(today.getDate()).padStart(2, '0');
+	var mm = String(today.getMonth() + 1).padStart(2, '0');
+	var yyyy = today.getFullYear();
+	var sysCurrDate = yyyy + '/' + mm + '/' + dd;
+    if (validDateEnd < sysCurrDate) {
+        alert('憑證卡已過期，無法進行後續作業！');
+        return false;
+    }
+    $.ajax({
+        type : 'POST',
+        url  : contextPath + '/verifyUserLogin.action',
+        data : 'userId=' + cardNo + '&cardType=' + cardType + "&cardNo=" + cardNo + "&cardID=" + cardID + "&applName=" + applName,
+        dataType: "json",
+        success: function(res) {
+        	if (!res.errMessage) {
+        		console.log('doSign NO2');
+				var scope = angular.element($("#mainAcScope")).scope();
+        		scope.doVerify();
+        	} else {
+        		alert(res.errMessage);
+       		 	return false;
+        	}
+        },
+        error : function(jqXHR, textStatus, errorThrown) {
+        	//alert("error: " + textStatus);
+        	alert("登入失敗");
+        	return false;
+        }
+	});
+    return true;
+}
+function Show2(){		
+	$("#pidnoShow")[0].style.display='none';
+	$("#pidnoHide")[0].style.display='block';
+	$("#pidno").attr('type','text');
+}
+function Hide2(){		
+	$("#pidnoHide")[0].style.display='none';
+	$("#pidnoShow")[0].style.display='block';
+	$("#pidno").attr('type','password');
+}
+function reloadMQ(){
+	document.getElementById('moicaQrCode2').src = "GetMoiCaQrcode";
+}
+</script>
+
+<div class="login_block" align="center">
+  <span id="httpObject"></span>
+  <form role="form1" name="form1" class="form-horizontal" method="post" autocomplete="off">
+  <div>
+      <input type='hidden' id="userId" name="userId" value='' />
+  </div>
+  <table width="370" border="0" align="center" cellpadding="10" cellspacing="0" class="lo_radius">
+  <tr>
+    <td colspan="2">
+    	<div class="lo_bold_font">
+    		<LABEL for="mociaType">
+    		<input type="radio" id="mociaType" name="mociaType" value="A" data-ng-model="mociaType" 
+    			ng-show="isMocia=='Y'" ng-checked="isMocia=='Y'" />憑證驗證</LABEL>
+    	</div>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" class="lo_sfont" ><span style="font-size:1em">請插入憑證，輸入pin-code，登入後進行申辦</span></td>
+  </tr>
+  <tr>
+    <td colspan="2">密碼 
+      <input name="pincode" type="password" id="pincode" autocomplete="off" size="20">
+      <span class="sred_font"><label for="pincode">(PIN CODE)</label>
+      </span>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <input id="btnLogin" name="button" type="submit" class="aggre_btn" id="button" value="確定" ng-init="mociaType='A'" ng-disabled="mociaType!='A'"  onclick="verify();">
+      <input name="button2" type="reset" class="aggre_btn" id="button2" value="清除" ng-disabled="mociaType!='A'">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+		<span id="hicosVersion" class="remind" style="display:none">
+			未安裝跨平台網頁元件！請先升級[<a href="http://moica.nat.gov.tw/rac_plugin.html" target="_blank" rel="noopener noreferrer">跨平台網頁元件</a>]
+		</span>
+	  <span class="remind" style="display:none" id="hipkiLocalSignServerVersion">
+	  		此版本太舊，請先升級[<a href="http://moica.nat.gov.tw/rac_plugin.html" target="_blank" rel="noopener noreferrer">跨平台網頁元件</a>]
+	  </span>
+    </td>
+  </tr>
+  <tr style="display:none;">
+    <td colspan="2">PKCS#11版本資訊：
+	  <span id="libraryInfo"></span>
+    </td>
+  </tr>
+  <tr id="trAaddDomain" style="display:none;">
+    <td colspan="2">
+	  <span id="addDomainYet"></span>
+      <input type="button" name="addDomain" id="addDomain" value="加入信任網站" onclick="addDomain()" disabled="disabled"/>
+    </td>
+  </tr>
+  <tr id="trObjInfo" style="display:none;">
+    <td colspan="2">驅動程式資訊：
+      <textarea name="info" id="info" rows="10" cols="100"></textarea>
+    </td>
+  </tr>
+  <tr id="trCardSlotInfo" style="display:none;">
+    <td colspan="2">可用讀卡機：
+      <select name="slotDescription" id="slotDescription"></select>
+    </td>
+  </tr>
+  <tr id="trTbs" style="display:none;">
+    <td colspan="2">tbs:
+      <INPUT name="tbs" id="tbs" value="TBS"/>
+    </td>
+  </tr>
+  <tr id="trTbsEnc" style="display:none;">
+    <td colspan="2">tbsEncoding:
+      <SELECT name="tbsEncoding" id="tbsEncoding">
+      <OPTION value="NONE" selected>NONE</OPTION>
+      <OPTION value="base64" >base64</OPTION>
+      </SELECT>
+    </td>
+  </tr>
+  <tr id="trHashAlgorithm" style="display:none;">
+    <td colspan="2">hashAlgorithm:
+      <SELECT name="hashAlgorithm" id="hashAlgorithm">
+      <OPTION value="SHA1">SHA1</OPTION>
+  	  <OPTION value="SHA256" selected="">SHA256</OPTION>
+      <OPTION value="SHA384">SHA384</OPTION>
+  	  <OPTION value="SHA512">SHA512</OPTION>
+      </SELECT>
+    </td>
+  </tr>
+  <tr id="trNance" style="display:none;">
+    <td colspan="2">nonce:
+      <INPUT name="nonce" id="nonce"/>
+    </td>
+  </tr>
+  <tr id="trWithCardSN" style="display:none;">
+    <td colspan="2">withCardSN:
+      <SELECT name="withCardSN" id="withCardSN">
+      <OPTION value="true">true</OPTION>
+      <OPTION value="false" selected="">false</OPTION>
+      </SELECT>
+    </td>
+  </tr>
+  <tr id="trResultSigned" style="display:none;">
+    <td colspan="2">ResultSigned:
+      <TEXTAREA name="b64SignedData" readonly="true" id="ResultSignedData" rows="8" cols="65">
+      </TEXTAREA>
+    </td>
+  </tr>
+  <tr id="trCardApplName" style="display:none;">
+    <td colspan="2">姓名:
+      <span id="subjectCN"></span>
+    </td>
+  </tr>
+  <tr id="trCardApplId" style="display:none;">
+    <td colspan="2">身分證號統一編號:
+      <span id="subjectID"></span>
+    </td>
+  </tr>
+  <tr id="trCertInfo" style="display:none;">
+    <td colspan="2">CertInfo:
+      <TEXTAREA name="CertInfo" id="CertInfo" rows="10" cols="100"></TEXTAREA>
+    </td>
+  </tr>
+  <tr id="trCertB64" style="display:none;">
+    <td colspan="2">CertB64:
+      <TEXTAREA name="certb64" id="certb64" rows="8" cols="65"></TEXTAREA>
+    </td>
+  </tr>
+  <tr id="trCertRtnCD" style="display:none;">
+    <td colspan="2">returnCode:
+      <input type="text" name="returnCode" id="returnCode"/>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" class="lo_sfont" ><span style="font-size:1em;color:red">請使用者務必下載HiCOS卡片管理工具，並且使用HiCOS最新版本，方能完整支援自然人憑證之讀取及使用，以避免用戶PIN碼被鎖或是無法使用之情事發生。</span></td>
+  </tr>
+  </table>
+  <br/>
+  <table width="370" border="0" align="center" cellpadding="10" cellspacing="0" class="lo_radius">
+    <tr>
+      <td colspan="2">
+      	<div class="lo_bold_font">
+      		<input type="radio" id="mociaType" name="mociaType" value="B" 
+    			data-ng-model="mociaType" ng-show="isMocia=='Y'" /><LABEL for="mociaType">行動自然人驗證</LABEL>
+      	</div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">身分證字號 
+        <input type="password" name="pidno" id="pidno" autocomplete="off" ng-pattern="/^([A-Z]|[a-z])([1|2|8|9]|[A-Z]|[a-z])\d{8}$/" 
+        	maxlength="10" value="" size="20" ng-disabled="mociaType!='B'" style="width:65%">
+        <a href="javascript:Show2();" style="float:right;display:block;width:10%" id="pidnoShow" title="顯示身分證號">
+			<img onclick="javascript:Show2()"  src="/eservice/images/eyeopen.png"  alt="顯示身分證號" />
+		</a>
+        <a href="javascript:Hide2();" style="float:right;display:none;width:10%" id="pidnoHide" title="隱藏身分證號">
+			<img onclick="javascript:Hide2()" src="/eservice/images/eyeclose.png"  alt="隱藏身分證號" />
+		</a>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center">
+        <input id="btnLogin" name="button" type="submit" class="aggre_btn" id="button" value="確定"  ng-disabled="mociaType!='B'" data-ng-click="preApply()" >
+        <!-- data-ng-click="preApply()" -->
+        <input name="button2" type="reset" class="aggre_btn" id="button2" value="清除" ng-disabled="mociaType!='B'">
+        <!-- data-ng-click="apply()" -->
+	  </td>
+    </tr>
+    <tr>
+    	<td colspan="2" class="lo_sfont" >
+    		<span style="font-size:1em;color:red">
+    			1. 手機需要具備生物辨識功能，且需先安裝內政部之「行動自然人憑證」App ，可至	
+					App Store下載iOS版App(需要iOS版本15.0以上)或至Google Play下載Android版App(需
+					要Android版本9.0以上)，並於App安裝完成後與行動自然人憑證帳號綁定。
+			</span>
+			<br/>
+			<br/>
+			<span style="font-size:1em;color:red">
+    			2. 沒有行動自然人憑證者請先至內政部網站註冊 (<a target="_blank" href="https://fido.moi.gov.tw/pt/main/login" rel="noopener noreferrer">https://fido.moi.gov.tw/pt/main/login</a>)
+    				，首次註冊仍然需要準備自然人憑證IC卡，並用電腦配合讀卡機操作，或用行動裝置的NFC功能靠卡操作
+			</span>
+		</td>
+ 	</tr>
+    <tr ng-if ="showMoicaQrCode=='Y'">
+      <td colspan="2" align="center">
+      	<!-- <img name = "moicaQrCode" id="moicaQrCode" 
+      		src="{{moicaQrCode}}" alt="" >
+      	 -->
+      	<img name = "moicaQrCode2" id="moicaQrCode2" 
+      		src="GetMoiCaQrcode" alt="" >
+	  </td>
+    </tr>
+    <tr ng-show="showMoicaQrCode=='Y'">
+      <td colspan="2" align="center">
+      	<input name="button3" type="submit" class="aggre_btn" id="button3" value="我已完成驗證" ng-disabled="showMoicaQrCode!='Y'" data-ng-click="apply();" >
+	  </td>
+    </tr>
+  </table>
+  </form>
+</div> 
+					      </span>
+					</div>
+	   			</div>
+	   		</div>
+   		</div>
+   	</div>
+   </main>
+	<!--footer-->
+	
+
+<!--footer-->
+<footer>
+<!-- 頁底資訊 -->
+<div class="footer-info">
+<div class="container">
+<div class="footer-left">
+	<div class="service-info">
+		<a target="_blank" rel="noopener noreferrer" href="https://www.ntpc.gov.tw/ch/home.jsp?id=1313&amp;parentpath=0,6" 
+    		title="本府聯絡資訊【另開視窗】">本府聯絡資訊</a> | 
+		<a target="_blank" rel="noopener noreferrer" href="https://www.ntpc.gov.tw/ch/home.jsp?id=1102&parentpath=0,6" 
+	        title="為民服務櫃檯服務時間【另開視窗】">為民服務櫃檯服務時間</a> | 
+		<a target="_blank" rel="noopener noreferrer" href="https://www.ntpc.gov.tw/ch/home.jsp?id=1104&parentpath=0,6" 
+	        title="政府網站資料開放宣告【另開視窗】">政府網站資料開放宣告</a>
+	</div>
+	<div class="info-contact"> 
+		地 址：<a target="_blank" rel="noopener noreferrer" href="https://www.ntpc.gov.tw/ch/home.jsp?id=1448&amp;parentpath=0,6" title="如何到市府【另開視窗】">220242新北市板橋區中山路1段161號</a><br>
+		業務諮詢：02-29603456 (<a target="_blank" rel="noopener noreferrer" href="https://www.ntpc.gov.tw/ch/home.jsp?id=1313&amp;parentpath=0,6" title="前往機關通訊錄【另開視窗】">轉業務機關分機</a>)<br>
+		<!--本網站為新北市政府著作權所有，未經允許，不得以任何形式複製和採用<br>-->
+		建議最佳瀏覽器解析度為1024 x768<br>
+		建議使用Microsoft Edge、FireFox 、Safari 、Chrome 瀏覽器瀏覽本網站
+	</div>
+</div>
+<div class="footer-right">
+	<div class="info-accessibility">
+    	<a href="https://accessibility.moda.gov.tw/Applications/Detail?category=20250813141049" title="無障礙網站【另開視窗】" target="_blank" rel="noopener noreferrer">
+        	<img src="images/icon-accessibility.png" alt="通過AA無障礙網頁檢測" width="88" height="31">
+		</a>
+        <a href="https://www.gov.tw/" title="我的E政府【另開視窗】" target="_blank" rel="noopener noreferrer">
+        	<img src="images/gov.png" alt="我的E政府">
+		</a> 
+	</div>
+	<div class="privacy">
+		<!-- 最新更新日期：115年10月29日<br> -->
+		瀏覽人次：0065935752
+	</div>
+</div>
+</div>
+</div>
+</footer>
+
+</div>
+<!-- gotop -->
+<div class="gotop"><a href="#" title="回最上方" name="gotop">回最上方</a></div>
+<!-- 主要js設定 --> 
+<script src="js/main.js"></script>
+</body>
+</html>

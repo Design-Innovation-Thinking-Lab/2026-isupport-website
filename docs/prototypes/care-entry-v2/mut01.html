@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iSupport V3 照顧資源入口 v2（灰階流程原型）</title>
+<style>
+/* 灰階低擬真：只用黑、白、灰；系統字體；沒有動畫、漸層、陰影、插圖、圖示 */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 16px/1.7 system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; color: #111; background: #fff; overflow-wrap: anywhere; }
+.proto-bar { background: #e6e6e6; color: #111; border-bottom: 1px solid #767676; padding: 8px 16px; font-size: 16px; }
+.site { border-bottom: 1px solid #767676; padding: 8px 16px; font-weight: 700; }
+.container { max-width: 960px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.5rem; line-height: 1.4; margin: 8px 0 8px; }
+h2 { font-size: 1.25rem; line-height: 1.4; margin: 24px 0 8px; }
+h3 { font-size: 1.0625rem; line-height: 1.5; margin: 16px 0 4px; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 1.5em; }
+li { margin: 2px 0; }
+a { color: #111; text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+.hint, .cite, .meta { color: #444; font-size: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; margin: 4px 8px 4px 0; font: inherit; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; border: 2px solid #111; border-radius: 0; background: #fff; color: #111; cursor: pointer; max-width: 100%; }
+.btn.primary { background: #111; color: #fff; }
+.btn.secondary { background: #fff; color: #111; }
+.btn[disabled] { cursor: not-allowed; background: #e6e6e6; color: #595959; border-color: #767676; }
+.btn.primary[disabled] { background: #595959; color: #fff; border-color: #595959; }
+.btn.block { display: flex; width: 100%; margin-right: 0; }
+.btn.plain { border-color: transparent; font-weight: 400; text-decoration: underline; padding-left: 0; }
+.actions { margin: 16px 0; }
+.nav-row { margin: 8px 0 16px; }
+.card { border: 1px solid #767676; padding: 8px 16px 16px; margin: 16px 0; }
+.card h2, .card h3 { margin-top: 8px; }
+.goals { list-style: none; padding: 0; margin: 16px 0; }
+.goals > li { border: 1px solid #767676; padding: 8px 16px 12px; margin: 12px 0; }
+.goals h2 { margin: 4px 0; }
+.includes { margin: 4px 0 8px; color: #333; }
+.small-links { margin: 16px 0; }
+.compare { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0; }
+@media (min-width: 880px) { .compare { grid-template-columns: repeat(3, 1fr); } }
+.compare dl, .facts { margin: 0; }
+.compare dt, .facts dt { font-weight: 700; margin-top: 8px; }
+.compare dd, .facts dd { margin: 0; }
+.opts { display: grid; gap: 8px; margin: 12px 0; }
+.opt { display: flex; align-items: center; min-height: 44px; padding: 8px 16px; font: inherit; text-align: left; border: 2px solid #767676; border-radius: 0; background: #fff; color: #111; cursor: pointer; }
+.opt[aria-checked="true"], .opt[aria-pressed="true"] { border: 4px solid #111; background: #e6e6e6; font-weight: 700; padding: 6px 14px; }
+.field { display: block; width: 100%; min-height: 44px; padding: 8px; margin: 4px 0 12px; font: inherit; color: #111; background: #fff; border: 2px solid #111; border-radius: 0; }
+label { font-weight: 700; display: block; }
+.notice { border: 2px solid #111; background: #e6e6e6; padding: 8px 16px; margin: 12px 0; }
+.empty { border: 2px dashed #111; padding: 8px 16px; margin: 12px 0; }
+.loading { border: 2px dotted #111; padding: 8px 16px; margin: 12px 0; }
+.summary { border: 1px solid #767676; padding: 8px 16px; margin: 12px 0; }
+.sum-item { display: inline-block; margin-right: 8px; }
+.near { border: 1px solid #767676; padding: 8px 16px; margin: 12px 0; }
+.near ul { list-style: none; padding: 0; }
+.near li { padding: 4px 0; }
+.near-name { display: block; font-weight: 700; }
+.codo-card { border: 1px solid #767676; padding: 8px 16px; margin: 12px 0; }
+.next-text { white-space: pre-wrap; border: 1px solid #767676; background: #f2f2f2; padding: 12px 16px; margin: 12px 0; }
+textarea.manual { display: block; width: 100%; min-height: 12em; padding: 8px; font: inherit; color: #111; background: #fff; border: 2px solid #111; border-radius: 0; }
+.place-bar { margin: 12px 0; }
+.chk { display: flex; align-items: flex-start; gap: 8px; min-height: 44px; padding: 8px 0; font-weight: 400; }
+.chk input { width: 24px; height: 24px; flex: none; margin-top: 2px; }
+.ext-note { color: #444; font-size: 16px; margin-right: 8px; }
+.placeholder {border: 2px dashed #111; padding: 16px; margin: 16px 0; }
+.tbd { background: #d9d9d9; padding: 0 4px; font-weight: 700; }
+.expand { margin: 8px 0 8px 0; padding-left: 12px; border-left: 4px solid #767676; }
+.footer { border-top: 1px solid #767676; padding: 16px; margin-top: 32px; color: #444; }
+</style>
+</head>
+<body>
+<div class="proto-bar">iSupport V3 照顧資源入口 v2：灰階流程原型，內容待研究者審核，請勿提供給照顧者使用。不儲存任何資料，重新整理頁面會清空。</div>
+<div class="site">iSupport @ Taiwan</div>
+<main class="container" id="screen"></main>
+<footer class="footer">資料與文字複製自 docs/prototypes/care-list/index.html；流程依 docs/breadboard_照顧資源入口_v2_2026-11-09.md。〔待查證〕代表目前沒有來源的欄位。</footer>
+
+<script>
+"use strict";
+
+/* ===== 以下區塊逐字複製自 docs/prototypes/care-list/index.html（行號寫在每一段開頭）。
+   checks/check_copied.mjs 會逐段比對；care-list 之後有改動時，這裡要重新同步。 ===== */
+/*COPY_BEGIN care-list L487-L513 網址、電話、縣市資料、行政區*/
+const LTC_APPLY = "https://ltc.health.gov.taipei/tplcPublic/front/applyNormal";
+const LTC_PROGRESS = "https://ltc.health.gov.taipei/tplcPublic/front/applyInquire";
+const NTPC_APPLY = "https://service.ntpc.gov.tw/eservice/Ac124014.action";
+const NTPC_PROGRESS = "https://service.ntpc.gov.tw/eservice/CaseData.action?itemId=124014";
+const P1966 = { n: "1966", tel: "1966", note: "週一至週五 08:30-12:00、13:30-17:30" };
+const NP1966 = { n: "1966", tel: "1966" };
+const TOPICS = ["白天有人照顧", "讓自己喘口氣", "出門就醫", "輔具與居家改善", "經濟補助", "預防走失", "其他"];
+
+/* 縣市：SHOW_CITY 為 false 時只顯示臺北市，縣市題目與篩選隱藏；沒選縣市時預設臺北市。
+   CITY 放各市的長照申請資料：
+   ltcApply 線上申請網址、ltcProgress 查進度網址（兩市都是線上申請在前，1966 與親洽在後）、
+   walkIn 親洽的地方、ltcPrep 申請要準備的文件、ltcWho 誰會聯絡你、haveWho 已有長照等級時誰會聯絡你、ltcTime 官方有寫的時間 */
+const SHOW_CITY = true;
+const CITY_ORDER = ["taipei", "newtaipei"];
+const CITY_VISIBLE = SHOW_CITY ? CITY_ORDER : ["taipei"];
+const CITY = {
+  taipei: { name: "臺北市", gov: "臺北市政府", ltcApply: LTC_APPLY, ltcProgress: LTC_PROGRESS, walkIn: "", ltcPrep: [],
+    ltcWho: "照管專員一般在 24 小時內來電，再到府評估；之後個管師和你討論照顧計畫，再連結服務單位。", haveWho: "個管師和你討論照顧計畫，再連結服務單位。", ltcTime: "", phones1966: P1966 },
+  newtaipei: { name: "新北市", gov: "新北市政府", ltcApply: NTPC_APPLY, ltcProgress: NTPC_PROGRESS,
+    walkIn: "區公所、衛生所、長照分站，或醫院出院準備服務單位",
+    ltcPrep: ["失智長輩：一年內由神經科或精神科專科醫師開立、載明 CDR 分數的診斷證明", "評估時提供主要照顧者與次要照顧者資料"],
+    ltcWho: "照管專員到府評估；之後個管師、特約單位與你聯絡。", haveWho: "個管師、特約單位與你聯絡。", ltcTime: "雲端櫃檯寫處理期限 10 天。", phones1966: NP1966 },
+};
+const DISTRICTS = {
+  taipei: ["中正區", "大同區", "中山區", "松山區", "大安區", "萬華區", "信義區", "士林區", "北投區", "內湖區", "南港區", "文山區"],
+  newtaipei: ["板橋區", "三重區", "中和區", "永和區", "新莊區", "新店區", "土城區", "蘆洲區", "汐止區", "樹林區", "淡水區", "鶯歌區", "三峽區", "瑞芳區", "五股區", "泰山區", "林口區", "深坑區", "石碇區", "坪林區", "三芝區", "石門區", "八里區", "平溪區", "雙溪區", "貢寮區", "金山區", "萬里區", "烏來區"],
+};
+/*COPY_END L487-L513*/
+
+/*COPY_BEGIN care-list L725-L1247 共照中心與據點名單*/
+const UNITS = /*UNITS_BEGIN*/{
+ "taipei": {
+  "北投區": {
+   "cc": [
+    {
+     "name": "臺北榮民總醫院失智治療及研究中心",
+     "phone": "2871-2121#86765",
+     "tel": "0228712121,86765"
+    },
+    {
+     "name": "臺北市立關渡醫院委託臺北榮民總醫院經營",
+     "phone": "(02)2858-7000#8132",
+     "tel": "0228587000,8132"
+    }
+   ],
+   "unit": [
+    {
+     "name": "臺北市北投區林泉社區發展協會",
+     "phone": "(02)2895-2630",
+     "tel": "0228952630",
+     "hours": "周一至周五全日"
+    }
+   ]
+  },
+  "士林區": {
+   "cc": [
+    {
+     "name": "新光吳火獅紀念醫院",
+     "phone": "(02)28332211#709504",
+     "tel": "0228332211,709504"
+    },
+    {
+     "name": "臺北市立聯合醫院士林區分站(陽明院區)",
+     "phone": "(02)2834-3456#5178",
+     "tel": "0228343456,5178"
+    }
+   ],
+   "unit": [
+    {
+     "name": "臺北市立聯合醫院陽明院區神經內科",
+     "phone": "(02)2835-3456 #5178",
+     "tel": "0228353456,5178",
+     "hours": "周二、三、五全日"
+    },
+    {
+     "name": "財團法人台北市中華基督教浸信會慈光堂",
+     "phone": "(02)2841-2290 #17",
+     "tel": "0228412290,17",
+     "hours": "周一、三、五全日"
+    },
+    {
+     "name": "財團法人臺北市華夏婦女文教基金會",
+     "phone": "02-2831-8025",
+     "tel": "0228318025",
+     "hours": "周一、三、四全日"
+    },
+    {
+     "name": "歲悅股份有限公司附設臺北市私立歲悅居家長照機構(士林區)",
+     "phone": "02-6604-5432",
+     "tel": "0266045432",
+     "hours": "周一至周五全日"
+    },
+    {
+     "name": "台灣基督長老教會馬偕醫療財團法人馬偕紀念醫院(士林區)",
+     "phone": "(02)2543-3535 #2770",
+     "tel": "0225433535,2770",
+     "hours": "周一、二、五全日"
+    }
+   ]
+  },
+  "內湖區": {
+   "cc": [
+    {
+     "name": "三軍總醫院",
+     "phone": "(02)8792-3311#17483",
+     "tel": "0287923311,17483"
+    }
+   ],
+   "unit": [
+    {
+     "name": "財團法人台灣基督教恩惠福音會(湖光基督教會)",
+     "phone": "(02)2797-1000 #404",
+     "tel": "0227971000,404",
+     "hours": "周一、三、四、五全日、週二下午"
+    },
+    {
+     "name": "中華民國天使之家全人關懷協會",
+     "phone": "(02)2790-9454",
+     "tel": "0227909454",
+     "hours": "周二至周五全日"
+    }
+   ]
+  },
+  "中山區": {
+   "cc": [
+    {
+     "name": "台灣基督長老教會馬偕醫療財團法人馬偕紀念醫院",
+     "phone": "(02)2543-1026",
+     "tel": "0225431026"
+    },
+    {
+     "name": "臺北市立聯合醫院中山區分站(林森中醫昆明院區)",
+     "phone": "(02)2591-6681#1230",
+     "tel": "0225916681,1230"
+    }
+   ],
+   "unit": [
+    {
+     "name": "天主教耕莘醫療財團法人永和耕莘醫院",
+     "phone": "(02)2778-5153 #101、108",
+     "tel": "0227785153,101108",
+     "hours": "周一至周五全日"
+    },
+    {
+     "name": "臺北市中山老人住宅暨服務中心(財團法人台灣省私立健順養護中心受託經營管理)",
+     "phone": "(02)2542-0006 #123",
+     "tel": "0225420006,123",
+     "hours": "周一至周五全日"
+    },
+    {
+     "name": "台灣基督長老教會馬偕醫療財團法人馬偕紀念醫院(中山區)",
+     "phone": "(02)2543-3535 #2770",
+     "tel": "0225433535,2770",
+     "hours": "周一至周四全日"
+    },
+    {
+     "name": "社團法人中華欣智社區智能長照關懷協會(心智記憶學堂)",
+     "phone": "(02)8295-8828",
+     "tel": "0282958828",
+     "hours": "周一、二、五全日"
+    },
+    {
+     "name": "社團法人中華欣智社區智能長照關懷協會(中山星智快樂記憶學堂)",
+     "phone": "(02)8295-8828",
+     "tel": "0282958828",
+     "hours": "周三、四、五全日"
+    }
+   ]
+  },
+  "萬華區": {
+   "cc": [
+    {
+     "name": "國立臺灣大學醫學院附設醫院",
+     "phone": "(02)2312-3456#267570",
+     "tel": "0223123456,267570"
+    },
+    {
+     "name": "國立臺灣大學醫學院附設醫院北護分院",
+     "phone": "(02)2371-7101#216105",
+     "tel": "0223717101,216105"
+    }
+   ],
+   "unit": [
+    {
+     "name": "財團法人中華民國佛教慈濟慈善事業基金會(萬華站)",
+     "phone": "(02)4051-0777 #6183",
+     "tel": "0240510777,6183",
+     "hours": "周一、二、三、四全日"
+    },
+    {
+     "name": "國立臺灣大學醫學院附設醫院北護分院",
+     "phone": "(02)2371-7101 #216258",
+     "tel": "0223717101,216258",
+     "hours": "周一至周五全日"
+    },
+    {
+     "name": "財團法人天主教失智老人社會福利基金會",
+     "phone": "(02)2332-0992 #110",
+     "tel": "0223320992,110",
+     "hours": "周一至周五全日"
+    },
+    {
+     "name": "臺北市立聯合醫院和平婦幼院區 ",
+     "phone": "(02)2388-9595轉2638",
+     "tel": "0223889595,2638"
+    },
+    {
+     "name": "臺北市立聯合醫院和平婦幼院區2(莒光社宅)",
+     "phone": "(02)23027177#14",
+     "tel": "0223027177,14",
+     "hours": "周一至周五上午"
+    }
+   ]
+  },
+  "中正區": {
+   "cc": [
+    {
+     "name": "臺北市立聯合醫院中正區分站(和平婦幼院區)",
+     "phone": "(02)2388-9595#2311",
+     "tel": "0223889595,2311"
+    }
+   ],
+   "unit": [
+    {
+     "name": "財團法人台灣老人急重症基金會",
+     "phone": "(02)2522-4388",
+     "tel": "0225224388",
+     "hours": "周二至周四全日"
+    },
+    {
+     "name": "財團法人佳醫健康基金會(中正區)",
+     "phone": "(02)2225-8688 #1352",
+     "tel": "0222258688,1352",
+     "hours": "周一至周五全日"
+    },
+    {
+     "name": "大心居家職能治療所(中正區)",
+     "phone": "(02)77518057 #11",
+     "tel": "0277518057,11",
+     "hours": "周一至周五全日"
+    },
+    {
+     "name": "財團法人台灣省私立台北仁濟院附設仁濟醫院",
+     "phone": "02-23031111分機5802",
+     "tel": "0223031111,5802",
+     "hours": "周二、四全日、周三上午"
+    }
+   ]
+  },
+  "大同區": {
+   "cc": [
+    {
+     "name": "臺北市立聯合醫院大同區分站(中興院區)",
+     "phone": "(02)2552-3234#6358",
+     "tel": "0225523234,6358"
+    }
+   ],
+   "unit": [
+    {
+     "name": "財團法人中華民國佛教慈濟慈善事業基金會(大同站)",
+     "phone": "(02)4051-0777 #6054",
+     "tel": "0240510777,6054",
+     "hours": "周一、二、三、四全日"
+    },
+    {
+     "name": "社團法人寧祈全人健康生命關懷協會(大同站)",
+     "phone": "(02)2521-3282",
+     "tel": "0225213282",
+     "hours": "周一至五全日"
+    },
+    {
+     "name": "歲悅股份有限公司附設臺北市私立歲悅居家長照機構(大同區)",
+     "phone": "(02)66045432#22",
+     "tel": "0266045432,22",
+     "hours": "周一至五全日"
+    },
+    {
+     "name": "臺北市立聯合醫院中興院區",
+     "phone": "(02)25523234#6318",
+     "tel": "0225523234,6318",
+     "hours": "周一至周五上午"
+    }
+   ]
+  },
+  "信義區": {
+   "cc": [
+    {
+     "name": "臺北市立聯合醫院松山區分站(松德院區)",
+     "phone": "(02)2726-3141#1238",
+     "tel": "0227263141,1238"
+    },
+    {
+     "name": "臺北醫學大學附設醫院",
+     "phone": "(02)2737-2181#5430",
+     "tel": "0227372181,5430"
+    }
+   ],
+   "unit": [
+    {
+     "name": "臺北市立聯合醫院松德院區(信義1站)",
+     "phone": "(02)2726-3141 #1003",
+     "tel": "0227263141,1003",
+     "hours": "周一至周五下午"
+    },
+    {
+     "name": "中華民國紅心字會受託經營管理臺北市信義老人服務中心(受經營委託管理)",
+     "phone": "(02)8787-0300 #112",
+     "tel": "0287870300,112",
+     "hours": "周二、四、五全日"
+    },
+    {
+     "name": "沐晨職能治療所(信義區)",
+     "phone": "(02)2940-5818",
+     "tel": "0229405818",
+     "hours": "周一至周五全日"
+    },
+    {
+     "name": "歲悅股份有限公司附設臺北市私立歲悅居家長照機構(信義區)",
+     "phone": "(02)66045432",
+     "tel": "0266045432",
+     "hours": "周一至周五全日"
+    }
+   ]
+  },
+  "松山區": {
+   "cc": [
+    {
+     "name": "臺北市立聯合醫院大安區分站(仁愛院區)",
+     "phone": "(02)2709-3600#3715",
+     "tel": "0227093600,3715"
+    },
+    {
+     "name": "國防醫學院三軍總醫院松山分院",
+     "phone": "(02)2764-2151#671401",
+     "tel": "0227642151,671401"
+    }
+   ],
+   "unit": [
+    {
+     "name": "財團法人佳醫健康基金會(松山站)",
+     "phone": "(02)2225-8688 #1352",
+     "tel": "0222258688,1352",
+     "hours": "周一至周五全日"
+    },
+    {
+     "name": "社團法人台北市向日葵慈善協會",
+     "phone": "(02)8770-6501 #20",
+     "tel": "0287706501,20",
+     "hours": "周二、三、五全日、週四上午"
+    },
+    {
+     "name": "台灣基督長老教會馬偕醫療財團法人馬偕紀念醫院(松山區)",
+     "phone": "(02)2543-3535 #2770",
+     "tel": "0225433535,2770",
+     "hours": "周二至周四全日"
+    },
+    {
+     "name": "國防醫學院三軍總醫院松山分院",
+     "phone": "(02)27642151#671367",
+     "tel": "0227642151,671367",
+     "hours": "周一至周五全日"
+    },
+    {
+     "name": "社團法人寧祈全人健康生命關懷協會-聯合教會",
+     "phone": "(02)2521-3282",
+     "tel": "0225213282",
+     "hours": "周三至周五全日"
+    }
+   ]
+  },
+  "南港區": {
+   "cc": [
+    {
+     "name": "臺北市立聯合醫院南港區分站(忠孝院區)",
+     "phone": "(02)2786-1288#8910",
+     "tel": "0227861288,8910"
+    }
+   ],
+   "unit": [
+    {
+     "name": "臺北市立聯合醫院忠孝院區",
+     "phone": "(02)2786-1288 #8910",
+     "tel": "0227861288,8910",
+     "hours": "周一至周五上午"
+    },
+    {
+     "name": "社團法人復生食物銀行全人關懷協會",
+     "phone": "(02)2782-2075",
+     "tel": "0227822075",
+     "hours": "周一、四全日、週五上午"
+    },
+    {
+     "name": "台北市後山埤文化發展協會",
+     "phone": "(02)2785-1737",
+     "tel": "0227851737",
+     "hours": "周一至周五全日"
+    }
+   ]
+  },
+  "大安區": {
+   "cc": [
+    {
+     "name": "國泰醫療財團法人國泰綜合醫院",
+     "phone": "(02)2708-2121#5179",
+     "tel": "0227082121,5179"
+    }
+   ],
+   "unit": [
+    {
+     "name": "起辰職能治療所-1站",
+     "phone": "(02)2706-0055",
+     "tel": "0227060055",
+     "hours": "周二、三、四、五上午、周三下午"
+    },
+    {
+     "name": "臺北市立聯合醫院仁愛院區",
+     "phone": "(02)2709-3600 #3715",
+     "tel": "0227093600,3715",
+     "hours": "周一、二、三、五上午、周一、二、三、五下午"
+    },
+    {
+     "name": "社團法人寧祈全人健康生命關懷協會(大安站)",
+     "phone": "(02)2521-3282",
+     "tel": "0225213282",
+     "hours": "週一、三、四全日"
+    },
+    {
+     "name": "財團法人佳醫健康基金會(大安區)",
+     "phone": "(02)2225-8688 #1352",
+     "tel": "0222258688,1352",
+     "hours": "周二、三、四全日"
+    },
+    {
+     "name": "起辰職能治療所-2站",
+     "phone": "(02)2706-0055",
+     "tel": "0227060055",
+     "hours": "周一至周五上午、周二下午"
+    }
+   ]
+  },
+  "文山區": {
+   "cc": [
+    {
+     "name": "臺北市立萬芳醫院-委託臺北醫學大學辦理",
+     "phone": "(02)2930-7930#2990",
+     "tel": "0229307930,2990"
+    }
+   ],
+   "unit": [
+    {
+     "name": "財團法人佳醫健康基金會(文山站)",
+     "phone": "(02)2225-8688 #1352",
+     "tel": "0222258688,1352",
+     "hours": "周二至周四全日"
+    },
+    {
+     "name": "沐晨職能治療所(文山區)",
+     "phone": "(02)2940-5818",
+     "tel": "0229405818",
+     "hours": "周一至周五全日"
+    }
+   ]
+  }
+ },
+ "newtaipei": {
+  "cc": [
+   {
+    "name": "醫療財團法人徐元智先生醫藥基金會亞東紀念醫院",
+    "district": "板橋區",
+    "phone": "(02)7728-2529",
+    "tel": "0277282529"
+   },
+   {
+    "name": "衛生福利部雙和醫院(委託臺北醫學大學興建經營)",
+    "district": "中和區",
+    "phone": "(02)2249-0088 分機 8185",
+    "tel": "0222490088,8185"
+   },
+   {
+    "name": "天主教耕莘醫療財團法人耕莘醫院",
+    "district": "新店區",
+    "phone": "(02)2219-3391 分機 65606",
+    "tel": "0222193391,65606"
+   },
+   {
+    "name": "佛教慈濟醫療財團法人台北慈濟醫院",
+    "district": "新店區",
+    "phone": "(02)6628-9779 分機 5516",
+    "tel": "0266289779,5516"
+   },
+   {
+    "name": "汐止國泰綜合醫院",
+    "district": "汐止區",
+    "phone": "(02)2648-2121 分機 2021 續轉 2080",
+    "tel": "0226482121,2021,2080"
+   },
+   {
+    "name": "淡水馬偕紀念醫院",
+    "district": "淡水區",
+    "phone": "02-2809-4661 分機 2687",
+    "tel": "0228094661,2687"
+   },
+   {
+    "name": "行天宮醫療志業醫療財團法人恩主公醫院",
+    "district": "三峽區",
+    "phone": "(02)2672-3456 分機 8736",
+    "tel": "0226723456,8736"
+   },
+   {
+    "name": "天主教輔仁大學附設醫院",
+    "district": "泰山區",
+    "phone": "(02)8512-8888 分機 25253",
+    "tel": "0285128888,25253"
+   },
+   {
+    "name": "天主教永和耕莘醫院",
+    "district": "永和區",
+    "phone": "(02)2928-6060 分機 21402",
+    "tel": "0229286060,21402"
+   },
+   {
+    "name": "新北市立土城醫院（委託長庚醫療財團法人興建經營）",
+    "district": "土城區",
+    "phone": "(02)2263-0588 分機 2462",
+    "tel": "0222630588,2462"
+   },
+   {
+    "name": "衛生福利部臺北醫院",
+    "district": "新莊區",
+    "phone": "(02)2276-5566 分機 3279",
+    "tel": "0222765566,3279"
+   },
+   {
+    "name": "國立台灣大學醫學院附設醫院金山分院",
+    "district": "金山區",
+    "phone": "(02)2498-9898 分機 7633",
+    "tel": "0224989898,7633"
+   },
+   {
+    "name": "新北市立聯合醫院",
+    "district": "三重區",
+    "phone": "(02)2257-5151 分機 2927",
+    "tel": "0222575151,2927"
+   },
+   {
+    "name": "豐榮醫院",
+    "district": "新店區",
+    "phone": "02-2212-2111 分機 1010",
+    "tel": "0222122111,1010"
+   }
+  ]
+ }
+}/*UNITS_END*/;
+/*COPY_END L725-L1247*/
+
+/*COPY_BEGIN care-list L1249-L1431 16 項服務*/
+/* 每項服務：外層放全國相同的欄位（名稱、分類、要不要長照等級、一句說明），city 底下放各市不同的欄位。
+   city 內的欄位：
+   first 第一步的管道（online 線上、phone 電話、onsite 現場；原文沒寫就不放）、mail 可郵寄、step1 怎麼申請、url 申請網址、
+   phones 電話、where 去哪裡、prep 要準備的文件、who 誰會聯絡你、later 申請之後、more 其他說明、src 資料來源網址。
+   手鍊另有 fee 費用、sites 現場可領的地點、form 申請書下載網址。
+   cite 逐欄出處放在下面的 CITES 區塊（檢查 check_sources_1108.mjs 逐段核對官方頁面快照）。
+   ltc：需要長照等級才能用（true）、不需要（false）、原文沒寫（null） */
+const SVCS = [
+  { id: "home_care", name: "居家服務", sub: "有人到家幫忙", topic: "白天有人照顧", ltc: true,
+    what: "照顧服務員到家，協助洗澡、備餐、陪同就醫等日常照顧。",
+    city: {
+      taipei: { first: "online", step1: "到臺北市長照線上申請，服務種類勾選「居家服務」。",
+        url: LTC_APPLY, phones: [P1966],
+        who: "照管專員到家評估，之後由個管師和你討論照顧計畫。",
+        later: ["照管專員到家評估", "個管師和家屬討論照顧計畫，再連結服務單位"],
+        more: ["資格：長照等級達第 2 級以上。", "限制：家裡聘外籍看護、家庭幫傭或中階技術家庭看護時，不能使用居家服務。"],
+        src: "https://1966.gov.tw/LTC/cp-6451-69935-207.html" },
+      newtaipei: {} } },
+  { id: "day_care", name: "日間照顧", sub: "白天到日照中心", topic: "白天有人照顧", ltc: true,
+    what: "長輩白天到日照中心，接受照顧、用餐、參加活動。",
+    city: {
+      taipei: { first: "online", step1: "到臺北市長照線上申請，服務種類勾選「日間照顧服務」。",
+        url: LTC_APPLY, phones: [P1966],
+        who: "照管專員到家評估，之後由個管師和你討論照顧計畫。",
+        later: ["照管專員到家評估", "個管師和家屬討論照顧計畫，再連結日間照顧中心"],
+        more: ["資格：長照等級達第 2 級以上。", "從住家到日照中心的接送可以另外安排，住家到中心十公里以內的接送費用由長照給付，超過十公里的部分自付。"],
+        src: "https://dosw.gov.taipei/cp.aspx?n=3E3C1D86A51BF473" },
+      newtaipei: {} } },
+  { id: "family_care", name: "家庭托顧", sub: "白天到托顧家庭", topic: "白天有人照顧", ltc: true,
+    what: "長輩白天到照顧服務員家中接受照顧。",
+    city: {
+      taipei: { first: "phone", extra: true, step1: "先打電話給臺北市社會局的受託單位，安排參訪托顧家庭。",
+        phones: [{ n: "02-2893-0563", tel: "0228930563", note: "社團法人中華民國士林靈糧堂社會福利協會" }],
+        who: "受託單位；之後申請長照，由照管專員評估。",
+        later: ["需要這項服務時，再向臺北市長期照顧管理中心申請評估，服務種類勾選「家庭托顧服務」"],
+        more: ["資格：長照等級達第 2 級以上。", "接送可以另外安排，住家到托顧家庭十公里以內的接送費用由長照給付，超過十公里的部分自付。"],
+        src: "https://dosw.gov.taipei/cp.aspx?n=C7C58613FCCDA57E" },
+      newtaipei: {} } },
+  { id: "respite", name: "喘息服務", topic: "讓自己喘口氣", ltc: true,
+    what: "照顧者需要休息時，可選照顧服務員到家、白天到日照，或短期住進機構。",
+    city: {
+      taipei: { first: "online", step1: "到臺北市長照線上申請，服務種類勾選「喘息服務」；也可以打 1966。",
+        url: LTC_APPLY, phones: [P1966],
+        who: "照管專員、個管師（社區整合型服務中心）、特約單位。",
+        later: ["照管專員到家評估", "個管師和家屬討論，擬定照顧計畫", "需要喘息時向個管師提出，由個管師連結服務單位"],
+        more: ["資格：長照需要等級 2 至 8 級。", "額度：失能第二級至第六級每年最高 32,340 元；第七、八級每年最高 48,510 元。", "聘有外籍看護的家庭，外看休假或因故請假時可以申請。"],
+        src: "https://1966.gov.tw/LTC/cp-6454-70075-207.html" },
+      newtaipei: {} } },
+  { id: "aids_ltc", name: "長照輔具與居家無障礙改善", topic: "輔具與居家改善", ltc: true,
+    what: "家人需要輔具，或居家環境要裝扶手、移除門檻等改善工程。",
+    city: {
+      taipei: { first: "online", step1: "先取得長照等級：到臺北市長照線上申請，服務種類勾選「輔具及居家無障礙改善服務」，或打 1966。",
+        url: LTC_APPLY, phones: [P1966],
+        who: "輔具中心專業評估人員、特約門市。",
+        later: ["輔具中心專業人員評估，開立評估報告書與結果通知書", "依報告書到特約門市購買或租賃，只付自負額", "居家無障礙改善要附住宅證明"],
+        more: ["額度：每人每 3 年 40,000 元。", "資格：居住臺北市，長照需要等級 2 級以上，還要符合其一：65 歲以上、領有身心障礙證明、55 歲以上原住民、失智症者、符合急性後期整合照護計畫收案條件。"],
+        src: "https://dosw.gov.taipei/cp.aspx?n=743FC7866A1A3F3C" },
+      newtaipei: {} } },
+  { id: "aids_disability", name: "身心障礙者輔具費用補助", topic: "輔具與居家改善", ltc: false,
+    what: "領有身心障礙證明者，買輔具之前先申請審核，才能請領補助。",
+    city: {
+      taipei: { first: "onsite", step1: "買輔具之前，先到醫院由醫師診斷、治療師評估，再向社會局申請審核；先買再申請拿不到補助。",
+        where: "醫院（診斷與評估），輔具中心可開立輔具評估報告書，再向社會局提出申請",
+        prep: ["申請書", "國民身分證", "3 個月內身心障礙鑑定醫院醫師診斷證明書正本", "3 個月內輔具評估報告書正本（依申請項目附）"],
+        phones: [{ n: "1999", tel: "1999", note: "社會局身心障礙者福利科分機 1358、1617、6964" }],
+        who: "社會局、輔具中心。",
+        later: ["社會局審核通過後，依通過的內容購買", "審核通過公文日期起 6 個月內購買，購買後送憑證向社會局核銷請款"],
+        more: ["資格：設籍臺北市，最近 1 年在國內居住達 183 日，領有臺北市核發或註記的身心障礙證明。", "約 242 項輔具，每人每 2 年最多 4 項。"],
+        src: "https://dosw.gov.taipei/cp.aspx?n=49304F9B0793FFEF" },
+      newtaipei: {} } },
+  { id: "transport", name: "長照交通接送", sub: "就醫", topic: "出門就醫", ltc: true,
+    what: "長輩從家到醫院看診、復健或透析的往返接送。",
+    city: {
+      taipei: { first: "online", step1: "到臺北市長照線上申請，服務種類勾選「交通接送服務」；也可以打 1966。",
+        url: LTC_APPLY, phones: [P1966],
+        who: "照管中心、交通接送單位。",
+        later: ["照管中心評估並確認長照等級", "等級通過後，用預約平台 https://tpeltct.dosw.gov.taipei/ 或 LINE 官方帳號 @taipeicareride 訂車，使用前一日預約", "起迄點其中一端是家，另一端是醫院或診所，車輛接送"],
+        more: ["資格：居住臺北市，長照需要等級 2 級以上，限用於居家與醫療院所間往返就醫、定期復健或透析治療。", "每月給付最高 1,680 元；補助：一般戶（第三類）70%、第二類 90%、第一類（低收入戶、中低收入戶）100%。"],
+        src: "https://dosw.gov.taipei/cp.aspx?n=1847C5A001C1DC3C" },
+      newtaipei: {} } },
+  { id: "foreign_carer", name: "聘僱外籍看護", topic: "白天有人照顧", ltc: false,
+    what: "先證明長輩符合資格並向衛生局送件，再向勞動部申請招募許可。",
+    city: {
+      taipei: { first: "onsite", mail: true, step1: "長輩先到評估醫院取得「病症暨失能診斷證明書」，或備齊免評文件，再向衛生局郵寄或臨櫃送件。",
+        where: "市政大樓 1 樓北區聯合服務中心；或郵寄到臺北市信義區市府路 1 號西南區 2 樓（臺北市政府衛生局外籍看護申審業務收）",
+        prep: ["病症暨失能診斷證明書，或免評文件"],
+        phones: [{ n: "1999 轉 1865 至 1868", tel: "1999", note: "外縣市 02-2720-8889；週一至週五 上午 8 時 30 分至 12 時、下午 1 時 30 分至 5 點 30 分" }],
+        who: "醫院、衛生局外籍看護申審窗口。",
+        later: ["向勞動部申請招募許可，家庭看護工雇主可以經由網路線上申辦系統辦理"],
+        more: ["聘有外籍看護的家庭，被照顧者經評估為長照需要等級 2 級以上時，可申請專業服務、喘息、交通接送、輔具、居家無障礙改善、到宅沐浴車。"],
+        src: "https://health.gov.taipei/News_Content.aspx?n=543E5C5FAF8B5828&sms=E13B8A974C8B2833&s=C57836778F22C392" },
+      newtaipei: {} } },
+  { id: "disability_cert", name: "身心障礙證明與補助", topic: "經濟補助", ltc: false,
+    what: "申請身心障礙證明；取得後可再申請生活與照顧費用補助。",
+    city: {
+      taipei: { first: "onsite", mail: true, step1: "設籍臺北市者，到任一區公所社會課填申請表；不便出門可郵寄，洽戶籍所在地區公所社會課；也可以線上用社家署身心障礙服務入口網申請。",
+        alsoUrl: "https://dpws.sfaa.gov.tw/online_apply.jsp",
+        where: "任一區公所社會課；郵寄洽戶籍所在地區公所社會課",
+        prep: ["申請書", "身分證正背面影本", "印章（未攜帶可簽名）", "3 個月內 1 吋半身照 3 張"],
+        phones: [{ n: "1999", tel: "1999", note: "外縣市 02-2720-8889" }],
+        who: "區公所、鑑定醫院。",
+        later: ["到臺北市指定鑑定醫療機構鑑定", "區公所發文通知結果，符合者核發證明"],
+        more: ["初次鑑定要帶：申請書、身分證正背面影本、印章（未攜帶可簽名）、3 個月內 1 吋半身照 3 張。"],
+        src: "https://dosw.gov.taipei/cp.aspx?n=26BB4C5F2992FAFB" },
+      newtaipei: {} } },
+  { id: "residential", name: "住宿式機構入住與補助", topic: "其他", ltc: null,
+    what: "查詢住宿式機構與空床；入住後可申請補助。",
+    city: {
+      taipei: { first: "online", step1: "先到臺北市機構空位查詢網站找機構，再聯絡機構；網站每月更新一次，詳細可用床位請洽該機構。",
+        url: "https://orgvacinqusys.gov.taipei/", phones: [{ n: "1999 轉 1571", tel: "1999,1571", note: "社會局承辦窗口；外縣市 02-2720-8889" }],
+        who: "機構、社會局老人福利科、衛生局長照科。",
+        later: ["向機構洽詢並簽約", "補助要入住後申請：老人福利機構住民洽社會局老人福利科，護理之家住民洽衛生局長期照護科"],
+        more: ["住宿式服務機構使用者補助由衛福部辦理，各縣市服務窗口見：https://1966.gov.tw/LTC/cp-6457-69925-207.html"],
+        src: "https://dosw.gov.taipei/cp.aspx?n=E043BCDD5FD99A44" },
+      newtaipei: {} } },
+  { id: "dementia_dx", name: "失智症確診、共照中心與據點", topic: "其他", ltc: false,
+    what: "疑似或剛確診失智症時，找共同照護中心和據點取得諮詢與課程。",
+    city: {
+      taipei: { first: "phone", step1: "打 1999 轉 1875（臺北市失智症服務網單一窗口），或直接到醫院、健康服務中心。",
+        phones: [{ n: "1999 轉 1875", tel: "1999,1875", note: "外縣市 02-2720-8889 轉 1875" }],
+        who: "失智共同照護中心、健康服務中心。",
+        later: ["共照中心協助未確診的疑似個案完成就醫診斷", "共照中心追蹤長照或醫療相關服務使用情形，視需要轉介適合的資源"],
+        more: ["失智據點提供極輕度至輕度失智者認知促進、緩和失智課程、安全看視與社會參與，也提供照顧者支持團體與照顧訓練課程。", "失能者的長照服務由臺北市長期照顧管理中心受理，電話 1966。"],
+        src: "https://dementia.gov.taipei/Content_List.aspx?n=A7DEE678596F57AE" },
+      newtaipei: {} } },
+  { id: "special_allowance", name: "中低收入老人特別照顧津貼", topic: "經濟補助", ltc: false,
+    what: "每月 5,000 元；核准後，居家服務機構每月至少到家督導一次。",
+    city: {
+      taipei: { first: "online", step1: "到臺北市線上申請區（台北服務通，案件 AI032）申請。",
+        url: "https://service.taipei", phones: [{ n: "1999 轉 6966 至 6968", tel: "1999", note: "社會局老人福利科" }],
+        prep: ["照顧者與受照顧者身分證正反面影本", "ADL 評估證明", "照顧者郵局存摺封面影本"],
+        who: "社會局老人福利科、居家服務機構。",
+        later: ["社會局或委託單位用日常生活活動功能（ADL）量表評估，要到重度以上", "核准後，居家服務機構每月到家督導"],
+        more: ["受照顧者條件：領有中低收入老人生活津貼、未僱用看護（傭）、由家人實際照顧、住戶籍地。", "照顧者條件：16 歲以上未滿 65 歲、未從事全時工作、同戶籍同住臺北市。", "要準備：照顧者與受照顧者身分證正反面影本、ADL 評估證明、照顧者郵局存摺封面影本。"],
+        src: "https://dosw.gov.taipei/cp.aspx?n=71A6E290CB53671F" },
+      newtaipei: {} } },
+  { id: "bracelet", name: "預防走失：愛的手鍊", topic: "預防走失", ltc: false,
+    what: "給有走失之虞的長輩申請；24 小時免付費協尋電話 0800-056789。",
+    city: {
+      taipei: { first: "onsite", mail: true,
+        what: "給設籍並實際居住臺北市、有走失之虞的長輩申請。手鍊上有個案編號，走失時撥 24 小時免付費電話 0800-056789，就能查到家屬聯絡方式。",
+        step1: "備妥應備文件後，郵寄或親洽中華民國老人福利推動聯盟；也可以請失智共同照護中心、各區老人服務中心、社會福利服務中心、社會局身心障礙者福利科或老人福利科代為收件。",
+        where: "臺北市大同區長安西路 205 號 2 樓（中華民國老人福利推動聯盟）",
+        sites: ["大安社福中心 02-2700-0960", "士林社福中心 02-2835-0247", "信義社福中心 02-2761-6515", "萬華老服中心 02-2361-0666", "中山老服中心 02-2542-0006", "北投老服中心 02-2893-0572"],
+        prep: ["身心障礙證明（手冊）、醫師診斷證明書或失蹤查尋人口登記聯單", "申請書", "使用人身分證正反面影本", "三位聯絡人的電話與通訊地址"],
+        form: "https://www-ws.gov.taipei/001/Upload/358/relfile/17944/8050314/3fdf54b0-42c9-4e43-b07a-0d52a8c4e066.odt",
+        fee: "符合資格者由政府全額補助手鍊製作工本費 250 元與每年 500 元檔案管理費；不符合資格者可自費申請。",
+        phones: [{ n: "02-2597-1700", tel: "0225971700", note: "中華民國老人福利推動聯盟" }, { n: "0800-056789", tel: "0800056789", note: "24 小時免付費協尋電話" }],
+        who: "中華民國老人福利推動聯盟。",
+        later: ["製作後以掛號寄回（附回郵信封，需貼足 36 元郵票），或電話通知後親自領取"],
+        more: ["申請對象：設籍並實際居住臺北市，有走失之虞者。走失之虞是指領有智能障礙、精神障礙、自閉症、失智症的身心障礙證明（手冊）、醫師診斷證明書，或曾失蹤並有查尋人口登記聯單。", "手鍊遺失或毀損需要重新製作，酌收工本費 250 元。"],
+        src: "https://dosw.gov.taipei/cp.aspx?n=25900D7F6D4932E5&s=067625AC00AA3553" },
+      newtaipei: {} } },
+  { id: "fingerprint", name: "預防走失：指紋捺印", topic: "預防走失", ltc: false,
+    what: "易走失的長輩到警察局捺印指紋。",
+    city: {
+      taipei: { first: "onsite", step1: "逕向警察局各分局鑑識小隊或警察局刑事鑑識中心申請。",
+        where: "警察局刑事鑑識中心或各分局鑑識小隊",
+        prep: ["身分證、身心障礙證明、健保卡等可證明身分的文件"],
+        who: "警察局鑑識小隊、刑事鑑識中心。",
+        later: ["到現場捺印"],
+        more: ["申請人：本人、家屬或監護人。", "10 人以上可以團體捺印，逕向警察機關申請。"],
+        src: "https://dementia.gov.taipei/cp.aspx?n=ECEFBC4ECEEC583F" },
+      newtaipei: {} } },
+  { id: "gps", name: "預防走失：衛星定位", topic: "預防走失", ltc: false,
+    what: "補助自購 GPS 個人衛星定位器；要先評估或審核通過，再自行購買。",
+    city: {
+      taipei: { first: "onsite", step1: "先洽輔具評估中心評估，或向社會局身心障礙者福利科申請審核。",
+        where: "輔具評估中心；或社會局身心障礙者福利科",
+        prep: ["評估書、身分證、戶口名簿（輔具補助路線）"],
+        who: "輔具中心、社會局身心障礙者福利科。",
+        later: ["取得審核通過的公文後，6 個月內自行購買", "帶保固書、發票、廠商功能符合證明送輔具中心撥款"],
+        more: ["輔具補助路線要帶評估書、身分證、戶口名簿送輔具中心。", "社會局自辦補助的對象：設籍並實際居住臺北市、經地區型以上醫院診斷失智症者。"],
+        src: "https://dementia.gov.taipei/cp.aspx?n=326D6EFD8D6DDF84" },
+      newtaipei: {} } },
+  { id: "home_medical", name: "到宅醫療", sub: "居家失能個案家庭醫師照護方案", topic: "其他", ltc: null,
+    what: "醫師與護理師（個案管理師）做健康與慢性病管理。",
+    city: {
+      taipei: { who: "醫師與護理師（個案管理師）。",
+        more: ["由醫師開立「長期照護醫師意見書」。"],
+        src: "https://1966.gov.tw/LTC/cp-6458-70202-207.html" },
+      newtaipei: {} } }
+];
+/*COPY_END L1249-L1431*/
+
+/*COPY_BEGIN care-list L1433-L1559 新北欄位、申請表勾選、申請方式*/
+/* 新北市欄位（docs/新北市服務_線上線下_2026-11-07.md）。官方頁面沒寫的欄位不放，畫面就不顯示。
+   what：該市的一句說明和全國不同時才寫（衛星定位）。extra：長照申請那一步之外，這項服務自己還有要做的事。
+   以下在載入時放進各項服務的 city.newtaipei。 */
+const NTPC_FIRST = "可以線上申請，也可以打 1966，或親洽區公所、衛生所、長照分站、醫院出院準備服務單位。";
+const NTPC_UNIT = "https://www.careyou.ntpc.gov.tw/w/agecare/unit";
+/* 雙北長照申請表「服務種類」的選項原文（臺北 11/04 快照、新北 11/07 網頁原始碼，見 docs/雙北長照線上申請表_分析_2026-11-07.md）。
+   行動計畫的「申請表勾選」用這張表，同一格只列一次（新北的居家、日照、家托是同一格）。 */
+const FORM_BOX = {
+  taipei: { home_care: ["居家服務"], day_care: ["日間照顧服務"], family_care: ["家庭托顧服務"], respite: ["喘息服務"],
+    transport: ["交通接送服務"], aids_ltc: ["輔具及居家無障礙改善服務"] },
+  newtaipei: { home_care: ["照顧服務(居家服務/日間照顧/家庭托顧)"], day_care: ["照顧服務(居家服務/日間照顧/家庭托顧)"], family_care: ["照顧服務(居家服務/日間照顧/家庭托顧)"],
+    respite: ["喘息服務"], transport: ["交通接送"], aids_ltc: ["輔具服務", "居家無障礙環境改善"] },
+};
+function formBoxes(ids, city) { return [...new Set(ids.flatMap((id) => (FORM_BOX[city] || {})[id] || []))]; }
+/* 每項服務除了主要管道（first），說明裡也寫到的其他管道；徽章與「申請方式」篩選都用這張表。
+   只收「同一步可以改用」的管道：先打電話再到現場這類先後步驟不算（例如臺北指紋捺印）。 */
+const CHAN_ALSO = {
+  taipei: { home_care: ["phone"], day_care: ["phone"], respite: ["phone"], aids_ltc: ["phone"], transport: ["phone"],
+    disability_cert: ["online"], dementia_dx: ["onsite"] },
+  newtaipei: { home_care: ["phone", "onsite"], day_care: ["phone", "onsite"], family_care: ["phone", "onsite"], respite: ["phone", "onsite"],
+    transport: ["phone", "onsite"], aids_disability: ["phone", "onsite"], bracelet: ["onsite"], dementia_dx: ["onsite"], disability_cert: ["onsite"],
+    fingerprint: ["onsite"], gps: ["online"] },
+};
+const chansOf = (s) => { const c = cd(s); return c.first ? [c.first, ...((CHAN_ALSO[state.city] || {})[s.id] || [])] : []; };
+const NEWTAIPEI = {
+  home_care: { first: "online", step1: "提出新北市長照申請，服務種類選「照顧服務(居家服務/日間照顧/家庭托顧)」。" + NTPC_FIRST, url: NTPC_APPLY, phones: [NP1966],
+    who: "照管專員、個管師、特約單位。",
+    later: ["照管專員到家評估", "照顧服務員到家"],
+    more: ["資格：65 歲以上（原住民 55 歲以上）、領有身心障礙證明、失智症，或急性後期整合照護計畫收案對象，需經照管中心評估。", "限制：名下聘有外籍看護、家庭幫傭時不能使用居家服務，也不能進醫療院所或機構使用。", "自付比例分三類：0%、5%、16%。"],
+    src: "https://www.careyou.ntpc.gov.tw/w/agecare/service-ba" },
+  day_care: { first: "online", step1: "提出新北市長照申請，服務種類選「照顧服務(居家服務/日間照顧/家庭托顧)」。" + NTPC_FIRST, url: NTPC_APPLY, phones: [NP1966],
+    who: "照管專員、個管師、特約單位。",
+    later: ["照管專員到家評估", "到日照中心，可安排住家與日照中心往返接送"],
+    more: ["資格同居家服務；全日住宿式服務及團體家屋使用者不適用。", "聘有外籍看護的家庭可以使用，給付額度為照顧及專業服務額度的 30%。", "自付比例分三類：0%、5%、16%。"],
+    src: "https://www.careyou.ntpc.gov.tw/w/agecare/service-bb" },
+  family_care: { first: "online", step1: "提出新北市長照申請，服務種類選「照顧服務(居家服務/日間照顧/家庭托顧)」。" + NTPC_FIRST, url: NTPC_APPLY, phones: [NP1966],
+    who: "照管專員、個管師、特約單位。",
+    later: ["照管專員到家評估", "到托顧家庭"],
+    more: ["對象與費用同日間照顧；聘有外籍看護的家庭給付額度為 30%。", "托顧單位名冊：" + NTPC_UNIT],
+    src: "https://www.careyou.ntpc.gov.tw/w/agecare/service-bc" },
+  respite: { first: "online", step1: "提出新北市長照申請，服務種類選「喘息服務」。" + NTPC_FIRST, url: NTPC_APPLY, phones: [NP1966],
+    who: "照管專員、個管師、特約單位。",
+    later: ["照管專員到家評估", "選擇居家喘息、機構喘息或社區喘息"],
+    more: ["居家喘息：照顧服務員到家。機構喘息：短暫住進住宿式長照機構，由機構人員提供二十四小時照顧。社區喘息：白天到日照中心或巷弄長照站，夜間到小規模多機能。", "聘有外籍看護的家庭，外看休假、返鄉或無法工作時，可用短期替代照顧：https://www.careyou.ntpc.gov.tw/w/agecare/service-s"],
+    src: "https://www.careyou.ntpc.gov.tw/w/agecare/service-g" },
+  aids_ltc: { first: "online", extra: true, step1: "先取得長照需要等級 2 級以上（長照申請時服務種類選「輔具服務」「居家無障礙環境改善」），再向新北市輔具資源中心申請；需要評估的，先到輔具需求評估單位開立輔具評估報告書。",
+    url: "https://service.ntpc.gov.tw/eservice/Ac110105.action", phones: [{ n: "(02)8286-7045 轉總機 9", tel: "0282867045,9", note: "新北市輔具資源中心" }],
+    prep: ["補助申請表（民）表一", "三個月內輔具評估報告書（免評估者免）", "依基準表的證明文件"],
+    who: "輔具資源中心、特約廠商。",
+    later: ["輔具資源中心審核，通知審核結果", "審核通過後 6 個月內向特約廠商購置或租賃", "撥款到特約廠商提供的帳戶"],
+    more: ["資格：實際居住新北市，長照需要等級 2 級以上，且符合其一：65 歲以上、領有身心障礙證明、55 至 64 歲原住民、失智症（新北頁面寫 50 歲以上，依中央長照給付辦法，失智症不限年齡）。", "處理時限：40 天。"],
+    src: "https://service.ntpc.gov.tw/eservice/CaseData.action?itemId=110105" },
+  aids_disability: { first: "online", step1: "線上用輔具Easy GO App 或網站「線上申請」；或臨櫃到各區公所、新北市輔具資源中心。審核通過前不要購買，未經審核通過者不予補助。",
+    where: "各區公所，或新北市輔具資源中心（蘆洲中心：新北市蘆洲區集賢路245號9樓；新店中心：新北市新店區北新路一段281號）",
+    prep: ["申請表（民）表一", "三個月內診斷書或輔具評估報告書（免評輔具免附）"],
+    phones: [{ n: "(02)8286-7045 分機 101 至 112", tel: "0282867045", note: "新北市輔具資源中心" }],
+    who: "輔具資源中心、區公所。",
+    later: ["輔具中心審查，寄審核通過通知與請款表單", "審核通過後 6 個月內購置", "請款：檢具請款文件提出請款申請"],
+    more: ["資格：領有新北市身心障礙證明。", "時限：總計 40 天（審核 10 日；請款撥款 30 日）。", "每人每二年以補助四項輔具為原則。"],
+    src: "https://service.ntpc.gov.tw/eservice/CaseData.action?itemId=110094" },
+  transport: { first: "online", step1: "先提出新北市長照申請，服務種類選「交通接送」。" + NTPC_FIRST + "長照需要等級 2 級以上通過後，用預約網站 https://www.ntpc.ltc-car.org/ 預約。", url: NTPC_APPLY, phones: [NP1966],
+    who: "照管專員、特約交通單位。",
+    later: ["照管專員評估並確認長照等級", "預約前先讀「新北市特約交通使用須知」，乘車前 3 至 14 日預約，服務時間週一至週五 08:30-17:30", "車輛到家接送"],
+    more: ["資格：長照需要等級 2 級以上。", "每月補助（第二區）1,840 元（一般戶（第三類）73%、第二類 91%、第一類（低收入戶、中低收入戶）100%）；第四區 2,400 元（一般戶（第三類）79%、第二類 93%、第一類（低收入戶、中低收入戶）100%），第四區為烏來、石碇、坪林、平溪、雙溪、貢寮。超出額度部分自付。", "預約系統操作問題：(03)222-5300 分機 11 或 20。"],
+    src: "https://www.careyou.ntpc.gov.tw/w/agecare/service-d" },
+  foreign_carer: { first: "onsite", mail: true, what: "先證明長輩符合資格並向高齡長期照顧處送件，再向勞動部申請招募許可。", step1: "被看護者先到衛福部指定的專業評估醫院評估，或備齊免評文件；再郵寄或到新北市政府高齡長期照顧處臨櫃送件。",
+    where: "臨櫃：新北市板橋區英士路192號5樓（本人帶身分證正本，文件正本與影本；非本人洽辦要委託書）。郵寄：220 新北市板橋區英士路192之1號，信封註明「新北市政府高齡長期照顧處（外籍看護工申請）」",
+    prep: ["基本資料傳遞單（11501 起適用）", "照顧服務員求才表（115 年 1 月 1 日起適用新版，舊版不受理）", "委託書", "切結書", "相關身分證件影本備查單", "病症暨失能診斷證明書（免評者備免評文件）"],
+    phones: [{ n: "(02)7716-3667 轉 15 至 22", tel: "0277163667", note: "週一至週五 08:30-12:30、13:30-17:30" }],
+    who: "醫院、高齡長期照顧處外勞業務組、勞動部。",
+    later: ["到宅評估（符合條件者）", "向勞動部申請招募許可，家庭看護工雇主可以經由網路線上申辦系統辦理"],
+    more: ["到宅評估條件：全癱無法自行下床、需 24 小時使用呼吸器或維生設備、植物人，或領有極重度身心障礙手冊；診斷書與病歷摘要在申請日起 3 個月內。", "到宅評估費用：出診訪視費 2,000 元；診斷證明書 500 元；巴氏量表或 CDR 量表 500 元；交通費實支實付。", "聘有外籍看護的家庭名下不能使用居家服務；家庭托顧的給付額度為照顧及專業服務額度的 30%；外看休假時可用短期替代照顧服務。"],
+    src: "https://www.careyou.ntpc.gov.tw/w/agecare/apply-caregiver" },
+  disability_cert: { first: "online", step1: "線上用社家署身心障礙服務入口網申請；或到戶籍地區公所領「身心障礙鑑定表」，再到合格指定醫療院所鑑定。",
+    url: "https://dpws.sfaa.gov.tw/online_apply.jsp", where: "戶籍地區公所",
+    prep: ["身分證正反面影本（未滿 14 歲附戶口名簿）", "3 個月內 1 吋半身照 3 張", "印章"],
+    phones: [{ n: "(02)2960-3456 分機 3620、3792、3644", tel: "0229603456,3620", note: "社會局身心障礙福利科" }],
+    who: "區公所、鑑定醫院、社會局身心障礙福利科。",
+    later: ["到合格指定醫療院所鑑定", "醫院把鑑定表送衛生局，處理期限 30 天", "區公所製作證明後，另需 7 日通知或郵寄發放"],
+    more: ["到宅鑑定條件：全癱無法自行下床、需二十四小時使用呼吸器或維生設備、長期重度昏迷或其他特殊困難，請攜帶相關診斷證明。"],
+    src: "https://service.ntpc.gov.tw/eservice/CaseData.action?itemId=110022" },
+  residential: { what: "查詢住宿式機構名冊；入住後可申請補助。", step1: "先查新北市住宿式機構名冊與衛福部全國機構名冊，再聯絡機構洽詢。",
+    later: ["符合資格的住民可申請住宿式服務機構使用者補助"],
+    more: ["衛福部全國機構名冊：https://1966.gov.tw/LTC/cp-6443-71027-207.html"],
+    src: "https://www.careyou.ntpc.gov.tw/w/agecare/Residential" },
+  dementia_dx: { first: "phone", step1: "打 1966（新北市失智症共照網單一服務聯繫窗口），或直接到確診醫院；共照中心設有綠色通道諮詢專線。",
+    phones: [NP1966],
+    who: "共照中心、失智社區服務據點。",
+    later: ["就醫確診在醫院現場"],
+    more: ["確診醫院名單與電話：https://www.missing.ntpc.gov.tw/w/missing/source_20120917251882227?id=20120917011830741", "失智共同照護中心名稱、地址、電話：https://www.missing.ntpc.gov.tw/w/missing/source_20120416235343870?id=20120415313604038", "失能者的長照服務走長照申請。"],
+    src: "https://www.missing.ntpc.gov.tw/w/missing/contact" },
+  special_allowance: { first: "onsite", what: "每月 5,000 元，次月 20 日撥入郵局帳戶。", step1: "向戶籍區公所提出申請，區公所送市府審核。", where: "戶籍所在地區公所",
+    prep: ["特別照顧津貼申請表（民表一）", "長期照顧服務申請書（民表二）", "查調戶籍資料授權書（民表三）", "照顧者郵局存簿封面影本"],
+    phones: [{ n: "1999", tel: "1999", note: "新北市內電話撥 1999" }],
+    who: "區公所、長照分站評估人員、社會局。",
+    later: ["長照分站評估人員做失能評估，要到重度以上", "函知審查結果", "符合者由市府直接匯入帳戶，次月 20 日撥入郵局帳戶"],
+    more: ["受照顧者條件：領有中低收入老人生活津貼、失能經評估為重度以上、實際由家人照顧、設籍並居住新北市。", "照顧者條件：16 歲以上未滿 65 歲、未從事全時工作、設籍並居住新北市。", "時限：30 天。"],
+    src: "https://welfare.ntpc.gov.tw/viewService/show/22008?fromOpa=1" },
+  bracelet: { first: "online", mail: true, what: "給實際居住新北市、患有智障、自閉症、失智症等心智障礙，或有走失之虞的長輩申請，免費；走失時可用手鍊上的編號向社會局查詢家屬的連絡方式。",
+    step1: "線上申請；或臨櫃到各區公所、地區社會福利中心、新北市政府聯合服務中心；也可以郵寄。",
+    url: "https://service.ntpc.gov.tw/eservice/Ac110012.action",
+    where: "各區公所、地區社會福利中心、新北市政府聯合服務中心；郵寄：新北市板橋區中山路一段161號1樓（社會局身心障礙福利科）",
+    prep: ["申請表", "身分證影本"],
+    fee: "免費申請。",
+    phones: [{ n: "(02)29603456 轉 3619", tel: "0229603456,3619", note: "社會局身心障礙福利科" }],
+    who: "社會局身心障礙福利科。",
+    later: ["臨櫃隨到隨辦；郵寄約 7 天，臨櫃或郵寄領取"],
+    more: ["戶籍謄本與身心障礙證明由系統代查。", "對象：實際居住新北市，患有智障、自閉症、失智症等心智障礙，或有走失之虞者。"],
+    src: "https://service.ntpc.gov.tw/eservice/CaseData.action?itemId=110012" },
+  fingerprint: { first: "phone", what: "失智者、易走失的長輩到警察局捺印指紋。", step1: "電話洽警察局刑事鑑識中心，或直接到刑事鑑識中心、各分局偵查隊現場申請。",
+    where: "警察局刑事鑑識中心或各分局偵查隊",
+    prep: ["本人及申請人身分證", "本人戶口名簿或殘障手冊（現稱身心障礙手冊）"],
+    phones: [{ n: "02-80725454 分機 4246", tel: "0280725454,4246", note: "警察局刑事鑑識中心" }],
+    who: "警察局鑑識人員。",
+    later: ["到現場捺印"],
+    more: ["對象：設籍新北市、50 歲以上身心障礙者，或有可能走失的長者。免費。", "團體：累計 10 人以上，由警察局派員到場；照護機構 10 人以上同意，先聯絡中心安排時間地點。"],
+    src: "https://lkk.ntpc.gov.tw/home.jsp?id=b9e7bc774ddd8afe" },
+  gps: { first: "phone", what: "新北市輔具資源中心可評估是否適用個人衛星定位器。", step1: "電話或 App 預約新北市輔具資源中心評估；遠距評估可用 LINE，需事先預約。",
+    phones: [{ n: "(02)8286-7045 轉 9", tel: "0282867045,9", note: "蘆洲中心" }, { n: "(02)2912-1911 轉 9", tel: "0229121911,9", note: "新店中心" }],
+    who: "輔具資源中心。",
+    src: "https://atrc.aihsin.ntpc.gov.tw/Service/2" },
+  home_medical: { who: "醫師與護理師（個案管理師）。",
+    more: ["對象：照管中心評估長照需要等級第 2 至 8 級，使用或預期使用照顧組合的居家失能者。", "由醫師開立長期照護醫師意見書。服務單位見特約單位名冊：" + NTPC_UNIT],
+    src: "https://www.careyou.ntpc.gov.tw/w/agecare/HomeDoctor" },
+};
+SVCS.forEach((s) => { s.city.newtaipei = NEWTAIPEI[s.id] || {}; });
+
+/*COPY_END L1433-L1559*/
+
+/*COPY_BEGIN care-list L1560-L1984 逐欄出處*/
+/*CITES_BEGIN*/
+/* ===== 逐欄出處（畫面不顯示；check_sources_1108.mjs 逐段核對 checks/fixtures/sources/ 的官方頁面快照） =====
+   每一段是 [欄位, 來源代號, 引文]：欄位用空白隔開，表示這段引文支持哪些欄位；引文要逐字出現在該網址的快照裡（忽略空白）。
+   欄位裡的電話、金額、時間等數字都要出現在支持它的引文裡。官方寫「A、B 或 C」的選項，畫面上要放在同一項。
+   官方頁面原文含有禁用詞（核定、登記等），所以這一段不進禁用詞檢查（lib.mjs 的 outsideRoster 排除 CITES 區塊）。 */
+const CITE_URL = {
+  tpBrSw: "https://dosw.gov.taipei/cp.aspx?n=25900D7F6D4932E5&s=067625AC00AA3553",
+  tpBrDm: "https://dementia.gov.taipei/cp.aspx?n=FFFF93D0CD755041",
+  tpFp: "https://dementia.gov.taipei/cp.aspx?n=ECEFBC4ECEEC583F",
+  tpGps: "https://dementia.gov.taipei/cp.aspx?n=326D6EFD8D6DDF84",
+  tpRes: "https://dosw.gov.taipei/cp.aspx?n=E043BCDD5FD99A44",
+  tpAidsLtc: "https://dosw.gov.taipei/cp.aspx?n=743FC7866A1A3F3C",
+  tpAllow: "https://dosw.gov.taipei/cp.aspx?n=71A6E290CB53671F",
+  tpAidsDis: "https://dosw.gov.taipei/cp.aspx?n=49304F9B0793FFEF",
+  tpCert: "https://dosw.gov.taipei/cp.aspx?n=26BB4C5F2992FAFB",
+  tpCertDm: "https://dementia.gov.taipei/cp.aspx?n=AEEE350CBA3EEACE",
+  tpTrans: "https://dosw.gov.taipei/cp.aspx?n=1847C5A001C1DC3C",
+  tpFamily: "https://dosw.gov.taipei/cp.aspx?n=C7C58613FCCDA57E",
+  tpDay: "https://dosw.gov.taipei/cp.aspx?n=3E3C1D86A51BF473",
+  tpForeign: "https://health.gov.taipei/News_Content.aspx?n=543E5C5FAF8B5828&sms=E13B8A974C8B2833&s=C57836778F22C392",
+  tpNewsForeign: "https://health.gov.taipei/News_Content.aspx?n=BB5A41BA1E6CA260&sms=72544237BBE4C5F6&s=810BCFDA21E22239",
+  tpDmIndex: "https://dementia.gov.taipei/Content_List.aspx?n=A7DEE678596F57AE",
+  tpDmRes: "https://health.gov.taipei/cp.aspx?n=870BBE59CCB616F6&s=50B11534E2BBCD6C",
+  tpApply: "https://ltc.health.gov.taipei/tplcPublic/front/applyNormal",
+  tpOrgVac: "https://orgvacinqusys.gov.taipei/",
+  n1966Care: "https://1966.gov.tw/LTC/cp-6451-69935-207.html",
+  n1966Respite: "https://1966.gov.tw/LTC/cp-6454-70075-207.html",
+  n1966Med: "https://1966.gov.tw/LTC/cp-6458-70202-207.html",
+  n1966Forn: "https://1966.gov.tw/LTC/cp-6460-69943-207.html",
+  n1966Trans: "https://1966.gov.tw/LTC/cp-6452-69937-207.html",
+  n1966Res: "https://1966.gov.tw/LTC/cp-6457-69925-207.html",
+  n1966Centers: "https://1966.gov.tw/LTC/cp-6443-71027-207.html",
+  law: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+  lawT2: "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000398330&lan=C",
+  mol: "https://www.mol.gov.tw/1607/28690/83093/83096/83102/83116/lpsimplelist",
+  ntBa: "https://www.careyou.ntpc.gov.tw/w/agecare/service-ba",
+  ntBb: "https://www.careyou.ntpc.gov.tw/w/agecare/service-bb",
+  ntBc: "https://www.careyou.ntpc.gov.tw/w/agecare/service-bc",
+  ntG: "https://www.careyou.ntpc.gov.tw/w/agecare/service-g",
+  ntS: "https://www.careyou.ntpc.gov.tw/w/agecare/service-s",
+  ntD: "https://www.careyou.ntpc.gov.tw/w/agecare/service-d",
+  ntDNotice: "https://www.careyou.ntpc.gov.tw/WebUPD/agecare/service-d/新北市特約交通使用須知1150417.odt",
+  ntForeign: "https://www.careyou.ntpc.gov.tw/w/agecare/apply-caregiver",
+  ntRes: "https://www.careyou.ntpc.gov.tw/w/agecare/Residential",
+  ntMed: "https://www.careyou.ntpc.gov.tw/w/agecare/HomeDoctor",
+  ntApply: "https://service.ntpc.gov.tw/eservice/Ac124014.action",
+  ntAidsLtc: "https://service.ntpc.gov.tw/eservice/CaseData.action?itemId=110105",
+  ntAidsDis: "https://service.ntpc.gov.tw/eservice/CaseData.action?itemId=110094",
+  ntCert: "https://service.ntpc.gov.tw/eservice/CaseData.action?itemId=110022",
+  ntBr: "https://service.ntpc.gov.tw/eservice/CaseData.action?itemId=110012",
+  ntAllow: "https://welfare.ntpc.gov.tw/viewService/show/22008?fromOpa=1",
+  ntFp: "https://lkk.ntpc.gov.tw/home.jsp?id=b9e7bc774ddd8afe",
+  ntGps: "https://atrc.aihsin.ntpc.gov.tw/Service/2",
+  ntDmContact: "https://www.missing.ntpc.gov.tw/w/missing/contact",
+  ntDmCc: "https://www.missing.ntpc.gov.tw/w/missing/source_20120416235343870?id=20120415313604038",
+  ntDmHosp: "https://www.missing.ntpc.gov.tw/w/missing/source_20120917251882227?id=20120917011830741",
+};
+/* 常用引文 */
+const Q_TP_LINE = "(長照專線：1966)，受理時間：週一至週五 08:30~12:00、13:30~17:30";
+const Q_TP_CONTACT = "長期照顧管理中心照顧管理專員會安排進行訪視及評估";
+const Q_RESPITE_FLOW = "照顧管理專員會安排進行訪視及評估";
+const Q_RESPITE_PLAN = "個案管理人員（以下簡稱A單位個管員）與個案及家屬共同討論擬定照顧服務計畫";
+const Q_RESPITE_LINK = "由A單位個管員協助連結服務單位提供服務";
+const Q_FOREIGN_RULE = "除本辦法另有規定外，長照給付對象聘僱外國人從事家庭幫傭工作、家庭看護工作、中階技術家庭看護工作或依其他法令規定不得重複領取照顧服務補助者，給付附表二照顧及專業服務額度之百分之三十。前項額度應用於附表四居家照顧服務以外之照顧組合。";
+const Q_NT_COPAY = "第一類(自行負擔0%)：列冊之低收入戶、中低收入戶，或符合領取中低收入老人生活津貼發給辦法第五條第一項第一款津貼資格者。第二類(自行負擔5%)：非屬前款身分別，符合領取中低收入老人生活津貼發給辦法第五條第一項第二款津貼或身心障礙者生活補助資格者。第三類(自行負擔16%)：前二款以外者。";
+const Q_NT_ELIG = "65歲以上。但具原住民身分者，為55歲以上。領有身心障礙證明。失智症。評估期間符合衛生福利部中央健康保險署公告之急性後期整合照護計畫之收案對象。";
+const Q_NT_APPLY = "欲申請服務種類(可複選，至少填一項)";
+const CITES_RAW = {
+  taipei: {
+    home_care: [
+      ["what", "n1966Care", "居家服務為受過專業訓練的照顧服務員到家中協助失能者，包含基本身體淸潔、基本日常照顧、測量生命徵象、餵食、餐食照顧、協助沐浴及洗頭、陪同外出或就醫、到宅沐浴車等服務。"],
+      ["first step1 url", "tpApply", "(必填)申請服務種類1.居家服務2.日間照顧服務"],
+      ["phones", "tpTrans", Q_TP_LINE],
+      ["who later", "n1966Respite", Q_RESPITE_FLOW],
+      ["who later", "n1966Respite", Q_RESPITE_PLAN],
+      ["later", "n1966Respite", Q_RESPITE_LINK],
+      ["more", "n1966Forn", "經縣市政府長期照顧管理中心照顧管理專員評估為長期照顧需要等級第2級(含)以上者"],
+      ["more", "law", Q_FOREIGN_RULE],
+    ],
+    day_care: [
+      ["what", "n1966Care", "失能或失智長輩在白天時間就近至日間照顧中心接受服務，服務內容除了長輩在生活上需要的基本照顧、餐飲服務及從住家到日照中心的交通接送服務外，還包含促進長輩活動及社交能力的健康促進、文康休閒等活動"],
+      ["first step1 url", "tpApply", "(必填)申請服務種類1.居家服務2.日間照顧服務"],
+      ["phones", "tpDay", Q_TP_LINE],
+      ["who later", "n1966Respite", Q_RESPITE_FLOW],
+      ["who later", "n1966Respite", Q_RESPITE_PLAN],
+      ["later", "n1966Respite", Q_RESPITE_LINK],
+      ["more", "tpDay", "長照需要等級第2級（含）以上，且須經長期照顧管理中心評估核定使用本市老人日間照顧服務機構"],
+      ["more", "n1966Trans", "接（送）長照給付對象居家至社區式服務"],
+      ["more", "n1966Trans", "適用長照給付對象住家與社區式服務類長照機構之距離十公里以內者，超過十公里所需費用由長照給付對象自行負擔。"],
+    ],
+    family_care: [
+      ["what", "n1966Care", "家庭托顧係提供長照服務對象於家庭托顧人員住所（托顧家庭）接受身體及日常生活照顧服務"],
+      ["first step1 phones who", "tpFamily", "請先聯繫本局受託單位社團法人中華民國士林靈糧堂社會福利協會（02-28930563）參訪托顧家庭"],
+      ["who later", "tpFamily", "倘需本項服務，請再向本市長期照顧管理中心申請失能評估"],
+      ["later", "tpApply", "(必填)申請服務種類1.居家服務2.日間照顧服務3.家庭托顧服務"],
+      ["more", "tpFamily", "並經長期照顧管理中心派員實際「照顧管理評估量表」評估後，CMS 達到第 2級以上者。"],
+      ["more", "n1966Trans", "接（送）長照給付對象居家至社區式服務"],
+      ["more", "n1966Trans", "適用長照給付對象住家與社區式服務類長照機構之距離十公里以內者，超過十公里所需費用由長照給付對象自行負擔。"],
+    ],
+    respite: [
+      ["what", "n1966Respite", "居家喘息：藉由受過訓練之照顧服務員至個案家中，提供個案身體照顧服務"],
+      ["what", "n1966Respite", "機構喘息：個案至住宿式長照機構接受短暫照顧、停留"],
+      ["what", "n1966Respite", "社區喘息：個案白天至日間照顧中心/巷弄長照站或於夜間至小規模多機能服務中心"],
+      ["first step1 url", "tpApply", "(必填)申請服務種類1.居家服務2.日間照顧服務3.家庭托顧服務4.社區式照顧服務5.專業服務6.交通接送服務7.輔具及居家無障礙改善服務8.喘息服務"],
+      ["step1", "n1966Respite", "申請方法可電話直撥1966長照服務專業"],
+      ["phones", "tpTrans", Q_TP_LINE],
+      ["who later", "n1966Respite", Q_RESPITE_FLOW],
+      ["who later", "n1966Respite", Q_RESPITE_PLAN],
+      ["who later", "n1966Respite", "民眾若有喘息服務需求時，可向A單位個管員提出，由A單位個管員協助連結服務單位提供服務"],
+      ["more", "n1966Respite", "經照顧管理專員評估符合為失能等級為2-8級者"],
+      ["more", "lawT2", "第二級 10,020 1,680 1,840 2,000 2,400 40,000 60,000 32,340"],
+      ["more", "lawT2", "第七級 32,090 48,510"],
+      ["more", "tpNewsForeign", "運用「喘息服務」、「短期照顧服務」：外籍看護工休假，由本國籍照顧服務員協助照顧失能、失智的家人，也讓照顧者得以獲得休息。"],
+    ],
+    aids_ltc: [
+      ["what", "tpAidsLtc", "提供居住本市且失能等級2級以上之失能者，長期照顧輔具購置、租賃及居家無障礙環境改善等服務。"],
+      ["first step1 url", "tpApply", "7.輔具及居家無障礙改善服務8.喘息服務"],
+      ["step1 phones", "tpTrans", Q_TP_LINE],
+      ["who later", "tpAidsLtc", "需先洽本市輔具中心，由專業評估人員依申請人之身體狀況與需求進行輔具評估，並開立輔具評估報告書及結果通知書予申請人，申請人再依據評估報告書建議使用之輔具項目至本市輔具特約門市進行購置，僅需付自負額予輔具特約廠商"],
+      ["later", "tpAidsLtc", "若個案有居家無障礙環境改善需求，需於聯繫本市輔具中心開立輔具評估報告書及長期照顧輔具評估結果通知書前，備妥住宅證明"],
+      ["more", "tpAidsLtc", "輔具及居家無障礙環境改善服務(E、F碼)給付額度以每人每3年4萬元為原則。"],
+      ["more", "lawT2", "第二級 10,020 1,680 1,840 2,000 2,400 40,000 60,000 32,340"],
+      ["more", "tpAidsLtc", "提供居住本市且失能等級2級以上之失能者"],
+      ["more", "tpAidsLtc", "（一） 65歲以上老人。（二） 領有身心障礙證明者。（三） 55歲以上原住民。（四） 失智症者。（五） 評估期間符合衛生福利部中央健康保險署公告之急性後期整合照護計畫之收案對象。"],
+    ],
+    aids_disability: [
+      ["what step1", "tpAidsDis", "請先經醫師診斷、治療師評估後，需先向社會局提出申請。若已先購買輔具者，將無法獲得補助。"],
+      ["first step1 where who", "tpAidsDis", "本局委託之輔具中心，可提供開立輔具評估報告書之服務"],
+      ["prep", "tpAidsDis", "A.申請核定(第一階段)：1.申請書。（可至臺北市政府社會局網站dosw.gov.taipei下載）2.國民身分證。（正本現場查驗後歸還）3.3個月內身心障礙鑑定醫院醫師診斷證明書正本。（註明症狀及所須輔具名稱）4.3個月內輔具評估報告書"],
+      ["phones", "tpBrSw", "市話手機直撥1999(外縣市 02-2720-8889)轉以下各分機號碼"],
+      ["phones", "tpBrSw", "身心障礙者福利科1358、1617、6964"],
+      ["later who", "tpAidsDis", "由社會局核定後，始可依其同意核定內容購買，並於購買輔具後，再向社會局核銷請款。"],
+      ["later", "tpAidsDis", "4.社會局核定公文日期起6個月內之購買憑證"],
+      ["more", "tpAidsDis", "設籍臺北市，且最近1年居住國內達183日，並領有本市核(換、補)發或註記之身心障礙證明者。"],
+      ["more", "tpAidsDis", "本補助共計補助242項輔助器具"],
+      ["more", "tpAidsDis", "每人每2年以申請4項輔具補助為限"],
+    ],
+    transport: [
+      ["what more", "tpTrans", "限定使用於照顧計畫中之往(返)居家至醫療院所就醫、定期式復健或透析治療之交通接送"],
+      ["first step1 url", "tpApply", "6.交通接送服務7.輔具及居家無障礙改善服務"],
+      ["step1 phones", "tpTrans", Q_TP_LINE],
+      ["who later", "tpTrans", "實際居住本市且經長期照顧管理中心評估並核定長照需要等級第2級以上交通接送服務之對象"],
+      ["later", "tpTrans", "長照交通預約訂車平台預約網址：https://tpeltct.dosw.gov.taipei/"],
+      ["later", "tpTrans", "長照交通預約訂車平台預約LINE@：@taipeicareride"],
+      ["later", "tpTrans", "使用者至遲須於使用前一日向交通接送服務單位預約叫車"],
+      ["later who", "tpTrans", "起迄點其中一端需為使用者之居所，另一端需為醫院或診所。"],
+      ["more", "tpTrans", "3.每月給付額度最高為1,680元。4.每趟分攤標準：(1)長照低收入戶：補助100%，部分負擔0%。(2)長照中低收入戶：補助90%，部分負擔10%。(3)長照一般戶：補助70%，部分負擔30%。(4)超出給付額度部分，由使用者負擔。"],
+      ["more", "ntBa", Q_NT_COPAY],
+    ],
+    foreign_carer: [
+      ["what", "tpForeign", "多元認定免經病症暨失能診斷證明書專業評估：請攜帶相關文件至臺北市政府衛生局提出申請"],
+      ["what later", "mol", "家庭看護工雇主可以經由網路線上申辦系統，申辦外國人各類招募許可、聘僱許可、轉出及資料異動等聘僱外國人相關申請案。"],
+      ["first step1 prep who", "tpForeign", "「申請聘僱外國人從事家庭看護工作之專業評估被看護者醫療機構」進行身體診斷評估，由醫院協助填寫傳遞單並將整份評估表掛號郵寄至臺北市政府衛生局。"],
+      ["step1 prep", "tpForeign", "本局有關外籍看護工免評案件，可選擇以【掛號郵寄】或【臨櫃】方式擇一申請辦理。"],
+      ["where", "tpForeign", "1.郵寄地址：臺北市信義區市府路1號西南區2樓(臺北市政府衛生局外籍看護申審業務收)。2.臨櫃辦理：本府市政大樓1樓北區聯合服務中心。"],
+      ["phones", "tpForeign", "4.諮詢專線：1999(外縣市請撥02-27208889)轉1865至1868"],
+      ["phones", "tpForeign", "5.諮詢時間：周一至周五 上午8時30分至12時；下午1時30分至5點30分。"],
+      ["more", "n1966Forn", "可申請專業服務、交通接送、輔具及居家無障礙環境改善服務、到宅沐浴車服務以及喘息服務等"],
+      ["more", "n1966Forn", "經縣市政府長期照顧管理中心照顧管理專員評估為長期照顧需要等級第2級(含)以上者"],
+    ],
+    disability_cert: [
+      ["what step1 where who", "tpCertDm", "您可於備齊文件後向本市任一區公所社會課提出申請，填寫「臺北市身心障礙證明申請表」，由區公所發給「身心障礙者鑑定表」後，至指定之鑑定醫療機構辦理鑑定"],
+      ["first step1 alsoUrl where", "tpCertDm", "（若不方便親自至區公所辦理申請，可郵寄申請，請逕洽戶籍所在地區公所社會課）"],
+      ["step1", "tpCertDm", "請逕至衛生福利部社會及家庭署身心障礙服務入口網（網址：https://dpws.sfaa.gov.tw/）"],
+      ["alsoUrl", "ntCert", "https://dpws.sfaa.gov.tw/online_apply.jsp"],
+      ["prep more", "tpCert", "一、初次鑑定者：(1)申請書(2)國民身分證正背面影本（未滿14歲者得檢附戶口名簿影本）(3)印章（未攜帶者得以簽名為之）(4)最近3個月內1吋半身照片3張。"],
+      ["phones", "tpBrSw", "市話手機直撥1999(外縣市 02-2720-8889)轉以下各分機號碼"],
+      ["later", "tpCert", "經本府衛生局及社會局完成審查後，將由戶籍地區公所發文通知鑑定結果"],
+      ["later", "tpCertDm", "經鑑定符合行政院衛生福利部所定「身心障礙等級」者，由區公所主動核發身心障礙證明"],
+    ],
+    residential: [
+      ["what first step1 url", "tpOrgVac", "本資訊每月更新一次，詳細可用床位請洽該機構"],
+      ["what later", "n1966Res", "針對符合資格之住宿式機構住民提供補助"],
+      ["phones who later", "tpRes", "聯絡電話 1999(外縣市02-27208889)轉1571"],
+      ["who later", "tpRes", "入住老人福利機構者請洽老人福利科入住護理之家請洽衛生局長期照護科"],
+      ["more", "n1966Res", "住宿式服務機構使用者補助方案各縣市服務窗口"],
+    ],
+    dementia_dx: [
+      ["what who later more", "tpDmIndex", "協助未確立診斷之疑似個案完成就醫診斷與醫療照護；提供失智症及照顧者照顧技巧諮詢服務、追蹤長照或醫療相關服務使用情形，及視個案及照顧者之需求輔導轉介適切資源接受服務等。"],
+      ["what more", "tpDmIndex", "提供極輕度至輕度失智者(或併有BPSD)之認知促進、緩和失智課程、安全看視及社會參與等服務，並針對失智者之照顧者，提供照顧者支持團體及照顧者照顧訓練課程。"],
+      ["first step1 phones who", "tpDmRes", "臺北市政府衛生局透過健康服務中心、失智共同照護中心、失智社區服務據點以及社區在地長照資源"],
+      ["step1 phones", "tpDmRes", "或撥單一窗口:1999(外縣市請撥02-2720-8889)轉1875詢問。"],
+      ["more", "tpDay", Q_TP_LINE],
+    ],
+    special_allowance: [
+      ["what", "tpAllow", "接受政府委派居家服務機構每月至家中至少進行一次督導者，補助照顧者每月5,000元。"],
+      ["first step1 url", "tpAllow", "*連結至申請案件專區[https://service.taipei/case-detail/AI032]"],
+      ["phones", "tpAllow", "市話手機直撥1999(外縣市 02-2720-8889)轉以下各分機號碼"],
+      ["phones", "tpBrSw", "老人福利科6966~6968"],
+      ["prep more", "tpAllow", "1.照顧者及受照顧者之國民身分證正、背面影本。2.受照顧者失能程度經日常生活活動功能量表評估為重度以上之證明。3.照顧者之郵局存摺封面影本1份。"],
+      ["who later", "tpAllow", "並接受政府委派居家服務機構每月至家中至少進行一次督導者"],
+      ["later more", "tpAllow", "失能程度經本局指定或委託之評估單位（人員）作日常生活活動功能量表評估為重度以上，且實際由家人照顧。"],
+      ["more", "tpAllow", "受照顧者：（1）領有中低收入老人生活津貼。（2）未接受機構收容安置、居家服務、未僱用看護（傭）"],
+      ["more", "tpAllow", "年滿16歲，未滿65歲"],
+      ["more", "tpAllow", "未從事全時工作，且實際負責照顧受照顧者。（4）與受照顧者設籍及實際居住於本市。"],
+    ],
+    bracelet: [
+      ["what", "tpBrSw", "服務對象 設籍並實際居住於本市之有走失之虞(詳備註1)者。"],
+      ["what more", "tpBrDm", "0800-056789(24小時免付費電話)。如疑似有使用人走失情境,服務中心由通報者告知手號碼,即可查詢其詳細資料,並速聯家屬。"],
+      ["first step1 who", "tpBrSw", "請備妥應備文件後郵寄或親洽中華民國老人福利推動聯盟(地址：臺北市大同區長安西路205號2樓，電話：02-2597-1700)申請。"],
+      ["step1", "tpBrSw", "另可洽本市合作發放手鍊之醫療院所(失智共同照護中心)或洽本市老人服務中心、社會福利服務中心、社會局身心障礙者福利科及老人福利科等，代為收件"],
+      ["where phones", "tpBrSw", "地址：臺北市大同區長安西路205號2樓，電話：02-2597-1700"],
+      ["sites", "tpBrSw", "大安社福中心(電話：02-2700-0960)士林社福中心(電話：02-2835-0247)信義社福中心(電話：02-2761-6515)萬華老服中心(電話：02-2361-0666)中山老服中心(電話：02-2542-0006)北投老服中心(電話：02-2893-0572)"],
+      ["prep", "tpBrSw", "應備文件 1.身心障礙證明(手冊)、醫師診斷證明書或失蹤查尋人口登記聯單"],
+      ["prep", "tpBrSw", "2.申請書3.使用人身分證正反面影本"],
+      ["prep", "tpBrDm", "B.三位聯絡人電話、通訊地址等聯絡資料"],
+      ["form", "tpBrSw", "長者預防走失手鍊申請書"],
+      ["fee", "tpBrSw", "3. 經審符合服務對象(註)申請資格者，由政府全額補助手鍊製作工本費250元及檔案管理費每年500元，未符合(註)申請資格者可自費申請。"],
+      ["phones", "tpBrDm", "0800-056789(24小時免付費電話)"],
+      ["later", "tpBrDm", "A郵寄方式：以掛號寄回(附掛回郵信封需足36元郵票)B.親自領取：以電話通知前來領取。"],
+      ["more", "tpBrSw", "註:走失之虞係指領有智能障礙、精神障礙、自閉症、失智症之身心障礙證明(手冊)、醫師診斷證明書或曾失蹤有查尋人口登記聯單者。"],
+      ["more", "tpBrDm", "※再申請之處理程序：因手鍊遺失或毀損需重新製作，酌收工本費250元。"],
+    ],
+    fingerprint: [
+      ["what first step1", "tpFp", "逕向警察局各分局「鑑識小隊」或警察局刑事鑑識中心申請"],
+      ["where who", "tpFp", "逕向警察局各分局「鑑識小隊」或警察局刑事鑑識中心申請"],
+      ["prep", "tpFp", "應備文件：身分證、身心障礙證明、健保卡等可供證明身分之文件"],
+      ["more", "tpFp", "申請人：本人、家屬或監護人"],
+      ["later more", "tpFp", "團體捺印指紋卡10人以上，逕向警察機關申請。"],
+    ],
+    gps: [
+      ["what step1 where who", "tpGps", "先洽本市的輔具評估中心進行評估，待評估通過後，將評估書與相關證件（身分證、戶口名簿等）送本市輔具中心取得資格核定公文。"],
+      ["first where who", "tpGps", "補助對象須設籍且實際居住本市，經地區型以上醫院診斷為失智症者，並先向臺北市政府社會局身心障礙者福利科申請核定。"],
+      ["prep more", "tpGps", "將評估書與相關證件（身分證、戶口名簿等）送本市輔具中心取得資格核定公文。"],
+      ["later", "tpGps", "憑此公文可在六個月內自行購買符合規範的GPS個人衛星定位器購買後攜帶該產品保固書、發票、與廠商功能符合證明文件，送本市輔具中心申請撥款。"],
+      ["later", "tpGps", "取得核定公文後6個月內自行購買符合規範之GPS個人衛星定位器。"],
+      ["more", "tpGps", "補助對象須設籍且實際居住本市，經地區型以上醫院診斷為失智症者"],
+    ],
+    home_medical: [
+      ["what who more", "n1966Med", "由醫師開立長期照護醫師意見書，提出長照醫事照護意見，並由醫師及護理師(個案管理師)進行失能個案健康及慢性病管理"],
+    ],
+  },
+  newtaipei: {
+    home_care: [
+      ["what", "ntBa", "居家服務為受過專業訓練的照顧服務員到家中協助失能者，包含基本身體淸潔、基本日常照顧、測量生命徵象、餵食、餐食照顧、協助沐浴及洗頭、陪同外出或就醫、到宅沐浴車…等服務。"],
+      ["first step1 url", "ntBa", "長照申請[https://service.ntpc.gov.tw/eservice/Ac124014.action]"],
+      ["step1", "ntApply", "照顧服務(居家服務/日間照顧/家庭托顧)"],
+      ["step1 phones", "ntBa", "長照服務專線[tel:1966]"],
+      ["who later", "ntBa", "照管中心經評估認符合給付長照服務資格及其失能程度，核定長照需要等級及長照服務給付額度。"],
+      ["later", "ntBa", "居家服務為受過專業訓練的照顧服務員到家中協助失能者"],
+      ["more", "ntBa", "依據長期照顧服務申請及給付辦法規定，因身心失能，且符合下列資格之一者，可申請長照服務：65歲以上。但具原住民身分者，為55歲以上。領有身心障礙證明。失智症。評估期間符合衛生福利部中央健康保險署公告之急性後期整合照護計畫之收案對象。"],
+      ["more", "ntBa", "聘僱外國人從事家庭幫傭工作、家庭看護工作、中階技術家庭看護工作或依其他法令規定不得重複領取照顧服務補助者，不符合居家服務補助對象。"],
+      ["more", "ntBa", Q_NT_COPAY],
+    ],
+    day_care: [
+      ["what later", "ntBb", "失能或失智者於白天至日間照顧中心接受照顧，內容含基本生活照顧、餐飲服務、健康促進與社交活動，並提供家屬照顧指導與諮詢；同時可安排住家與日照中心之往返接送服務。"],
+      ["first step1 url", "ntBa", "長照申請[https://service.ntpc.gov.tw/eservice/Ac124014.action]"],
+      ["step1", "ntApply", "照顧服務(居家服務/日間照顧/家庭托顧)"],
+      ["step1 phones", "ntBa", "長照服務專線[tel:1966]"],
+      ["who later", "ntBa", "照管中心經評估認符合給付長照服務資格及其失能程度，核定長照需要等級及長照服務給付額度。"],
+      ["more", "ntBc", "全日住宿式服務及團體家屋服務之服務使用者，由中央主管機關另依法令規定提供照顧，不適用本辦法。"],
+      ["more", "ntBc", "可使用家庭托顧服務，惟其給付額度仍僅給付「照顧及專業服務額度」之30%。"],
+      ["more", "law", Q_FOREIGN_RULE],
+      ["more", "ntBc", Q_NT_COPAY],
+    ],
+    family_care: [
+      ["what later", "ntBc", "提供長照服務對象於家庭托顧人員住所（托顧家庭）接受身體及日常生活照顧服務，如同保母在自己的家裡照顧幼兒一樣"],
+      ["first step1 url", "ntBa", "長照申請[https://service.ntpc.gov.tw/eservice/Ac124014.action]"],
+      ["step1", "ntApply", "照顧服務(居家服務/日間照顧/家庭托顧)"],
+      ["step1 phones", "ntBa", "長照服務專線[tel:1966]"],
+      ["who later", "ntBa", "照管中心經評估認符合給付長照服務資格及其失能程度，核定長照需要等級及長照服務給付額度。"],
+      ["more", "ntBc", "可使用家庭托顧服務，惟其給付額度仍僅給付「照顧及專業服務額度」之30%。"],
+      ["more", "ntBc", "特約單位名冊請點我[https://www.careyou.ntpc.gov.tw/w/agecare/unit]"],
+    ],
+    respite: [
+      ["what more", "ntG", "喘息服務提供下列三種服務方式，民眾可依需要選擇適合之喘息服務模式使用。居家喘息：藉由受過訓練之照顧服務員至個案家中"],
+      ["what more later", "ntG", "機構喘息：個案至住宿式長照機構接受短暫照顧、停留，由機構工作人員提供二十四小時之照顧"],
+      ["what more", "ntG", "社區喘息：個案白天至日間照顧中心/巷弄長照站或於夜間至小規模多機能服務中心"],
+      ["first step1 url", "ntBa", "長照申請[https://service.ntpc.gov.tw/eservice/Ac124014.action]"],
+      ["step1", "ntApply", "喘息服務（居家喘息/日照喘息/機構喘息/小規模多機能夜間喘息/巷弄長照站臨托)"],
+      ["step1 phones", "ntBa", "長照服務專線[tel:1966]"],
+      ["who later", "ntBa", "照管中心經評估認符合給付長照服務資格及其失能程度，核定長照需要等級及長照服務給付額度。"],
+      ["more", "ntS", "聘僱外籍看護工家庭短期替代照顧服務(S碼)"],
+      ["more", "ntG", "service-s"],
+    ],
+    aids_ltc: [
+      ["what", "ntAidsLtc", "長期照顧輔具服務及居家無障礙環境改善服務補助"],
+      ["first step1 url", "ntAidsLtc", "申請人經長照中心評估長照需要等級達第2級以上，並至輔具需求評估單位開立輔具評估報告書後（無須評估者免），向本市輔具中心提出申請。"],
+      ["step1", "ntApply", "居家無障礙環境改善輔具服務"],
+      ["phones step1", "ntAidsLtc", "聯絡電話:(02)8286-7045轉總機9"],
+      ["prep", "ntAidsLtc", "(一)新北市政府社會局長期照顧【輔具服務及居家無障礙環境改善服務】補助申請表【(民)表一】。"],
+      ["prep", "ntAidsLtc", "三個月內輔具評估報告書(若所申請之輔具免經輔具需求評估則免附)。(三)其餘相關證明文件依「身心障礙者輔具費用補助基準表」規定檢附。"],
+      ["who later", "ntAidsLtc", "承辦單位:新北市政府社會局新北市輔具資源中心"],
+      ["later", "ntAidsLtc", "新北市輔具資源中心寄發核定通知"],
+      ["later", "ntAidsLtc", "請於取得核定通知後6個月內，依核定項目檢具相關請款文件，向特約廠商購置或租賃所需輔具。"],
+      ["later", "ntAidsLtc", "交付方式：特約廠商提供之帳戶。"],
+      ["more", "ntAidsLtc", "身心失能者實際居住新北市，並經新北市長期照顧管理中心評估長照需要等級達第2級以上者，且符合下列情形之一：（一）65歲以上老人。（二）領有身心障礙證明。（三）55歲至64歲原住民。（四）50歲以上失智症。"],
+      ["more", "law", "三、失智症。"],
+      ["more", "ntAidsLtc", "處理期限：40天"],
+    ],
+    aids_disability: [
+      ["what", "ntAidsDis", "持有新北市身心障礙證明 ，符合補助對象即可申請。"],
+      ["first step1", "ntAidsDis", "申請對象：身心障礙者直接向各區公所或本市輔具資源中心申辦。"],
+      ["step1", "ntAidsDis", "輔具補助皆須經核定始得購置輔具，未經核定者不予補助。"],
+      ["step1 later", "ntAidsDis", "https://atrc.easygo.ntpc.gov.tw/login"],
+      ["where phones", "ntAidsDis", "新北市輔具資源中心：(02)8286-7045，傳真：(02)8286-7245，地址：新北市蘆洲區集賢路245號9樓"],
+      ["where phones", "ntAidsDis", "新北市輔具資源新店中心:(02)2912-1911，傳真:(02)2912-8400，地址:新北市新店區北新路一段281號"],
+      ["phones", "ntAidsDis", "聯絡電話:(02)8286-7045分機101至112或轉總機9"],
+      ["prep", "ntAidsDis", "(一)新北市政府社會局輔具補助申請表【(民)表一】。(二)輔具補助基準表所定各補助項目之三個月內診斷書或輔具評估報告書(若所申請之輔具免經輔具需求評估則免附)。"],
+      ["who later", "ntAidsDis", "新北市輔具資源中心寄發核定通知（內含新北市政府社會局輔具補助核定結果通知書、新北市政府社會局輔具補助請款表(含切結書及領據)、新北市政府社會局申請輔具補助應備文件檢查表）予申請人，申請人即可購置核定補助之輔具。"],
+      ["later", "ntAidsDis", "請於取得核定通知後6個月內依核定項目購置所需輔具，並檢具相關請款文件後提出請款申請。"],
+      ["more", "ntAidsDis", "持有新北市身心障礙證明 ，符合補助對象即可申請。"],
+      ["more", "ntAidsDis", "1.申請及核定階段：輔具中心審查及核定，共10日。2.請款及撥款階段：輔具中心或公所初審4日；社會局於12日內完成複審，並於複審完畢通過後14日內撥款，共30日"],
+      ["more", "ntAidsDis", "處理期限：40天"],
+      ["more", "ntAidsDis", "3.身心障礙者每人每二年以補助四項輔具為原則。"],
+    ],
+    transport: [
+      ["what more", "ntD", "往（返）居家至醫療院所就醫、定期式復健或透析治療之交通接送"],
+      ["first step1 url", "ntBa", "長照申請[https://service.ntpc.gov.tw/eservice/Ac124014.action]"],
+      ["step1", "ntApply", "交通接送"],
+      ["step1 later", "ntDNotice", "請乘車前3-14日提前預約，服務時間週一至週五上午08：30~17：30，實際居住本市且符合長照需要等級新北市第二類-第2級（含）以上者或新北市第四類-第2級（含）以上者"],
+      ["step1 later", "ntDNotice", "https://www.ntpc.ltc-car.org/"],
+      ["step1 phones", "ntBa", "長照服務專線[tel:1966]"],
+      ["who later", "ntD", "預約交通服務前請務必參閱: 附件:新北市特約交通使用須知"],
+      ["later", "ntD", "＊長照需要等級經長期照顧管理中心評定為2級以上可以使用"],
+      ["more", "ntD", "＊長照需要等級經長期照顧管理中心評定為2級以上可以使用"],
+      ["more", "ntD", "第二區1840元/月73%27%91%9%100%0%第四區2400元/月79%21%93%7%100%0%"],
+      ["more", "ntBa", Q_NT_COPAY],
+      ["more", "ntD", "＊第四區為居住新北市偏區：烏來區、石碇區、坪林區、平溪區、雙溪區、貢寮區共6區"],
+      ["more", "ntDNotice", "如系統操作有任何問題，可致電詢問系統廠商（03）2225300分機11或20"],
+    ],
+    foreign_carer: [
+      ["what", "ntForeign", "外籍看護申審"],
+      ["what later", "mol", "家庭看護工雇主可以經由網路線上申辦系統，申辦外國人各類招募許可、聘僱許可、轉出及資料異動等聘僱外國人相關申請案。"],
+      ["first step1", "ntForeign", "「申請聘僱外國人從事家庭看護工作之專業評估被看護者醫療機構」進行身體診斷評估，由醫院協助填寫傳遞單並將整份評估表掛號郵寄至新北市政府高齡長期照顧處。"],
+      ["step1 where", "ntForeign", "為便利民眾辦理申請外籍看護工申審前置作業，開放郵寄收件【郵寄地址：新北市板橋區英士路192-1號，註明新北市政府高齡長期照顧處（外籍看護工申請）】。"],
+      ["where", "ntForeign", "衛生所5樓（新北市板橋區英士路192號5樓），聯絡電話：(02)7716-3667分機15-22"],
+      ["where", "ntForeign", "欲臨櫃辦理者請自行備妥身分證正本及正反面影本、相關文件正本及影本"],
+      ["where", "ntForeign", "郵寄地址：220新北市板橋區英士路192之1號 新北市政府高齡長期照顧處收(信封上請註明「申請外籍看護工專用」)"],
+      ["where", "ntForeign", "*非申請人親洽需檢附委託書"],
+      ["prep", "ntForeign", "01申請聘僱外籍看護工基本資料傳遞單(11501起適用)"],
+      ["prep", "ntForeign", "因應新制，自115年1月1日起適用新版求才登記表、委託書及切結書，舊版本將不受理，請使用新版本申請。"],
+      ["prep", "ntForeign", "03委託書"],
+      ["prep", "ntForeign", "04切結書"],
+      ["prep", "ntForeign", "05相關身分證件影本備查單"],
+      ["prep", "ntForeign", "06病症暨失能診斷證明書(1121015起適用)"],
+      ["prep", "ntForeign", "多元認定免經病症暨失能診斷證明書專業評估（D、Q、E、J、K、R、S、T、V、U類）：請郵寄或攜帶相關文件至新北市政府高齡長期照顧處提出申請"],
+      ["phones", "ntForeign", "辦理外籍看護工相關業務時間：週一至週五08:30-12:30及13:30-17:30（國定假日除外）"],
+      ["phones", "ntForeign", "聯絡電話：(02)7716-3667分機15-22"],
+      ["who", "ntForeign", "聯絡電話(02)77163667轉15-22(外勞業務組)"],
+      ["more later", "ntForeign", "服務對象：實際居住在本 市，且符合下列條件之一者：全癱無法自行下床需24小時使用呼吸器或維生設備植物人領有極重度身心障礙手冊者"],
+      ["more", "ntForeign", "上述診斷書與病歷摘要，需於申請日起3個月內提出到宅評估"],
+      ["more", "ntForeign", "出診訪視費(1名醫師及另1名醫事人員)：2000元評估鑑定費：病症暨失能診斷證明書500元及巴氏量表或 CDR量表500元交通費：來回計程車資，實支實付。"],
+      ["more", "ntBa", "聘僱外國人從事家庭幫傭工作、家庭看護工作、中階技術家庭看護工作或依其他法令規定不得重複領取照顧服務補助者，不符合居家服務補助對象。"],
+      ["more", "ntBc", "可使用家庭托顧服務，惟其給付額度仍僅給付「照顧及專業服務額度」之30%。"],
+      ["more", "ntS", "聘僱外籍看護工家庭短期替代照顧服務(S碼)"],
+    ],
+    disability_cert: [
+      ["what", "ntCert", "經衛生福利部指定醫院合格醫師鑑定，符合身心障礙證明核發標準者。"],
+      ["first step1 url", "ntCert", "https://dpws.sfaa.gov.tw/online_apply.jsp"],
+      ["step1 where later", "ntCert", "1.檢附應備文件至各區公所領取1份身心障礙鑑定表2.至合格指定醫療院所申請鑑定"],
+      ["where", "ntCert", "交付方式：戶籍地區公所發放"],
+      ["prep", "ntCert", "一、申請人之國民身分證正背面影本（未滿14歲未請領國民身分證者檢附戶口名簿）。二、申請人之3個月內1吋半身照片3張。三、申請人印章。"],
+      ["phones", "ntCert", "聯絡電話:(02)2960-3456 分機3620、3792、3644；(02)29597121分機19、22"],
+      ["who", "ntCert", "承辦單位:新北市政府社會局身心障礙福利科"],
+      ["later", "ntCert", "處理期限：30天備 註：*處理天數係自申請人至醫院完成鑑定流程後，醫院將鑑定表送出至新北市政府衛生局起算。*另區公所完成身心障礙證明製作後尚需7日進行通知或郵寄發放。"],
+      ["more", "ntCert", "七、如欲申請到宅鑑定，請攜帶足資證明(1)全癱無法自行下床、(2)需二十四小時使用呼吸器或維生設備、(3)長期重度昏迷或(4)其他特殊困難"],
+    ],
+    residential: [
+      ["what step1 more", "ntRes", "新北市住宿式機構名冊請參考附件"],
+      ["step1 more", "ntRes", "衛福部公告全國資料(另開新頁)"],
+      ["more", "ntRes", "https://1966.gov.tw/LTC/cp-6443-71027-207.html"],
+      ["what later", "n1966Res", "針對符合資格之住宿式機構住民提供補助"],
+    ],
+    dementia_dx: [
+      ["what who later", "ntDmContact", "單一服務聯繫窗口1966"],
+      ["first step1 phones", "ntDmContact", "單一服務聯繫窗口1966"],
+      ["step1 who", "ntDmCc", "失智共照中心綠色通道諮詢專線"],
+      ["step1 later", "ntDmHosp", "失智確診醫院"],
+      ["more", "ntDmHosp", "失智確診醫院"],
+      ["more", "ntDmCc", "失智共照中心綠色通道諮詢專線"],
+      ["more", "ntDmContact", "單一服務聯繫窗口1966"],
+    ],
+    special_allowance: [
+      ["what", "ntAllow", "補助金額：符合資格者每月補助照顧者5,000元。二、每月津貼於次月20日撥入照顧者郵局帳戶內。"],
+      ["first step1 where", "ntAllow", "1.至本市境內各區公所提出申請，送府審核。"],
+      ["phones", "ntAllow", "連絡電話：本市境內1999，(02)2960-3456 # 3745"],
+      ["prep", "ntAllow", "一、新北市○○區中低收入老人特別照顧津貼申請表【(民)表一】。二、新北市政府長期照顧服務申請書【(民)表二】。三、新北市政府查調戶籍資料申請授權書【(民)表三】。四、照顧者郵局存簿封面影本。"],
+      ["who later", "ntAllow", "2.經本府長期照顧管理中心各分站之評估人員作失能評估。"],
+      ["who later", "ntAllow", "1.將審查結果函知民眾。2.經審查符合補助資格者，本補助款項由本府逕撥匯至申請人帳戶。"],
+      ["later more", "ntAllow", "受照顧者失能程度經本府指定或委託之評估單位人員作日常生活活動功能量表評估為重度以上，且實際由家人照顧。"],
+      ["later", "ntAllow", "每月津貼於次月20日撥入照顧者郵局帳戶內"],
+      ["more", "ntAllow", "一、受照顧者須領有中低收入老人生活津貼。二、受照顧者未接受機構收容安置、居家服務、未僱用看護(傭)"],
+      ["more", "ntAllow", "(一)年滿16歲，未滿65歲"],
+      ["more", "ntAllow", "(三)未從事全時工作，且實際負責照顧受照顧者。(四)與受照顧者設籍及實際居住於本市。"],
+      ["more", "ntAllow", "處理期限：30天"],
+    ],
+    bracelet: [
+      ["what fee", "ntBr", "凡實際居住本市患有智障、自閉症、失智症等心智障礙者或有走失之虞者，皆可免費提出申請一具特殊編號之手鍊，走失時，可藉由該編號向社會局查詢家屬之連絡方式。"],
+      ["first step1 url", "ntBr", "預防走失手鍊"],
+      ["step1 where", "ntBr", "1.臨櫃申請：辦理窗口有新北市各區公所、地區社會福利中心及新北市政府聯合服務中心。2.郵寄申請：寄件地址為新北市政府社會局身心障礙福利科(新北市板橋區中山路一段161號1樓)"],
+      ["prep", "ntBr", "一、申請表。二、身分證影本。"],
+      ["phones", "ntBr", "諮詢電話(02)29603456分機3619"],
+      ["who", "ntBr", "承辦單位:新北市政府社會局身心障礙福利科"],
+      ["later", "ntBr", "交付方式：臨櫃或郵寄領取處理期限：7天備 註：處理期限：臨櫃辦理:隨到隨辦。郵寄辦理:7天。"],
+      ["more", "ntBr", "系統代為查調，申請人免自行檢附之文件：※戶籍謄本。※身心障礙者證明。"],
+      ["more", "ntBr", "凡實際居住本市患有智障、自閉症、失智症等心智障礙者或有走失之虞者"],
+    ],
+    fingerprint: [
+      ["what more", "ntFp", "為有可能迷路走失的長者提供免費的指紋建檔辨識服務，之後如果走失，就可以藉由指紋檔案辨識身份、住址，快速聯繫家屬尋回。"],
+      ["first step1 where", "ntFp", "１．直接到警察局鑑識中心或各分局偵查隊現場申請辦理。"],
+      ["step1 phones who", "ntFp", "聯絡電話：新北市政府警察局刑事鑑識中心 -電話 02-80725454 分機4246"],
+      ["prep", "ntFp", "1.本人及申請人身分證2.本人戶口名簿或殘障手冊"],
+      ["later", "ntFp", "直接到警察局鑑識中心或各分局偵查隊現場申請辦理。"],
+      ["more", "ntFp", "申請資格: 設籍新北市，50歲以上身心障礙、或有可能走失的長者。"],
+      ["more", "ntFp", "２．向社服團體、社團報名，累計10人以上，由警察局派員前往辦理捺印。３．老人照護機構，如八里療養院等，如果有10人以上同意建檔，只要先與本中心聯絡安排個統一時間及地點，本中心將派員前往該地點協助捺印。"],
+    ],
+    gps: [
+      ["what", "ntGps", "適合遠距評估之輔具項目:■帶輪型助步車■移位類輔具■行動電話機-具雙向即時影像傳輸功能型■個人衛星定位器"],
+      ["first step1 phones who", "ntGps", "請來電預約 蘆洲中心(02)8286-7045#9(總機) 、新店中心(02)2912-1911#9(總機)或是透過APP線上申請"],
+      ["step1", "ntGps", "遠距評估需先提前預約時間，主要使用通訊軟體LINE，以通話、視訊方式進行遠距評估"],
+    ],
+    home_medical: [
+      ["what who more", "ntMed", "由醫師開立長期照護醫師意見書，提出長照醫事照護意見，並由醫師及護理師(個案管理師)進行失能個案健康及慢性病管理"],
+      ["more", "ntMed", "經縣市照管中心評估，長照需要等級第 2 級至第 8 級並使用或預期使用長期照顧服務申請及給付辦法照顧組合之居家失能者。"],
+      ["more", "ntMed", "特約單位名冊請點我[https://www.careyou.ntpc.gov.tw/w/agecare/unit]"],
+    ],
+  },
+};
+/* 展開成每個縣市每項服務的 cite 清單：[{ fields, url, quote }] */
+SVCS.forEach((s) => ["taipei", "newtaipei"].forEach((c) => {
+  const raw = (CITES_RAW[c] || {})[s.id] || [];
+  s.city[c].cite = raw.map(([f, k, q]) => { if (!CITE_URL[k]) throw new Error("CITE_URL 沒有 " + k); return { fields: f.split(" "), url: CITE_URL[k], quote: q }; });
+}));
+/*CITES_END*/
+/*COPY_END L1560-L1984*/
+
+/*COPY_BEGIN care-list L1986-L2114 補助試算與長照細項*/
+/* ===== 長照服務細項與補助試算（研究者 2026-11-08，內容正本：docs/長照服務細項_白話介紹與試算_草稿_2026-11-08.md） =====
+   LTC_RATES：試算用的全部金額與比例，只放草稿裡的數字。
+   出處：長照服務細項草稿表 2-x；之後改讀 data/collection/tables/
+   表 2-1 每月額度；表 2-2 自付比例（附表五，照顧及專業服務）；表 2-4 日間照顧、家庭托顧全日單價；表 2-5 居家常用單價；
+   外看家庭額度 30%：辦法第 10 條（草稿 2.6 節決定 3）。 */
+const LTC_RATES = {
+  source: "出處：長照服務細項草稿表 2-x；之後改讀 data/collection/tables/",
+  /* 表 2-2（附表五，辦法第 14 條身分別）：第一類（列冊低收入戶、中低收入戶）0、第二類（領中低收入老人生活津貼第二款或身障生活補助）5、第三類（一般戶）16 */
+  copayPct: { class1: 0, class2: 5, class3: 16 },
+  /* 表 2-1：照顧及專業服務每月額度 */
+  quota: { 2: 10020, 3: 15460, 4: 18580, 5: 24100, 6: 28070, 7: 32090, 8: 36180 },
+  foreignQuotaPct: 30,
+  /* 表 2-4：全日單價（含自付） */
+  dayFull: { 2: 675, 3: 840, 4: 920, 5: 1045, 6: 1130, 7: 1210, 8: 1285 },
+  familyFull: { 2: 625, 3: 760, 4: 785, 5: 880, 6: 960, 7: 980, 8: 1040 },
+  /* 表 2-5：居家常用項目，每次單價 */
+  home: [["BA01", "基本身體清潔", 260], ["BA05", "餐食照顧", 310], ["BA07", "協助沐浴及洗頭", 325], ["BA14", "陪同就醫", 685]],
+};
+const LEVELS = [2, 3, 4, 5, 6, 7, 8];
+/* 選項文字照辦法第 14 條改成照顧者看得懂的說法；第三個欄位是算式下方「以 X 計算」用的短名稱 */
+const IDENT_OPTS = [["unknown", "不知道", "一般戶"], ["class1", "家裡是低收入戶或中低收入戶（第一類，自付 0）", "低收入戶、中低收入戶（第一類）"],
+  ["class2", "長輩領中低收入老人生活津貼或身心障礙者生活補助（第二類）", "領津貼或身障生活補助者（第二類）"], ["class3", "以上都不是（一般戶，第三類）", "一般戶（第三類）"]];
+const IDENT_NOTE = "領津貼的人有一部分屬第一類、不用付，實際以照管中心認定為準。";
+/* 不知道身分就用一般戶（草稿 2.6 節決定 2） */
+const identPct = (ident) => LTC_RATES.copayPct[ident === "unknown" ? "class3" : ident];
+/* 自付金額小數點後無條件捨去（附表五備註）；用整數運算避免浮點誤差 */
+const copay = (price, ident) => Math.floor((price * identPct(ident)) / 100);
+const money = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const quotaOf = (lv, foreign) => (foreign ? Math.floor((LTC_RATES.quota[lv] * LTC_RATES.foreignQuotaPct) / 100) : LTC_RATES.quota[lv]);
+
+/* 長照服務逐項介紹：每項四件事（我能不能申請、怎麼申請、要不要錢、具體多少錢），「能幫你做什麼」只寫一句。
+   文字與數字照草稿第一部分。rows 是 SVCS 裡的長照服務，extra 是草稿有、但不在 16 項服務清單裡的兩項（小規模多機能、專業服務）。
+   city 底下放兩市不同的欄位（怎麼申請、要不要錢、具體多少錢、能不能申請的補充）。 */
+const COMMON_CAN = "年滿 65 歲（原住民 55 歲）、領有身心障礙證明、確診失智症，或符合急性後期整合照護收案條件的人，經照管專員到家評估，長照需要等級 2 級以上，就可以申請。等級要評估後才知道。";
+const COMMON_HOW = "先申請長照：線上申請，或打 1966。照管專員到家評估後，個管師和你討論要用哪些服務，再連結服務單位。";
+/* 研究者 2026-11-08：長照細項分三層。
+   區塊開頭講一次共用的條件（COMMON_CAN_SHORT）、三步流程（LTC_FLOW）、三種身分的自付比例；
+   每項服務第一層（不用點）是名稱＋一句話（SVCS 的 what 或 LTC_INFO 的 what）＋一般戶自付範圍（pay）；
+   第二層（點開）是四行短答 short（每行 30 字以內，只寫這項跟其他服務不同的地方）＋「算我家要付多少」（key 是試算裡的列，空字串＝試算沒有這項）；
+   第三層「看細節」是 can／how／cost／price 的完整文字、extras 與資料來源。
+   foreignOk：有外籍看護也可以用的服務，第一層顯示綠色提示（只在答了「有外籍看護」時）。 */
+const COMMON_CAN_SHORT = "年滿 65 歲（原住民 55 歲）、有身心障礙證明、確診失智，或符合急性後期整合照護的人，經評估為 2 級以上就能申請。";
+const LTC_FLOW = ["申請", "照管專員到家評估", "跟個管師選服務"];
+/* 研究者 2026-11-08：「長照等級」「2 級以上」保留原詞，頁面上出現時要附這段說明。
+   出處：長期照顧服務申請及給付辦法第 3 條（照管中心評估失能程度後決定長照需要等級）、第 7 條（分第一級至第八級；第一級為身體或心智未失能者；第二級至第八級者依本辦法給予長照服務）、附表二（各級每月額度）。 */
+const GRADE_HELP = "長照需要等級分成第 1 級到第 8 級，由照管中心評估失能程度後決定。第 1 級是身體或心智沒有失能；第 2 級以上才能使用長照服務，級數越高，每月可用的額度越多。等級要評估後才知道。";
+const GRADE_RE = /長照等級|長照需要等級|\d\s*級/;
+const FOREIGN_OK = "有外籍看護也可以用";
+const rangeText = (nums) => `${money(Math.min(...nums))}～${money(Math.max(...nums))} 元`;
+/* 一般戶（第三類）自付範圍：數字全部從 LTC_RATES 算，不手寫 */
+const homeCopay = (code) => copay(LTC_RATES.home.find((r) => r[0] === code)[2], "class3");
+const PAY = {
+  day: rangeText(LEVELS.map((n) => copay(LTC_RATES.dayFull[n], "class3"))),
+  family: rangeText(LEVELS.map((n) => copay(LTC_RATES.familyFull[n], "class3"))),
+  home: rangeText(LTC_RATES.home.map(([, , price]) => copay(price, "class3"))),
+};
+const LTC_INFO = {
+  home_care: {
+    key: "home", pay: "一次約 " + PAY.home,
+    short: { can: "有外籍看護就不能用，空窗期例外", how: "跟個管師說需要，排進照顧計畫", cost: "要付一部分，一般戶 16%", price: `洗澡一次約 ${homeCopay("BA07")} 元，陪同就醫約 ${homeCopay("BA14")} 元` },
+    can: COMMON_CAN + "家裡聘有外籍看護時，不能使用居家服務；外看空窗期例外。",
+    how: COMMON_HOW + "到家的內容和次數，寫進個管師擬的照顧計畫。",
+    cost: "要付一部分，一般戶 16%；領中低收入老人生活津貼或身障生活補助的人 5%；低收入戶、中低收入戶不用付。額度內長照付其餘。",
+    price: "每次服務的價格與一般戶自付：協助沐浴及洗頭 325 元，自付 52 元；餐食照顧 310 元，自付 49 元；基本身體清潔 260 元，自付 41 元；陪同就醫 685 元，自付 109 元（自家出門 1.5 小時內，不含交通工具費用）。領中低收入老人生活津貼或身障生活補助的人付 5%，例如協助沐浴及洗頭自付 16 元；低收入戶、中低收入戶不用付。",
+    extras: [["到宅沐浴車", "專用車開到家門口，在家裡幫長輩做全身沐浴，適合臥床或移位困難的人。評估為 5 至 8 級才能用，第二型另要有留置管路、呼吸器、燒燙傷或三級傷口；外看家庭也可以用，額度 30%。向個管師提出。一般戶付 16%：第一型一次 2,200 元，自付 352 元；第二型一次 2,500 元，自付 400 元。"]],
+    src: "https://1966.gov.tw/LTC/cp-6451-69935-207.html" },
+  day_care: {
+    key: "day", pay: "一天約 " + PAY.day, foreignOk: FOREIGN_OK + "：每月額度是一般的 30%",
+    short: { can: "有外籍看護也能用，額度 30%", how: "評估通過後，和個管師選日照中心", cost: "一般戶 16%；接送、餐費另計", price: "全日一天約 " + PAY.day + "，依等級" },
+    can: COMMON_CAN + "家裡聘有外籍看護也可以用，每月額度是一般的 30%。",
+    how: COMMON_HOW + "評估通過後，和個管師選日照中心。",
+    cost: "要付一部分，一般戶 16%；領中低收入老人生活津貼或身障生活補助的人 5%；低收入戶、中低收入戶不用付。接送另計；餐費等另收，各家日照中心不同，參觀時可以問。",
+    price: "全日一次的自付（一般戶）：2 級 108 元、3 級 134 元、4 級 147 元、5 級 167 元、6 級 180 元、7 級 193 元、8 級 205 元。半日約一半，例如 2 級 54 元。領中低收入老人生活津貼或身障生活補助的人付 5%，例如 2 級全日 33 元；低收入戶、中低收入戶不用付。",
+    src: "https://1966.gov.tw/LTC/cp-6451-69935-207.html" },
+  family_care: {
+    key: "family", pay: "一天約 " + PAY.family, foreignOk: FOREIGN_OK + "：每月額度是一般的 30%",
+    short: { can: "有外籍看護也能用，額度 30%", how: { taipei: "先打電話預約參訪托顧家庭，再申請評估", newtaipei: "評估通過後，和個管師選托顧家庭" }, cost: "一般戶 16%；接送另計", price: "全日一天約 " + PAY.family + "，依等級" },
+    can: COMMON_CAN + "家裡聘有外籍看護也可以用，每月額度是一般的 30%。",
+    how: { taipei: "臺北市要先打電話給社會局委託單位（社團法人中華民國士林靈糧堂社會福利協會 02-2893-0563），參訪托顧家庭；需要時再向長期照顧管理中心申請評估。", newtaipei: COMMON_HOW + "評估通過後，和個管師選托顧家庭。" },
+    cost: "要付一部分，一般戶 16%；領中低收入老人生活津貼或身障生活補助的人 5%；低收入戶、中低收入戶不用付。接送另計。",
+    price: "全日一次的自付（一般戶）：2 級 100 元、3 級 121 元、4 級 125 元、5 級 140 元、6 級 153 元、7 級 156 元、8 級 166 元。半日約一半，例如 2 級 50 元。",
+    src: "https://1966.gov.tw/LTC/cp-6451-69935-207.html" },
+  respite: {
+    key: "", pay: "日照中心喘息全日一次 200 元", foreignOk: FOREIGN_OK + "：外看休假或請假期間",
+    short: { can: "要有家庭照顧者；外看休假或請假時可用", how: "需要時向個管師提出，由個管師連結服務", cost: "要付一部分，一般戶 16%", price: "日照中心喘息全日一次 200 元" },
+    can: COMMON_CAN + "家裡要有家庭照顧者或其他可協助照顧的人。外看家庭：外看休假或請假時可以申請。",
+    how: "先申請長照：線上申請，或打 1966。需要喘息時向個管師提出，由個管師連結服務單位。",
+    cost: "要付一部分，一般戶 16%；領中低收入老人生活津貼或身障生活補助的人 5%；低收入戶、中低收入戶不用付。",
+    price: "每年額度：2 至 6 級 32,340 元，7、8 級 48,510 元。一般戶自付：日照中心喘息全日一次 1,250 元，自付 200 元（含交通接送）；半日 625 元，自付 100 元；機構住宿式每 24 小時 2,310 元，自付 369 元；居家喘息每 2 小時 770 元，自付 123 元；巷弄長照站每小時 170 元，自付 27 元。領中低收入老人生活津貼或身障生活補助的人付 5%，例如日照中心喘息全日 62 元；低收入戶、中低收入戶不用付。",
+    src: "https://1966.gov.tw/LTC/cp-6454-70075-207.html" },
+  aids_ltc: {
+    key: "", pay: "一般戶付 30%，每 3 年額度 40,000 元", foreignOk: FOREIGN_OK,
+    short: { can: { taipei: "要住在臺北市；外看家庭也能用", newtaipei: "要住在新北市；外看家庭也能用" }, how: "先請輔具中心評估，再到特約門市買", cost: "要付一部分，一般戶 30%", price: "每 3 年額度 40,000 元，馬桶增高器自付 360 元" },
+    can: { taipei: COMMON_CAN + "另外要居住在臺北市。外看家庭也可以用。", newtaipei: COMMON_CAN + "另外要實際居住在新北市。外看家庭也可以用。" },
+    how: "先取得長照等級。需要評估的輔具，先請輔具中心評估、開出評估報告書，再到特約門市購買或租賃，只付自付額。要先通過審核再買，先買通常拿不到補助。居家無障礙改善要附住宅證明。",
+    cost: "要付一部分，一般戶 30%；領中低收入老人生活津貼或身障生活補助的人 10%；低收入戶、中低收入戶不用付。單項價格超過上限的部分全額自付。",
+    price: "每 3 年的額度：第一組 40,000 元，依價目表；第二組 60,000 元，只能用指定項目（居家無障礙三年內最多 20,000 元），兩組擇一。一般戶自付例：馬桶增高器上限 1,200 元，自付 360 元；輪椅 A 款上限 3,500 元，自付 1,050 元；可動式扶手上限 3,600 元，自付 1,080 元。低收入戶、中低收入戶不用付。",
+    src: "https://1966.gov.tw/LTC/cp-6453-69940-207.html" },
+  transport: {
+    key: "", pay: { taipei: "就醫交通自付車資 30%，每月補助上限 1,680 元", newtaipei: "就醫交通自付車資 27%，每月補助上限 1,840 元" },
+    short: { can: "只能用在就醫、復健、透析的往返", how: { taipei: "評估通過後，至遲前一日用預約平台訂車", newtaipei: "評估通過後，乘車前 3 至 14 日預約" }, cost: { taipei: "就醫交通一般戶付 30%", newtaipei: "就醫交通一般戶付 27%" }, price: { taipei: "每月補助上限 1,680 元", newtaipei: "每月補助上限 1,840 元" } },
+    can: COMMON_CAN + "就醫交通限用在往返醫療院所就醫、定期復健或透析治療；去日照、托顧家庭的社區交通由該單位安排。",
+    how: { taipei: "評估通過後用預約平台訂車：https://tpeltct.dosw.gov.taipei/ ，或 LINE 官方帳號 @taipeicareride，至遲使用前一日預約。", newtaipei: "評估通過後用預約網站 https://www.ntpc.ltc-car.org/ 或官方 LINE 預約，乘車前 3 至 14 日預約。" },
+    cost: { taipei: "要付一部分。就醫交通在臺北市：一般戶付 30%；領中低收入老人生活津貼或身障生活補助的人 10%；低收入戶、中低收入戶不用付；超出每月額度的部分自己付。社區式交通一般戶付 16%。",
+      newtaipei: "要付一部分。就醫交通在新北市：一般戶付 27%；領中低收入老人生活津貼或身障生活補助的人 9%；低收入戶、中低收入戶不用付；超出每月額度的部分自己付。社區式交通一般戶付 16%。" },
+    price: { taipei: "就醫交通每趟車資依臺北市政府訂的計程車日間費率 1.2 倍計價，乘車前報價；共乘全程車資再乘以 66 折；每月補助上限 1,680 元。一般戶每趟自付車資的 30%。社區式交通每趟 115 元，一般戶自付 18 元。",
+      newtaipei: "就醫交通每月補助上限 1,840 元，一般戶每趟自付車資的 27%。社區式交通每趟 115 元，一般戶自付 18 元。" },
+    src: "https://1966.gov.tw/LTC/cp-6452-69937-207.html" },
+  /* 以下兩項不在 16 項服務清單裡，只在長照卡裡介紹 */
+  small_multi: { name: "小規模多機能", topic: "白天有人照顧", what: "白天去日照，臨時需要時可以住一晚。",
+    key: "", pay: "白天同日間照顧；夜間住宿一次 320 元",
+    short: { can: "沒有額外條件；夜間住宿每月最多 15 天", how: "向個管師提出，評估通過後安排", cost: "白天同日照；夜間住宿算喘息 16%", price: "夜間住宿一次 320 元" },
+    can: COMMON_CAN,
+    how: COMMON_HOW,
+    cost: "要付一部分。白天部分按日間照顧計價；夜間住宿算喘息，一般戶 16%。",
+    price: "白天的自付同日間照顧。夜間住宿（下午 6 點到翌日上午 8 點，含交通接送）一次 2,000 元，一般戶自付 320 元；每個月最多 15 天可以夜間住宿。",
+    src: "https://1966.gov.tw/LTC/cp-6451-69935-207.html" },
+  professional: { name: "專業服務", topic: "其他", what: "物理治療師、職能治療師、護理師、營養師等專業人員到家，短期密集教你和長輩怎麼照顧。",
+    key: "", pay: "一組（2 至 6 次）約 320～1,440 元", foreignOk: FOREIGN_OK,
+    short: { can: "有外籍看護也能用", how: "已在用長照的人，直接向個管師提出", cost: "要付一部分，一般戶 16%", price: "困擾行為照護 3 次一組，自付 720 元" },
+    can: COMMON_CAN + "外看家庭也可以用。",
+    how: "先申請長照；已經在使用長照的人，直接向個管師提出。同一個目標不超過 12 次，6 個月內完成。",
+    cost: "要付一部分，一般戶 16%；領中低收入老人生活津貼或身障生活補助的人 5%；低收入戶、中低收入戶不用付。給付金額已含自付的部分。",
+    price: "以一組計價，一般戶自付：日常生活功能復能 3 次 4,500 元，自付 720 元；營養照護 3 次 4,500 元，自付 720 元；進食與吞嚥照護 6 次 9,000 元，自付 1,440 元；困擾行為照護 3 次 4,500 元，自付 720 元（失智症家庭常見）；居家環境安全規劃 2 次 2,000 元，自付 320 元；居家護理指導 4 次 6,000 元，自付 960 元。領中低收入老人生活津貼或身障生活補助的人付 5%，例如日常生活功能復能一組 225 元；低收入戶、中低收入戶不用付。",
+    src: "https://1966.gov.tw/LTC/cp-6451-70123-207.html" },
+};
+/* 長照卡裡額外列出的兩項，插在居家、日照、家托這一組的後面 */
+const LTC_EXTRA_IDS = ["small_multi", "professional"];
+const cityPick = (v) => (v && typeof v === "object" ? v[state.city] || v.taipei : v);
+/*COPY_END L1986-L2114*/
+
+/*COPY_BEGIN care-list L2128-L2132 服務查找*/
+const byId = Object.fromEntries(SVCS.map((s) => [s.id, s]));
+/* 該服務在目前縣市的欄位；沒有資料的縣市回傳空物件，畫面就不顯示那些欄位 */
+const cd = (s) => (s.city && s.city[state.city]) || {};
+/* 一句說明：該市有自己的寫法就用該市的，否則用全國相同的 */
+const whatOf = (s) => cd(s).what || s.what;
+/*COPY_END L2128-L2132*/
+
+/*COPY_BEGIN care-list L2143-L2148 名單出處與備援電話*/
+const UNITS_SRC = {
+  taipei: { label: "臺北市失智症服務網通訊錄", url: "https://dementia.gov.taipei/Content_List.aspx?n=A7DEE678596F57AE", checked: "2026-11-01" },
+  newtaipei: { label: "新北市失智症共照網共照中心名單", url: "https://www.missing.ntpc.gov.tw/w/missing/source_20120416235343870?id=20120415313604038", checked: "2026-11-08" },
+};
+const SRC_1966 = { label: "衛福部 1966 長照服務", url: "https://1966.gov.tw/LTC/cp-6451-69935-207.html", checked: "2026-11-07" };
+const TEL_BACKUP = { taipei: { n: "1999 轉 1875", tel: "1999,1875" }, newtaipei: { n: "1966", tel: "1966" } };
+/*COPY_END L2143-L2148*/
+
+/*COPY_BEGIN care-list L2150-L2234 題目、跳題、結果判定*/
+/* ===== 回答幾題：題目、跳題、判定結果 ===== */
+/* 插畫：unDraw（undraw.co/license），檔案在 isupport-v3/public/illustrations/。沒有圖的題目用 Lucide 圖示 */
+const QS = {
+  stage: { section: "目前進度", title: "目前進行到哪一步？",
+    opts: [["none", "還沒申請長照"], ["waiting", "已申請，在等評估"], ["cm", "已經有個管師"], ["unsure", "不確定"]],
+    impact: "決定現在要聯絡誰", illus: "form-q-ltc", icon: "clipboard-check",
+    fact: "申請長照後，照管專員會到家裡評估，評估後才知道能用哪些服務。" },
+  dx: { section: "確診狀況", title: "長輩有沒有確診失智？",
+    opts: [["confirmed", "已確診"], ["suspect", "還沒確診，但懷疑"], ["unsure", "不確定"], ["none", "沒有懷疑"]],
+    impact: "決定先找失智資源，還是申請長照", illus: "form-q-dx", icon: "stethoscope", fact: "" },
+  life: { section: "日常生活", title: "洗澡、穿衣、上廁所、走路，長輩需要別人幫忙嗎？",
+    opts: [["most", "大部分需要"], ["some", "有些需要"], ["rarely", "幾乎不用"], ["unsure", "不確定"]],
+    impact: "決定走長照申請，還是先找失智據點、共照中心", illus: "form-q-life", icon: "users", fact: "" },
+  inpatient: { section: "住院", title: "長輩現在住院中嗎？", noSkip: true,
+    opts: [["yes", "是"], ["no", "否"]],
+    impact: "住院中可以請醫院的出院準備小組協助", illus: "form-q-hospital", icon: "clipboard-check", fact: "" },
+  elder: { section: "長輩條件", title: "長輩符合哪些條件？", multi: true, hint: "可以複選。",
+    opts: [["age65", "65 歲以上"], ["indigenous", "原住民，55 歲以上"], ["cert", "領有身心障礙證明"], ["none", "都不是"], ["unsure", "不確定"]],
+    impact: "判斷是否屬於長照的申請對象", illus: "form-q-elder", icon: "users",
+    fact: "長照服務的對象包含 65 歲以上、原住民 55 歲以上、領有身心障礙證明者，以及失智症者。" },
+  city: { section: "居住地", title: "住在哪個縣市？", select: true, noSkip: true,
+    impact: "決定申請網址、電話與附近的單位", illus: "form-q-residence", icon: "map-pin",
+    fact: "雙北的長照申請、電話與單位名單各不相同。" },
+};
+const OPT_ICON = {
+  stage: { none: "circle-x", waiting: "clipboard-check", cm: "user-check", unsure: "circle-help" },
+  dx: { confirmed: "clipboard-check", suspect: "search", unsure: "circle-help", none: "circle-x" },
+  life: { most: "user-x", some: "circle-minus", rarely: "circle-check", unsure: "circle-help" },
+  inpatient: { yes: "circle-check", no: "circle-x" },
+  elder: { age65: "user-check", indigenous: "users", cert: "clipboard-check", none: "circle-x", unsure: "circle-help" },
+};
+/* 答案摘要的文字 */
+const SUM = {
+  city: Object.fromEntries(CITY_ORDER.map((c) => [c, CITY[c].name])),
+  stage: { none: "還沒申請長照", waiting: "已申請、在等評估", cm: "已經有個管師", unsure: "不確定進行到哪一步" },
+  dx: { confirmed: "已確診失智", suspect: "懷疑失智、還沒確診", unsure: "不確定有沒有確診", none: "沒有懷疑失智" },
+  life: { most: "日常生活大部分需要人幫忙", some: "日常生活有些需要人幫忙", rarely: "日常生活幾乎不用人幫忙", unsure: "不確定日常生活需不需要人幫忙" },
+  inpatient: { yes: "目前住院中", no: "目前沒有住院" },
+  elder: { age65: "長輩 65 歲以上", indigenous: "長輩是原住民、55 歲以上", cert: "長輩領有身心障礙證明", none: "長輩不屬於這幾種身分", unsure: "不確定長輩符合哪些條件" },
+};
+const SKIP_Q = { stage: "目前進度", dx: "確診狀況", life: "日常生活", elder: "長輩條件" };
+const ID_PICK = ["age65", "indigenous", "cert"];
+
+/* 哪些題目會出現（純函式，只看已經有的答案）。
+   第 1 題一定問；已有個管師直接到結果；已申請在等評估只再問縣市；其餘（還沒申請、不確定、跳過）依序問確診、日常生活。
+   第 4 題（住院）在日常生活不是「幾乎不用」時問；第 5 題（長輩條件）在需要幫忙、沒確診、沒住院時問。 */
+function seqFor(a) {
+  a = a || {};
+  const q = ["stage"];
+  if (a.stage === "cm") return q;
+  if (a.stage === "waiting") { q.push("city"); return q; }
+  q.push("dx", "life");
+  if (a.life !== "rarely") {
+    q.push("inpatient");
+    if (a.inpatient === "no" && (a.life === "most" || a.life === "some") && a.dx !== "confirmed") q.push("elder");
+  }
+  q.push("city");
+  return q;
+}
+const stageNorm = (a) => (["none", "waiting", "cm"].includes((a || {}).stage) ? a.stage : "unsure");
+/* 確診題：跳過與不確定都照「懷疑」處理 */
+const dxNorm = (a) => ((a || {}).dx === "confirmed" ? "confirmed" : (a || {}).dx === "none" ? "none" : "suspect");
+const lifeNorm = (a) => (["most", "some", "rarely"].includes((a || {}).life) ? a.life : "unsure");
+/* 結果判定（純函式）：回傳 FEATURE-MAP 結果表的列號 1～12，每組答案只落到一列。
+   跳過視為不確定：第 1 題照「還沒申請」；第 2 題照「懷疑」；第 3 題照「需要幫忙」問住院，沒住院直接到第 7 列；第 5 題不確定到第 12 列。
+   第 4 題沒問到（日常生活答「幾乎不用」）時不影響結果；複選的第 5 題，只要勾了任何一種身分就算屬於申請對象。 */
+function resolveResult(a) {
+  a = a || {};
+  const stage = stageNorm(a);
+  if (stage === "cm") return 1;
+  if (stage === "waiting") return 2;
+  const dx = dxNorm(a), life = lifeNorm(a);
+  if (life === "rarely") return dx === "confirmed" ? 3 : dx === "none" ? 5 : 4;
+  if (a.inpatient === "yes") return 6;
+  if (life === "unsure") return 7;
+  if (dx === "confirmed") return 8;
+  const el = Array.isArray(a.elder) ? a.elder : [];
+  if (ID_PICK.some((x) => el.includes(x))) return 9;
+  if (el.includes("unsure") || !el.includes("none")) return 12;
+  return dx === "none" ? 11 : 10;
+}
+/* 結果是共照中心或據點（第 3、4、10 列）時，居住地題加問行政區 */
+const needsDistrict = (a) => stageNorm(a) !== "cm" && [3, 4, 10].includes(resolveResult(a));
+function seqNow() { return seqFor(state.ans); }
+function answered(q) { const v = state.ans[q]; return Array.isArray(v) ? v.length > 0 : !!v; }
+/*COPY_END L2150-L2234*/
+
+/*COPY_BEGIN care-list L2249-L2250 居家服務空窗期例外*/
+/* 居家服務不能用（有外籍看護）的例外：空窗期視同沒聘。依據 docs/長照服務對象條件_查證_2026-11-08.md B6 */
+const HOME_CARE_GAP = "例外：申請外籍看護期間、外籍看護行蹤不明、轉換雇主、期滿離境、請假返鄉的空窗期，視同沒聘，出示相關證明文件就可以使用。";
+/*COPY_END L2249-L2250*/
+
+/*COPY_BEGIN care-list L2264-L2286 答案摘要與小工具*/
+/* 摘要：依出現的題目列出答案；跳過的題目顯示「未回答」＋「補答」（第三個欄位 true） */
+function summaryItems() {
+  const a = state.ans, out = [];
+  seqNow().forEach((q) => {
+    if (q === "city") {
+      if (answered("city")) out.push(["city", CITY[a.city].name + (needsDistrict(a) && a.district ? a.district : "")]);
+      return;
+    }
+    if (a[q] === undefined) return;
+    if (!answered(q)) { if (SKIP_Q[q]) out.push([q, SKIP_Q[q] + "：未回答", true]); return; }
+    out.push([q, q === "elder" ? a.elder.map((v) => SUM.elder[v]).join("、") : SUM[q][a[q]]]);
+  });
+  return out;
+}
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const openAttr = (k) => (state.open[k] ? " open" : "");
+const linkify = (s) => esc(s).replace(/https?:\/\/[^\s<>"）」，；、]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+const phoneStr = (p) => p.n + (p.note ? "（" + p.note + "）" : "");
+const phoneHtml = (p) => `<a href="tel:${esc(p.tel)}">${esc(p.n)}</a>${p.note ? "（" + esc(p.note) + "）" : ""}`;
+/* 把含連結的 HTML 片段轉成純文字：連結寫成「文字（網址）」，給分享與複製用 */
+const plain = (h) => String(h).replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g, "$2（$1）").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const aLink = (label, url) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+/*COPY_END L2264-L2286*/
+
+/*COPY_BEGIN care-list L2300-L2301 不放的服務*/
+/* FEATURE-MAP 結果頁各區塊「不放」：到宅醫療（臺北）、新北衛星定位器補助（官方沒有可執行入口）；營養餐飲本來就不在清單裡 */
+const NOT_LISTED = { taipei: ["home_medical"], newtaipei: ["gps"] };
+/*COPY_END L2300-L2301*/
+
+/*COPY_BEGIN care-list L2392-L2399 資料來源連結*/
+const SRC_NAME = { "dosw.gov.taipei": "臺北市社會局", "dementia.gov.taipei": "臺北市失智症服務網", "health.gov.taipei": "臺北市衛生局", "ltc.health.gov.taipei": "臺北市長照線上申請",
+  "orgvacinqusys.gov.taipei": "機構空位查詢網站", "1966.gov.tw": "衛福部長照 1966", "law.moj.gov.tw": "全國法規資料庫", "www.mol.gov.tw": "勞動部", "www.careyou.ntpc.gov.tw": "新北市高齡長期照顧處",
+  "service.ntpc.gov.tw": "新北市雲端櫃檯", "welfare.ntpc.gov.tw": "新北市社會局", "lkk.ntpc.gov.tw": "新北市高齡友善網", "atrc.aihsin.ntpc.gov.tw": "新北市輔具資源中心", "www.missing.ntpc.gov.tw": "新北市失智症共照網" };
+function srcLinks(c) {
+  const urls = [...new Set([c.src, ...(c.cite || []).map((x) => x.url)].filter(Boolean))], seen = {};
+  return urls.map((u) => { let h = ""; try { h = new URL(u).hostname; } catch (e) { /* 網址不合法就用預設名稱 */ } const n = SRC_NAME[h] || "官方頁面"; seen[n] = (seen[n] || 0) + 1; return aLink(n + (seen[n] > 1 ? " " + seen[n] : ""), u); });
+}
+const phonesHtml = (c) => (c.phones || []).map((p) => phoneHtml(p)).join("；");
+/*COPY_END L2392-L2399*/
+
+/*COPY_BEGIN care-list L2594-L2810 附近單位、括號白話、12 列結果*/
+/* 該縣市、行政區附近的單位，最多 3 家。kind：cc 共照中心、unit 據點 */
+function nearUnits(kind) {
+  const dist = state.ans.district || "";
+  if (!dist) return [];
+  if (state.city === "taipei") { const d = UNITS.taipei[dist]; return d ? d[kind].slice(0, 3) : []; }
+  return kind === "cc" ? UNITS.newtaipei.cc.filter((u) => u.district === dist).slice(0, 3) : [];
+}
+const telBackup = () => TEL_BACKUP[state.city] || TEL_BACKUP.taipei;
+/* 專有名詞第一次出現時加括號白話（研究者 2026-11-08：保留官方說法，打電話時會聽到；看不懂的人當場有解釋）。
+   標題、按鈕、連結、資料來源不加，從下一個出現的地方加；原本就接著括號的（例如「急性後期整合照護（PAC）」）不再加。 */
+const GLOSS = [
+  ["照管專員", "政府長照中心派來評估的人"],
+  ["個管師", "幫你排照顧計畫、聯絡服務的人"],
+  ["共照中心", "多在醫院裡，協助失智確診與照顧諮詢"],
+  ["據點", "社區裡的失智課程與活動場所"],
+  ["出院準備小組", "醫院裡安排出院後照顧的人員"],
+  ["PAC", "出院後短期的加強復健照護"],
+];
+const GLOSS_SKIP = "h1,h2,h3,h4,summary,a,button,label,option,select,.cite,.next-text";
+const glossed = (s, i, t) => s[i - 1] === "（" || s[i + t.length] === "（";
+/* 插入括號；原文詞後面接半形空格（例如「PAC 收案對象」）時拿掉空格 */
+const glossAt = (s, i, t, g) => s.slice(0, i + t.length) + "（" + g + "）" + s.slice(i + t.length).replace(/^ /, "");
+function glossText(s) {
+  for (const [t, g] of GLOSS) {
+    const i = s.indexOf(t);
+    if (i >= 0 && !glossed(s, i, t)) s = glossAt(s, i, t, g);
+  }
+  return s;
+}
+function glossDom(root) {
+  const done = new Set(), w = document.createTreeWalker(root, 4);
+  for (let n = w.nextNode(); n; n = w.nextNode()) {
+    if (n.parentElement && n.parentElement.closest(GLOSS_SKIP)) continue;
+    for (const [t, g] of GLOSS) {
+      if (done.has(t)) continue;
+      const i = n.data.indexOf(t);
+      if (i < 0) continue;
+      done.add(t);
+      if (!glossed(n.data, i, t)) n.data = glossAt(n.data, i, t, g);
+    }
+  }
+}
+const telLink = (p) => `<a href="tel:${esc(p.tel)}">${esc(p.n)}</a>`;
+function nearHtml(kind) {
+  const label = kind === "cc" ? "共照中心" : "據點", dist = state.ans.district || "", list = nearUnits(kind), tp = state.city === "taipei", src = UNITS_SRC[state.city];
+  let body;
+  if (list.length) {
+    body = `<ul>${list.map((u) => `<li><span class="near-name">${esc(u.name)}</span><a href="tel:${esc(u.tel)}">${esc(u.phone)}</a>${u.hours ? `<span class="hint">　服務時間：${esc(u.hours)}</span>` : ""}</li>`).join("")}</ul>` +
+      `<p class="cite">資料來源：${aLink(src.label, src.url)}，查核日 ${src.checked}。</p>`;
+  } else if (kind === "unit" && !tp) {
+    body = `<p>撥 1966 或共照中心詢問附近據點。</p>`;
+  } else if (kind === "cc" && !tp) {
+    body = `<p>名單裡這一區沒有共照中心，撥 1966 詢問負責的共照中心；全部共照中心見 ${aLink(src.label, src.url)}。</p>`;
+  } else {
+    body = `<p>這一區沒有列出${label}，撥 1999 轉 1875（臺北市失智症服務網單一窗口）詢問。</p>`;
+  }
+  const backup = list.length ? `<p class="hint" id="near-order">先打上面按鈕的那一家；${list.length > 1 ? "沒人接或不合適，再打其他家。都不合適，" : "沒人接或不合適，"}撥 ${telLink(telBackup())}${tp ? "（臺北市失智症服務網單一窗口）" : ""}。</p>` : "";
+  return `<section class="near r-sec" id="r-near" data-kind="${kind}"><h3>附近的失智${label}${dist ? "（" + esc(dist) + "）" : ""}</h3>${body}${backup}</section>`;
+}
+function nearCta(kind) {
+  const label = kind === "cc" ? "共照中心" : "據點", list = nearUnits(kind), tp = state.city === "taipei";
+  if (list.length) return { label: "打給" + label, kind: "tel", href: "tel:" + list[0].tel, who: list[0].name + "　" + list[0].phone };
+  const b = telBackup();
+  return { label: `撥打 ${b.n}，詢問附近的失智${label}`, kind: "tel", href: "tel:" + b.tel };
+}
+/* 同時可以做：懷疑或不確定失智時，聯絡共照中心協助確診（第 6、7、9、12 列）。
+   研究者 2026-11-08：同一頁電話太多看不出先打哪支，這裡只留一支並寫明順序；和主要按鈕同一支（新北第 7、12 列都是 1966）就不另列 */
+function dxCodo(mainTel) {
+  if (dxNorm(state.ans) !== "suspect") return null;
+  /* 2026-11-09 沒看過規格的 AI 讀者指出：標題「同時可以做」和「先做上面那一步，之後再打」互相矛盾；也分不出 1999 轉 1875 和 1966 差在哪 */
+  const b = telBackup(), title = "還沒確診的話：也可以聯絡失智共照中心", base = "共照中心協助還沒確診的長輩就醫診斷。";
+  if (mainTel === b.tel) return { title, body: base + "打 " + b.n + " 時，可以一起請專線人員介紹附近的共照中心。" };
+  const who = state.city === "taipei" ? "1999 轉 1875 是臺北市失智症服務網的單一窗口，會介紹附近的共照中心。" : "";
+  return { title, body: base + who + "這通電話不算申請長照。先做上面那一步，這支電話可以之後再打。", tel: b };
+}
+/* 長照線上申請區塊（第 8、9 列的怎麼做、下一步） */
+function applyHow(meta) {
+  const boxes = formBoxes(SVCS.filter((s) => s.ltc === true).map((s) => s.id), state.city);
+  const how = [
+    state.city === "taipei"
+      ? `<b>線上申請</b>：用上面的按鈕，填寫時要用 email。不方便上網，撥 1966 申請。`
+      : `<b>線上申請</b>：用上面的按鈕，送出後有案件編號與查詢碼，查進度要用。不方便上網，撥 1966 或親洽${esc(meta.walkIn)}申請。`,
+    `<b>申請表要勾的格子</b>：${boxes.map((b) => "「" + esc(b) + "」").join("")}。勾的是想要的服務，實際能用哪些，由照管專員評估、個管師排照顧計畫決定。`,
+  ];
+  if (meta.ltcPrep.length) how.push(`<b>要準備</b>：${meta.ltcPrep.map(esc).join("；")}。`);
+  return how;
+}
+function applyAfter(meta) {
+  return [state.city === "taipei" ? "照管專員一般在 24 小時內來電" : "照管專員與你聯絡（雲端櫃檯寫處理期限 10 天）", "照管專員到家評估，核定長照等級", "個管師擬定照顧計畫，和你討論要用哪些服務", "服務單位與你聯絡，服務開始"];
+}
+const AFTER_NOTE = "送出申請還不代表已經能用服務。";
+/* 按鈕下方一行：這個動作算不算申請長照（研究者 2026-11-08：原本的「這一步有沒有提出長照申請：…」標題看不懂，改成直接一句） */
+const SAY_APPLY = "打 1966 是詢問，不算申請長照。";
+const AFTER_1966 = ["1966 說明後，由你決定要不要申請長照", "申請後，照管專員電訪、到家評估", "個管師和你討論照顧計畫，再連結服務單位"];
+/* 結果表 12 列：主標題、說明句、主要按鈕（每列只有一個）、這樣算不算申請、怎麼做、下一步、同時可以做。文字照 FEATURE-MAP 的結果表 */
+function resultModel(n) {
+  const A = state.ans, meta = CITY[state.city], tp = state.city === "taipei";
+  const M = { n, title: "", lead: "", cta: null, cta2: null, how: [], applied: "", after: [], afterNote: "", codo: null, near: null, src: [SRC_1966] };
+  const apply = () => ({ label: "線上申請長照", kind: "url", href: meta.ltcApply });
+  const c1966 = { label: "撥打 1966", kind: "tel", href: "tel:1966" };
+  const toLayer2 = { title: "也可以看：評估後可能討論的服務", body: "評估後可能討論的服務、補助試算與費用，在下方「更多資訊」。", button: { act: "open-layer2", label: "看可能討論的服務" } };
+  const toBrowse = { title: "瀏覽其他資源", body: "照顧資源的全部目錄，可以依分類、申請方式篩選。", button: { act: "browse", label: "瀏覽其他資源" } };
+  const laterTail = ["照管專員到家評估", "個管師和你討論照顧計畫，再連結服務單位"];
+  switch (n) {
+    case 1:
+      M.title = "直接聯絡你的個管師";
+      M.lead = "想調整服務或增加項目，由個管師依照顧計畫安排。";
+      M.cta = { label: "準備聯絡個管師", kind: "anchor", href: "#r-how" };
+      M.how = ["先想好想調整什麼，例如洗澡的次數、白天去日照、需要喘息。", "可以問個管師：目前的照顧計畫有哪些服務、還能增加哪些項目。", "找不到個管師的聯絡方式時，撥 1966 詢問。"];
+      M.applied = "不用重新申請長照。";
+      M.after = ["個管師依照顧計畫評估，調整或增加服務", "個管師連結服務單位，由服務單位與你聯絡"];
+      M.codo = toLayer2;
+      break;
+    case 2:
+      M.title = "已提出申請，準備接受到府評估";
+      M.lead = (tp ? "已提出申請。臺北市一般案件，照管專員會在 24 小時內來電。" : "已提出申請，可以查詢申辦進度。") + "評估時，把日常需要幫忙的地方說清楚。";
+      M.cta = { label: "查詢申辦進度", kind: "url", href: meta.ltcProgress };
+      M.how = ["用申請時留的電話，等照管專員來電。", "評估時，把日常需要幫忙的地方說清楚，例如洗澡、穿衣、上廁所、走路、備餐、服藥、外出。"]
+        .concat(tp ? [] : ["新北市線上送出申請時有案件編號與查詢碼，查進度要用。"]).concat(["想知道辦到哪裡，用上面的按鈕查詢申辦進度。"]);
+      M.applied = "已經申請了，不用再申請。";
+      M.after = laterTail.concat(["服務單位與你聯絡，服務開始"]);
+      M.codo = { title: "同時可以做：撥 1966", body: "有疑問，或等不到照管專員來電，可以撥 1966 詢問。", tel: { n: "1966", tel: "1966" } };
+      break;
+    case 3:
+      M.title = "先聯絡附近的失智據點";
+      M.lead = "據點服務極輕度至輕度失智的長輩，會再確認資格。";
+      M.cta = nearCta("unit"); M.near = "unit";
+      M.how = ["打電話給據點，說明長輩已確診失智、目前日常生活大多能自理。", "據點會再確認是否符合服務對象。", `以後洗澡、備餐、服藥或外出開始需要人幫忙，再${aLink("線上申請長照", meta.ltcApply)}。`];
+      M.applied = "打給據點不算申請長照。";
+      M.after = ["據點確認資格，說明服務內容", "符合者開始使用據點的服務", "需要的協助變多時，申請長照，由照管專員到家評估"];
+      M.src.push(UNITS_SRC[state.city]);
+      break;
+    case 4:
+      M.title = "先聯絡附近的失智共照中心";
+      M.lead = "還沒確診也可以聯絡，共照中心會協助完成就醫診斷。";
+      M.cta = nearCta("cc"); M.near = "cc";
+      M.how = ["打電話給共照中心，說明長輩的狀況與你擔心的地方。", `以後開始需要人幫忙，再${aLink("線上申請長照", meta.ltcApply)}。`];
+      M.applied = "這通電話不算申請長照。";
+      M.after = ["到醫院看診，由醫師確診", "共照中心後續追蹤", "開始需要人幫忙時，申請長照"];
+      M.src.push(UNITS_SRC[state.city]);
+      break;
+    case 5:
+      M.title = "從目前的回答看，長照可能還不是最優先的事";
+      M.lead = "如果仍擔心，撥 1966 說明長輩的狀況。";
+      M.cta = c1966;
+      M.how = ["撥 1966，說明長輩目前的狀況與你擔心的地方。"];
+      M.applied = SAY_APPLY;
+      M.after = AFTER_1966;
+      M.codo = toBrowse;
+      break;
+    case 6:
+      M.title = "先請醫院的出院準備小組協助申請長照";
+      M.lead = "醫院可在出院前協助完成評估，也會判斷是否屬 PAC 收案對象；長照等級與服務仍由照管中心核定。";
+      M.cta = { label: "向病房護理站詢問", kind: "anchor", href: "#r-how" };
+      M.how = ["住院時，請向醫院的出院準備小組詢問，或撥 1966。", "可以這樣開口：「我的家人預計出院，需要照顧協助，想請問出院準備小組能不能協助評估、申請長照。」"];
+      M.applied = "由醫院協助提出長照申請。";
+      M.after = ["醫院的出院準備小組在出院前協助完成評估與簡易照顧計畫", "照管中心評估後決定能用的長照服務", "出院後，個管師和你討論照顧計畫，再連結服務單位"];
+      M.codo = dxCodo();
+      break;
+    case 7:
+      M.title = "資料不足，先打 1966 確認";
+      M.lead = "還不確定長輩需不需要幫忙，1966 專線人員可以說明怎麼辦。";
+      M.cta = c1966;
+      M.how = ["撥 1966，說明長輩目前的狀況，請專線人員說明下一步。"];
+      M.applied = SAY_APPLY;
+      M.after = AFTER_1966;
+      M.codo = dxCodo("1966");
+      break;
+    case 8:
+      M.title = "可以先提出長照申請，等待到府評估";
+      M.lead = "已確診失智症，符合申請長照的身分；能不能使用服務，由照管中心評估長輩需要多少幫忙。";
+      M.cta = apply();
+      M.how = applyHow(meta);
+      M.applied = "線上送出申請表，才算申請長照。";
+      M.after = applyAfter(meta); M.afterNote = AFTER_NOTE;
+      break;
+    case 9:
+      M.title = "可以先提出長照申請，等待到府評估";
+      M.lead = "初步符合申請長照的身分；能不能使用、能用哪些服務，由照管中心評估。";
+      M.cta = apply();
+      M.how = applyHow(meta);
+      M.applied = "線上送出申請表，才算申請長照。";
+      M.after = applyAfter(meta); M.afterNote = AFTER_NOTE;
+      M.codo = dxCodo();
+      break;
+    case 10:
+      M.title = "先聯絡失智共照中心，完成診斷";
+      M.lead = "長輩目前還不符合申請長照的身分；確診失智症後就符合，再由照管中心評估能不能使用服務。";
+      M.cta = nearCta("cc"); M.near = "cc";
+      M.how = ["打電話給共照中心，說明長輩的狀況與你擔心的地方。", "共照中心會協助完成就醫診斷。", "確診失智症後，就符合申請長照的身分，可以再申請長照。"];
+      M.applied = "這通電話不算申請長照。";
+      M.after = ["到醫院看診，由醫師確診", "共照中心後續追蹤", "確診後申請長照，由照管專員到家評估"];
+      M.src.push(UNITS_SRC[state.city]);
+      break;
+    case 11:
+      M.title = "目前缺少申請身分條件，先打 1966 確認";
+      M.lead = "由 1966 說明有沒有其他可以申請的方式。";
+      M.cta = c1966;
+      M.how = ["撥 1966，說明長輩的年齡、有沒有身心障礙證明，以及目前需要幫忙的地方。", "請專線人員說明有沒有其他可以申請的方式。"];
+      M.applied = SAY_APPLY;
+      M.after = ["1966 說明有沒有其他可以申請的方式", "符合申請身分後，才能提出長照申請"];
+      M.codo = toBrowse;
+      break;
+    default:
+      M.title = "資料不足，先打 1966 確認";
+      M.lead = "長輩符不符合申請身分還不確定，1966 專線人員可以幫你確認。";
+      M.cta = c1966;
+      M.how = ["撥 1966，說明長輩的年齡、有沒有身心障礙證明，以及目前需要幫忙的地方。"];
+      M.applied = SAY_APPLY;
+      M.after = AFTER_1966;
+      M.codo = dxCodo("1966");
+  }
+  /* 第 1 題不確定（或跳過）照「還沒申請」走，結果加一句提醒 */
+  M.unsureNote = stageNorm(A) === "unsure" && n >= 3 && !!meta.ltcProgress;
+  return M;
+}
+const UNSURE_NOTE_HTML = () => `如果可能已經申請過，${aLink("可以先查詢申辦進度", CITY[state.city].ltcProgress)}。`;
+/*COPY_END L2594-L2810*/
+
+/*COPY_BEGIN care-list L2888-L2913 分享文字*/
+/* 存下來給家人：整份結果的文字，給系統分享、複製（LINE 懶人包）與列印用 */
+function nextStepsText(M) {
+  const cm = stageNorm(state.ans) === "cm", city = cm ? "" : CITY[state.city].name, L = [];
+  const telText = (href) => href.replace(/^tel:/, "").replace(",", " 轉 ");
+  L.push("照顧長輩的下一步" + (city ? "（" + city + "）" : ""));
+  L.push("現在先做：" + M.title);
+  L.push("原因：" + M.lead);
+  if (M.unsureNote) L.push(plain(UNSURE_NOTE_HTML()));
+  L.push("", "怎麼做：");
+  M.how.forEach((h) => L.push("・" + plain(h)));
+  L.push(M.applied);
+  L.push("", "正式網址與電話：");
+  [M.cta, M.cta2].filter(Boolean).forEach((c) => { if (c.kind !== "anchor") L.push("・" + c.label + "：" + (c.kind === "tel" ? telText(c.href) : c.href)); });
+  if (M.cta && M.cta.href === CITY[state.city].ltcApply) L.push("・不方便上網：撥 1966 申請");
+  if (M.near) nearUnits(M.near).forEach((u) => L.push("・" + u.name + "：" + u.phone));
+  L.push("", "下一步：");
+  M.after.forEach((t, i) => L.push((i + 1) + ". " + t));
+  if (M.afterNote) L.push(M.afterNote);
+  if (M.codo) L.push("", M.codo.title + "：" + M.codo.body + (M.codo.tel ? "電話 " + M.codo.tel.n : ""));
+  if (GRADE_RE.test(L.join("\n"))) L.push("", "長照等級是什麼：" + GRADE_HELP);
+  L.push("", "資料來源與查核日：");
+  M.src.forEach((s) => L.push("・" + s.label + " " + s.url + "（查核日 " + s.checked + "）"));
+  return glossText(L.join("\n"));
+}
+const canShare = () => typeof navigator !== "undefined" && typeof navigator.share === "function";
+const SHARE_HINT = "打開 LINE，長按輸入框後貼上";
+/*COPY_END L2888-L2913*/
+
+
+
+/* ===== 以下是 v2 原型自己的程式 ===== */
+const QUERY_DELAY_MS = typeof window.QUERY_DELAY_MS === "number" ? window.QUERY_DELAY_MS : 700;
+const TBD = "〔待查證〕";
+const tbd = () => `<span class="tbd">${TBD}</span>`;
+const COMMON_ERR = "目前只收錄臺北市與新北市";
+const CHAN_OPTS = [["online", "線上申請"], ["phone", "電話申請"], ["onsite", "現場或郵寄"]];
+
+/* 狀態：place 是各頁共用的縣市與行政區（第一次需要時問，之後沿用）；ans 是判斷題的答案，只放在記憶體 */
+const state = {
+  city: "taipei", place: { city: "", district: "" },
+  screen: "home", param: "", stack: [], goal: "",
+  ans: {}, step: "stage", edit: false, revisiting: false, hasResult: false, updated: false, resultNo: 0,
+  open: {}, near: "idle", timer: null, placeEdit: false, placeNeed: "city",
+  dir: { topic: "", chan: "", applied: { topic: "", chan: "" } },
+  share: { text: "", status: "idle", from: "", withAnswers: false },
+  calc: { level: "", ident: "unknown", foreign: false },
+};
+const GOAL_SCREENS = ["G1", "G2", "G3", "G4", "G5"];
+const cityReady = () => state.place.city === "taipei" || state.place.city === "newtaipei";
+const cityName = () => (cityReady() ? CITY[state.place.city].name : "");
+
+function setPlace(city, district) {
+  const p = state.place;
+  if (city !== undefined) p.city = city;
+  if (district !== undefined) p.district = district;
+  if (!DISTRICTS[p.city] || !DISTRICTS[p.city].includes(p.district)) p.district = "";
+  if (cityReady()) { state.city = p.city; state.ans.city = p.city; } else delete state.ans.city;
+  if (p.district) state.ans.district = p.district; else delete state.ans.district;
+  state.near = "idle"; clearTimeout(state.timer);
+}
+
+/* ----- 導覽 ----- */
+function go(screen, param = "") {
+  if (state.screen === "result") state.updated = false;
+  state.placeEdit = false;
+  state.stack.push({ screen: state.screen, param: state.param });
+  state.screen = screen; state.param = param;
+  if (GOAL_SCREENS.includes(screen)) state.goal = screen;
+  render(true);
+}
+function goHome() { clearTimeout(state.timer); state.updated = false; state.stack = []; state.screen = "home"; state.param = ""; state.goal = ""; render(true); }
+function goBack() {
+  const p = state.stack.pop();
+  if (!p) return goHome();
+  state.updated = false; state.screen = p.screen; state.param = p.param;
+  if (p.screen === "home") state.goal = "";
+  render(true);
+}
+function showQ(q) { state.step = q; state.screen = "q"; state.param = q; render(true); }
+function showResult() {
+  state.updated = state.revisiting; state.revisiting = false; state.edit = false; state.hasResult = true;
+  state.screen = "result"; state.param = ""; render(true);
+}
+
+/* ----- 判斷題流程：題目與結果判定逐字沿用 care-list；縣市已在別頁選過就不再問 ----- */
+const cityNeeded = () => !state.ans.city || (needsDistrict(state.ans) && !state.ans.district);
+function nextQ(from, editing) {
+  const sq = seqFor(state.ans), i = from === null ? -1 : sq.indexOf(from);
+  for (let k = i + 1; k < sq.length; k++) {
+    const n = sq[k];
+    if (n === "city") { if (cityNeeded()) return n; continue; }
+    if (editing && state.ans[n] !== undefined) continue;
+    return n;
+  }
+  return null;
+}
+function prevQ(from) {
+  const sq = seqFor(state.ans);
+  for (let k = sq.indexOf(from) - 1; k >= 0; k--) { const n = sq[k]; if (n === "city" && !cityNeeded()) continue; return n; }
+  return null;
+}
+function startFlow() {
+  state.ans = {}; state.hasResult = false; state.updated = false; state.edit = false; state.revisiting = false;
+  setPlace();
+  state.goal = GOAL_SCREENS.includes(state.screen) ? state.screen : "";
+  state.stack.push({ screen: state.screen, param: state.param });
+  showQ("stage");
+}
+function setOption(q, v) {
+  if (q === "elder") {
+    const order = QS.elder.opts.map((o) => o[0]), cur = state.ans.elder || [], on = cur.includes(v);
+    const next = on ? cur.filter((x) => x !== v) : v === "none" || v === "unsure" ? [v] : cur.filter((x) => x !== "none" && x !== "unsure").concat(v);
+    state.ans.elder = order.filter((x) => next.includes(x));
+  } else state.ans[q] = v;
+  render();
+}
+function advance() {
+  const n = nextQ(state.step, state.edit);
+  if (n) showQ(n); else showResult();
+}
+function resultMo(n) {
+  const M = resultModel(n);
+  /* v2 沒有 care-list 的「更多資訊」第二層：把去向改成 G1 長照細節 */
+  if (M.codo && M.codo.button && M.codo.button.act === "open-layer2") {
+    M.codo = { ...M.codo, body: "評估後可能討論的服務、補助試算與費用，在「找人來照顧長輩」的長照細節裡。", button: { act: "to-g1-ltc", label: M.codo.button.label } };
+  }
+  return M;
+}
+
+/* ----- 共用片段 ----- */
+const fk = (k) => ` data-fk="${k}"`;
+const goBtn = (screen, label, cls = "secondary", param = "") => `<button type="button" class="btn ${cls}" data-go="${screen}"${param ? ` data-param="${esc(param)}"` : ""}>${esc(label)}</button>`;
+const actBtn = (act, label, cls = "secondary", extra = "") => `<button type="button" class="btn ${cls}" data-act="${act}"${extra}>${esc(label)}</button>`;
+/* 外部連結：開新分頁離開本站，旁邊標示；本頁的位置與地區保留在記憶體裡 */
+const EXT_NOTE = "會開新分頁離開本站";
+const extNote = () => `<span class="ext-note">（${EXT_NOTE}）</span>`;
+const extLink = (href, label, cls = "secondary") => `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>${extNote()}`;
+const telBtn = (tel, label, cls = "primary") => `<a class="btn ${cls}" href="tel:${esc(tel)}">${esc(label)}</a>`;
+const navRow = (extra = "") => `<p class="nav-row">${actBtn("back", "回上一頁")}${actBtn("home", "回首頁")}${extra}</p>`;
+const toggleBtn = (key, label, cls = "secondary") => `<button type="button" class="btn ${cls}" data-act="toggle" data-key="${key}" aria-expanded="${!!state.open[key]}"${fk("t-" + key)}>${esc(label)}</button>`;
+const emptyHtml = () => `<div class="empty" id="place-empty" role="status"><p><b>${COMMON_ERR}。</b></p><p>其他縣市請撥 <a href="tel:1966">1966</a> 詢問。</p></div>`;
+const tel1966 = (cls = "primary") => telBtn("1966", "撥打 1966", cls);
+const gradeNote = (texts) => (GRADE_RE.test(texts.join(" ")) ? `<p class="hint" id="grade-help"><b>長照等級是什麼</b>　${esc(GRADE_HELP)}</p>` : "");
+
+/* 縣市（與行政區）選單，G3、G5、判斷題的居住地題和單項資源共用 */
+/* 已選好地區時只顯示「目前地區：…　更改」；還沒選、選了雙北以外、需要行政區卻沒選或按了「更改」才顯示選單 */
+function placeBlock(o = {}) {
+  const p = state.place;
+  state.placeNeed = o.district ? "district" : "city";
+  const complete = cityReady() && (!o.district || !!p.district);
+  if (complete && !state.placeEdit) {
+    return `<p class="place-bar" id="place-bar">目前地區：<b id="place-now">${esc(CITY[p.city].name + (o.district ? p.district : ""))}</b>　${actBtn("place-edit", "更改", "secondary", fk("place-edit"))}</p>`;
+  }
+  const opt =(v, l) => `<option value="${v}"${p.city === v ? " selected" : ""}>${l}</option>`;
+  let h = `<div class="place"><label for="pl-city">縣市</label><select class="field" id="pl-city" data-place="city"${fk("pl-city")}><option value="">請選擇縣市</option>${opt("taipei", "臺北市")}${opt("newtaipei", "新北市")}${opt("other", "其他縣市")}</select>`;
+  if (o.district && cityReady()) {
+    h += `<label for="pl-district">行政區</label><select class="field" id="pl-district" data-place="district"${fk("pl-district")}><option value="">請選擇行政區</option>${DISTRICTS[p.city].map((d) => `<option value="${d}"${p.district === d ? " selected" : ""}>${d}</option>`).join("")}</select>`;
+  }
+  h += `</div>`;
+  if (p.city === "other") h += emptyHtml();
+  return h;
+}
+/* 縣市不同的文字：還沒選縣市或選了雙北以外時，不猜，顯示提示 */
+function perCity(fn) {
+  if (cityReady()) return esc(fn(state.place.city));
+  return state.place.city === "other" ? esc(COMMON_ERR) : "選擇縣市後顯示";
+}
+const nearBlock = (kind) => nearHtml(kind).replace('id="r-near"', `id="near-${kind}"`).replace('id="near-order"', `id="near-order-${kind}"`);
+
+/* 單項資源的欄位：怎麼申請、去哪裡、要準備、費用、電話、申請之後、其他說明、資料來源（欄位與 care-list 的「查看說明」相同） */
+function factRows(s) {
+  const c = cd(s), rows = [];
+  if (c.step1) rows.push(["怎麼申請", `<p>${linkify(c.step1)}${c.alsoUrl ? `（${aLink("線上申請入口", c.alsoUrl)}）` : ""}</p>`]);
+  if (s.ltc !== null && s.ltc !== undefined) rows.push(["要不要先申請長照", `<p>${s.ltc ? "要先申請長照才能用" : "不用先申請長照"}</p>`]);
+  if (c.who) rows.push(["誰會聯絡你", `<p>${esc(c.who)}</p>`]);
+  if (c.where) rows.push(["去哪裡", `<p>${esc(c.where)}</p>`]);
+  if (c.sites) rows.push(["現場可領", `<ul>${c.sites.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`]);
+  if (c.prep) rows.push(["要準備", `<ul>${c.prep.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`]);
+  if (c.fee) rows.push(["費用", `<p>${esc(c.fee)}</p>`]);
+  if (c.form) rows.push(["申請書", `<p>${aLink("下載申請書（ODT，可用 Word 開啟）", c.form)}</p>`]);
+  if (c.phones) rows.push(["電話", `<p>${phonesHtml(c)}</p>`]);
+  if (c.later && c.later.length) rows.push(["申請之後", `<ul>${c.later.map((x) => `<li>${linkify(x)}</li>`).join("")}</ul>`]);
+  if (c.more && c.more.length) rows.push(["其他說明", `<ul>${c.more.map((x) => `<li>${linkify(x)}</li>`).join("")}</ul>`]);
+  if (rows.some(([, v]) => GRADE_RE.test(v))) rows.push(["長照等級是什麼", `<p>${esc(GRADE_HELP)}</p>`]);
+  const links = srcLinks(c);
+  if (links.length) rows.push(["資料來源", `<p>${links.join("、")}</p>`]);
+  return rows;
+}
+function factsHtml(s) {
+  const rows = factRows(s);
+  if (!cityReady()) return `<p class="hint">選擇縣市後顯示辦理方式。</p>`;
+  if (!rows.length) return `<p>${tbd()}（這個縣市目前沒有查核過的資料）</p>`;
+  return `<p>${esc(whatOf(s))}</p><dl class="facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+}
+/* 一項資源：名稱＋「看細節」按鈕，按了才展開欄位 */
+function resourceItem(s, key) {
+  return `<div class="card" data-res="${s.id}"><h3>${esc(s.name)}</h3><p>${esc(whatOf(s))}</p>${toggleBtn(key, "看細節")}${state.open[key] ? `<div class="expand" id="x-${key}">${factsHtml(s)}</div>` : ""}</div>`;
+}
+
+/* ----- 各畫面（每個畫面只有一個 .primary） ----- */
+const GOALS = {
+  G1: { title: "找人來照顧長輩", includes: ["居家服務", "日間照顧", "家庭托顧", "喘息", "外籍看護", "住宿式機構"], button: "比較三條找人照顧的路" },
+  G2: { title: "長輩住院中，出院後怎麼辦", includes: ["醫院出院準備", "出院後的長照"], button: "查看出院前要做的事" },
+  G3: { title: "確認是不是失智", includes: ["失智共照中心", "失智據點"], button: "查詢附近的共照中心" },
+  G4: { title: "錢與補助", includes: ["補助試算", "特別照顧津貼", "身心障礙證明", "輔具補助"], button: "查看可以申請的補助" },
+  G5: { title: "怕長輩走失", includes: ["預防走失手鍊", "指紋捺印", "衛星定位器補助"], button: "查看預防走失的辦法" },
+};
+const goalHeading = (id) => `<h1>${esc(GOALS[id].title)}</h1>`;
+const shareBtn = () => actBtn("share-open", "存下來給家人");
+
+function homeView() {
+  const goal = (id) => `<li data-goal="${id}"><h2>${esc(GOALS[id].title)}</h2><ul class="includes">${GOALS[id].includes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${goBtn(id, GOALS[id].button)}</li>`;
+  return `<h1>現在最想先解決什麼？</h1>
+  <p class="hint">選一個目標，直接看到能幫上忙的資源。</p>
+  <ol class="goals">
+    ${goal("G1")}${goal("G2")}${goal("G3")}${goal("G4")}${goal("G5")}
+    <li data-goal="learn"><h2>學怎麼照顧、怎麼溝通</h2><ul class="includes"><li>照顧指南</li></ul><a class="btn secondary primary" href="#v2-guide" id="to-v2-guide" target="_blank" rel="noopener">前往 V2 照顧指南</a>${extNote()}</li>
+    <li data-goal="unsure"><h2>不確定從哪裡開始</h2><p>回答最多 6 題，告訴你現在先聯絡哪裡。</p>${actBtn("start-flow", "回答幾題，看現在先做什麼", "primary", fk("start-flow"))}</li>
+  </ol>
+  <p class="small-links" id="apply-line">已經知道要申請長照？直接線上申請：${extLink(LTC_APPLY, "臺北市線上申請", "plain")}${extLink(NTPC_APPLY, "新北市線上申請", "plain")}</p>
+  <p class="small-links">${goBtn("directory", "查看全部照顧資源", "plain")}</p>`;
+}
+
+/* G1：三條路比較 */
+function g1Cells() {
+  const meta = CITY[state.city], tp = state.place.city === "taipei";
+  const fc = cd(byId.foreign_carer), rs = cd(byId.residential);
+  const P = LTC_RATES.copayPct;
+  const FOREIGN_MIX = "家裡有外籍看護時，日間照顧、家庭托顧可以用，每月額度是一般的 30%；居家服務不能用。" + HOME_CARE_GAP;
+  const ltcWait = perCity(() => (tp ? meta.ltcWho : meta.ltcTime));
+  return {
+    ltc: [
+      ["誰來照顧", `<ul><li>${esc(byId.home_care.name)}：${esc(byId.home_care.what)}</li><li>${esc(byId.day_care.name)}：${esc(byId.day_care.what)}</li><li>${esc(byId.family_care.name)}：${esc(byId.family_care.what)}</li><li>${esc(byId.respite.name)}：${esc(byId.respite.what)}</li></ul>`],
+      ["白天還是 24 小時", `<p>日間照顧、家庭托顧是白天；居家服務到家的內容和次數，寫進個管師擬的照顧計畫。</p>`],
+      ["大概多少錢", `<ul><li>居家服務：${esc(LTC_INFO.home_care.pay)}</li><li>日間照顧：${esc(LTC_INFO.day_care.pay)}</li><li>家庭托顧：${esc(LTC_INFO.family_care.pay)}</li></ul><p>一般戶自付 ${P.class3}%；領中低收入老人生活津貼或身障生活補助的人 ${P.class2}%；低收入戶、中低收入戶 ${P.class1}%。</p>`],
+      ["要先做什麼評估", `<p>${esc(COMMON_HOW)}長照需要等級 2 級以上才能用。</p>`],
+      ["要等多久", `<p>${ltcWait}</p><p>評估後到開始用服務要多久：${tbd()}</p>`],
+      ["可以並用的情況", `<p>${esc(FOREIGN_MIX)}</p>`],
+    ],
+    foreign: [
+      ["誰來照顧", `<p>外籍家庭看護工；雇主向勞動部申請招募許可。</p>`],
+      ["白天還是 24 小時", `<p>${tbd()}</p>`],
+      ["大概多少錢", `<p>${tbd()}</p>`],
+      ["要先做什麼評估", `<p>${cityReady() ? esc(fc.step1 || "") || tbd() : perCity(() => "")}</p>`],
+      ["要等多久", `<p>${tbd()}</p>`],
+      ["可以並用的情況", `<p>${esc(FOREIGN_MIX)}</p>`],
+    ],
+    residential: [
+      ["誰來照顧", `<p>住宿式機構的工作人員。</p>`],
+      ["白天還是 24 小時", `<p>${tbd()}</p>`],
+      ["大概多少錢", `<p>入住後可以申請住宿式服務機構使用者補助；入住費用：${tbd()}</p>`],
+      ["要先做什麼評估", `<p>${tbd()}</p>`],
+      ["要等多久", `<p>${tp ? esc("機構空位查詢網站每月更新一次，詳細可用床位請洽該機構。") : cityReady() ? tbd() : perCity(() => "")}</p>`],
+      ["可以並用的情況", `<p>${tbd()}</p>`],
+    ],
+  };
+}
+function g1View() {
+  const cells = g1Cells();
+  const route = (id, title, btn) => `<section class="card" data-route="${id}"><h2>${title}</h2><dl>${cells[id].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>${btn}</section>`;
+  const ltcDetail = state.open["g1-ltc"] ? `<div class="expand" id="x-g1-ltc"><p>這 4 項用同一張長照申請，不用分開申請。照管專員到家評估後，才決定能用哪幾項。</p>
+      ${["home_care", "day_care", "family_care", "respite"].map((id) => `<h3>${esc(byId[id].name)}</h3><p>${esc(byId[id].what)}</p><ul><li><b>我能不能申請</b>　${esc(cityPick(LTC_INFO[id].can))}</li><li><b>怎麼申請</b>　${linkify(cityPick(LTC_INFO[id].how))}</li><li><b>要不要錢</b>　${esc(cityPick(LTC_INFO[id].cost))}</li><li><b>具體多少錢</b>　${esc(cityPick(LTC_INFO[id].price))}</li></ul>`).join("")}
+      <p>補助試算（各等級的額度與自付比例）在「錢與補助」。</p>${goBtn("G4", "查看補助試算")}</div>` : "";
+  return `${goalHeading("G1")}
+  <p>長照、外籍看護、住宿式機構三條路，照顧的時間、費用和要先做的評估都不同。</p>
+  ${placeBlock()}
+  <div class="actions">${actBtn("start-flow", "先確認長照能不能申請、怎麼申請", "primary", fk("g1-start"))}</div>
+  <p class="small-links" id="g1-apply-line">已經決定要申請：直接線上申請　${extLink(LTC_APPLY, "臺北市線上申請", "plain")}${extLink(NTPC_APPLY, "新北市線上申請", "plain")}</p>
+  <div class="compare">
+    ${route("ltc", "長照", `${toggleBtn("g1-ltc", "看細節")}${ltcDetail}`)}
+    ${route("foreign", "外籍看護", `${toggleBtn("g1-foreign", "看細節")}${state.open["g1-foreign"] ? `<div class="expand" id="x-g1-foreign">${factsHtml(byId.foreign_carer)}</div>` : ""}`)}
+    ${route("residential", "住宿式機構", goBtn("resource", "看細節", "secondary", "residential"))}
+  </div>
+  ${gradeNote([cells.ltc.map((r) => r[1]).join(" ")])}
+  ${navRow(shareBtn())}`;
+}
+
+/* G2：住院中 */
+function g2View() {
+  const M = resultModel(6);
+  const open = !!state.open["g2-ask"];
+  return `${goalHeading("G2")}
+  <p>${esc(M.title)}。</p>
+  <div class="actions">${toggleBtn("g2-ask", M.cta.label, "primary")}</div>
+  ${open ? `<div class="expand" id="x-g2-ask"><h2>怎麼做</h2><ul>${M.how.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></div>` : ""}
+  <section class="card" id="g2-after"><h2>出院後要人照顧：申請長照可以在住院時由醫院協助</h2><p>${esc(M.lead)}</p><p>${esc(M.applied)}</p><h3>下一步</h3><ol>${M.after.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>${gradeNote([M.lead])}</section>
+  <section class="card"><h2>懷疑或不確定失智</h2><p>共照中心協助還沒確診的長輩就醫診斷。</p>${goBtn("G3", "確認是不是失智")}</section>
+  ${navRow(shareBtn())}`;
+}
+
+/* G3：確認是不是失智 */
+function g3View() {
+  const ready = cityReady() && !!state.place.district;
+  let action = "", result = "";
+  if (state.place.city === "other") action = tel1966();
+  else if (state.near === "loading") { action = `<button type="button" class="btn primary" disabled aria-busy="true">查詢中</button>`; result = `<p class="loading" id="near-loading" role="status">查詢中…</p>`; }
+  else if (state.near === "done" && ready) {
+    const c = nearCta("cc");
+    action = `<a class="btn primary" id="g3-call" href="${esc(c.href)}">${esc(c.label)}</a>` + (c.who ? `<p class="hint">${esc(c.who)}</p>` : "");
+    result = `<p class="hint" id="g3-cc-when"><b>共照中心</b>　還沒確診也可以聯絡，共照中心會協助完成就醫診斷。</p>` + nearBlock("cc") +
+      `<p class="hint" id="g3-unit-when"><b>失智據點</b>　服務極輕度至輕度失智的長輩，會再確認資格。</p>` + nearBlock("unit") +
+      (nearUnits("unit").length ? `<a class="btn secondary" id="g3-call-unit" href="${esc(nearCta("unit").href)}">打給失智據點</a>` : `<a class="btn secondary" id="g3-call-unit" href="${esc(nearCta("unit").href)}">${esc(nearCta("unit").label)}</a>`);
+  } else action = `<button type="button" class="btn primary" data-act="query"${ready ? "" : " disabled"}${fk("query")}>查詢附近的共照中心</button>` + (ready ? "" : `<p class="hint">選了縣市和行政區才能查詢。</p>`);
+  return `${goalHeading("G3")}
+  <p>共照中心協助還沒確診的長輩就醫診斷；失智據點服務極輕度至輕度失智的長輩。</p>
+  ${placeBlock({ district: true })}
+  <div class="actions">${action}</div>
+  ${result}
+  <section class="card"><h2>日常開始需要人幫忙</h2>${goBtn("G1", "找人來照顧長輩")}</section>
+  ${navRow(shareBtn())}`;
+}
+
+/* G4：錢與補助 */
+/* 補助試算：數字與算法沿用 care-list 的 LTC_RATES、copay、quotaOf；等級選「還沒評估／不知道」時列出各等級的範圍 */
+function calcHtml() {
+  const c = state.calc, R = LTC_RATES, lv = Number(c.level) || 0, P = R.copayPct;
+  const identName = IDENT_OPTS.find((o) => o[0] === c.ident)[2];
+  const sel = (id, key, opts, cur) => `<label for="${id}">${key}</label><select class="field" id="${id}" data-calc="${id.replace("calc-", "")}"${fk(id)}>${opts.map(([v, l]) => `<option value="${v}"${String(cur) === String(v) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+  let res;
+  if (!lv) {
+    res = `<div id="calc-range"><p><b>還沒評估：下面是各等級的範圍。</b>要先申請長照，由照管專員到家評估，才知道長輩的長照需要等級。</p>
+      <ul><li>每月額度（照顧及專業服務）：${rangeText(LEVELS.map((l) => quotaOf(l, c.foreign)))}</li>
+      <li>日間照顧全日一天，自付：${rangeText(LEVELS.map((l) => copay(R.dayFull[l], c.ident)))}</li>
+      <li>家庭托顧全日一天，自付：${rangeText(LEVELS.map((l) => copay(R.familyFull[l], c.ident)))}</li></ul></div>`;
+  } else {
+    res = `<div id="calc-level-result"><p><b>長照需要等級第 ${lv} 級</b></p>
+      <ul><li>每月額度（照顧及專業服務）：${money(quotaOf(lv, c.foreign))} 元</li>
+      <li>日間照顧全日一天：${money(R.dayFull[lv])} 元，自付 ${money(copay(R.dayFull[lv], c.ident))} 元</li>
+      <li>家庭托顧全日一天：${money(R.familyFull[lv])} 元，自付 ${money(copay(R.familyFull[lv], c.ident))} 元</li></ul></div>`;
+  }
+  const home = `<h3>居家服務每次（與等級無關）</h3><ul>${R.home.map(([, name, price]) => `<li>${esc(name)}：${money(price)} 元，自付 ${money(copay(price, c.ident))} 元</li>`).join("")}</ul>`;
+  return `<div class="expand" id="x-g4-calc"><h2>補助試算</h2>
+    ${sel("calc-level", "長照需要等級", [["", "還沒評估／不知道"], ...LEVELS.map((l) => [l, "第 " + l + " 級"])], c.level)}
+    ${sel("calc-ident", "經濟身分", IDENT_OPTS.map((o) => [o[0], o[1]]), c.ident)}
+    <label class="chk" for="calc-foreign"><input type="checkbox" id="calc-foreign" data-calc="foreign"${c.foreign ? " checked" : ""}${fk("calc-foreign")}> 家裡有聘外籍看護（額度是一般的 ${R.foreignQuotaPct}%）</label>
+    <p class="hint">以「${esc(identName)}」計算，自付比例 ${identPct(c.ident)}%。${esc(IDENT_NOTE)}</p>
+    ${res}${home}
+    <p class="hint" id="calc-excludes"><b>這個試算不含</b>　特別照顧津貼、身心障礙證明相關補助、輔具補助、交通接送。交通接送和輔具的比例不同，寫在各項裡。</p>
+    <p class="hint">${esc(GRADE_HELP)}</p></div>`;
+}
+function g4View() {
+  const calc = state.open["g4-calc"] ? calcHtml() : "";
+  const items = !cityReady()
+    ? `<p class="hint">選擇縣市後顯示以下資源的資格與申請方式。</p>`
+    : resourceItem(byId.special_allowance, "g4-allowance") + resourceItem(byId.disability_cert, "g4-cert") +
+      `<div class="card"><h3>輔具補助</h3><p>有兩個系統：長照輔具（要先有長照等級）與身心障礙者輔具費用補助。兩邊都要先審核通過再購買。</p>${resourceItem(byId.aids_ltc, "g4-aids-ltc")}${resourceItem(byId.aids_disability, "g4-aids-dis")}</div>`;
+  return `${goalHeading("G4")}
+  <p>先看長照每月可以用多少額度、要自付多少，再看其他補助怎麼申請。</p>
+  ${placeBlock()}
+  <div class="actions">${toggleBtn("g4-calc", "查看補助試算", "primary")}</div>
+  ${calc}
+  ${items}
+  ${navRow(shareBtn())}`;
+}
+
+/* G5：怕長輩走失 */
+function g5View() {
+  const p = state.place.city, b = byId.bracelet, bc = cd(b);
+  let action;
+  if (p === "other") action = tel1966();
+  else if (p === "taipei") action = extLink(bc.form, "下載預防走失手鍊申請書", "primary");
+  else if (p === "newtaipei") action = extLink(bc.url, "線上申請預防走失手鍊", "primary");
+  else action = `<button type="button" class="btn primary" disabled>選擇縣市後顯示申請入口</button>`;
+  const rows = cityReady()
+    ? resourceItem(b, "g5-bracelet") + resourceItem(byId.fingerprint, "g5-fp") + (p === "taipei" ? resourceItem(byId.gps, "g5-gps") : "")
+    : "";
+  return `${goalHeading("G5")}
+  <p>${esc(whatOf(b))}</p>
+  ${placeBlock()}
+  <div class="actions">${action}</div>
+  ${rows}
+  ${navRow(shareBtn())}`;
+}
+
+/* 資源目錄與單項資源 */
+function dirList() {
+  const f = state.dir.applied;
+  return SVCS.filter((s) => {
+    if (cityReady() && (NOT_LISTED[state.city] || []).includes(s.id)) return false;
+    if (f.topic && s.topic !== f.topic) return false;
+    if (f.chan && cityReady() && !chansOf(s).includes(f.chan)) return false;
+    return true;
+  });
+}
+function directoryView() {
+  const rows = dirList();
+  const d = state.dir;
+  const opt = (v, l, cur) => `<option value="${v}"${cur === v ? " selected" : ""}>${l}</option>`;
+  return `<h1>全部照顧資源</h1>
+  ${placeBlock()}
+  <label for="dir-topic">分類</label><select class="field" id="dir-topic" data-dir="topic"${fk("dir-topic")}>${opt("", "全部", d.topic)}${TOPICS.map((t) => opt(t, t, d.topic)).join("")}</select>
+  <label for="dir-chan">申請方式</label><select class="field" id="dir-chan" data-dir="chan"${cityReady() ? "" : " disabled"}${fk("dir-chan")}>${opt("", "全部", d.chan)}${CHAN_OPTS.map(([v, l]) => opt(v, l, d.chan)).join("")}</select>
+  ${cityReady() ? "" : `<p class="hint">選擇縣市後才能依申請方式篩選。</p>`}
+  <div class="actions">${actBtn("dir-apply", "套用篩選", "primary", fk("dir-apply"))}</div>
+  <p role="status" id="dir-count">共 ${rows.length} 項資源</p>
+  <ul class="dir-list" style="list-style:none;padding:0">${rows.map((s) => `<li class="card" data-res="${s.id}"><h3>${esc(s.name)}${s.sub ? "（" + esc(s.sub) + "）" : ""}</h3><p>${esc(whatOf(s))}</p>${goBtn("resource", "查看辦理方式", "secondary", s.id)}</li>`).join("")}</ul>
+  ${navRow()}`;
+}
+function resourcePrimary(s, override) {
+  if (override) return override;
+  const c = cd(s);
+  if (!cityReady()) return null;
+  if (c.url) return extLink(c.url, "前往官方申請頁", "primary");
+  if (c.form) return extLink(c.form, "下載申請書", "primary");
+  if (c.phones && c.phones.length) return telBtn(c.phones[0].tel, "撥打 " + c.phones[0].n, "primary");
+  return null;
+}
+function resourceView(id, o = {}) {
+  const s = byId[id];
+  const prim = resourcePrimary(s, o.primary);
+  return `<h1>${esc(s.name)}</h1>
+  ${placeBlock()}
+  <div class="actions">${prim || actBtn("back", "回上一頁", "primary")}</div>
+  <div id="res-body">${factsHtml(s)}</div>
+  <p class="nav-row">${prim ? actBtn("back", "回上一頁") : ""}${actBtn("home", "回首頁")}</p>`;
+}
+
+/* 判斷題 */
+function qView() {
+  const q = state.step, def = QS[q], a = state.ans, multi = !!def.multi;
+  const cur = multi ? a[q] || [] : a[q];
+  const sq = seqFor(a), n = sq.indexOf(q) + 1;
+  let body;
+  if (q === "city") body = placeBlock({ district: needsDistrict(a) });
+  else body = `<div class="opts" role="${multi ? "group" : "radiogroup"}" aria-label="${esc(def.title)}">` + def.opts.map(([v, l]) => {
+    const sel = multi ? cur.includes(v) : cur === v;
+    return `<button type="button" class="opt" data-opt="${q}" value="${v}" ${multi ? `aria-pressed="${sel}"` : `role="radio" aria-checked="${sel}"`}${fk("o-" + q + "-" + v)}>${esc(l)}</button>`;
+  }).join("") + `</div>`;
+  const canNext = q === "city" ? !!a.city : answered(q);
+  const last = nextQ(q, state.edit) === null;
+  const primary = q === "city" && state.place.city === "other" ? tel1966()
+    : `<button type="button" class="btn primary" data-act="next"${canNext ? "" : " disabled"}${fk("next")}>${last ? "看結果" : "下一題"}</button>`;
+  return `<p class="meta" id="q-progress">第 ${n} 題（最多 6 題）</p>
+  <h1 id="q-title">${esc(def.title)}</h1>
+  ${def.hint ? `<p class="hint">${esc(def.hint)}</p>` : ""}
+  ${def.fact ? `<p class="hint">${esc(def.fact)}</p>` : ""}
+  ${body}
+  <div class="actions">${primary}</div>
+  <p class="nav-row">${actBtn("prev", "上一題", "secondary", fk("prev"))}${def.noSkip ? "" : actBtn("skip", "跳過這題", "secondary", fk("skip"))}${actBtn("home", "回首頁")}</p>`;
+}
+
+/* 結果頁 */
+function summaryHtml() {
+  const it = summaryItems();
+  if (!it.length) return "";
+  return `<div class="summary" id="r-summary"><b>依你的回答</b>：` + it.map(([q, t, skipped]) => skipped
+    ? `<span class="sum-item sum-item--skipped" data-q="${q}" data-skipped="1">${esc(t)} ${actBtn("edit", "補答", "secondary", ` data-q="${q}" aria-label="補答：${esc(SKIP_Q[q])}"${fk("fill-" + q)}`)}</span>`
+    : `<span class="sum-item" data-q="${q}">${esc(t)}</span>`).join("") + `</div>`;
+}
+function ctaHtmlV2(c) {
+  if (!c) return "";
+  const ext = c.kind === "url" ? ` target="_blank" rel="noopener"` : "";
+  return `<a class="btn primary" id="r-cta-main" href="${esc(c.href)}" data-cta="${c.kind}"${ext}>${esc(c.label)}</a>${c.kind === "url" ? extNote() : ""}`;
+}
+function codoHtmlV2(c) {
+  if (!c) return "";
+  return `<section class="codo-card" id="r-codo"><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p>` +
+    `${c.tel ? `<p>電話：${telLink(c.tel)}</p>` : ""}` +
+    `${c.button ? `<button type="button" class="btn secondary" data-act="${c.button.act}"${fk("codo-btn")}>${esc(c.button.label)}</button>` : ""}</section>`;
+}
+function resultView() {
+  if (state.ans.city) state.city = state.ans.city;
+  const n = resolveResult(state.ans), M = resultMo(n);
+  state.resultNo = n;
+  const sec = (id, h, inner) => `<section class="r-sec" id="${id}"><h3>${h}</h3>${inner}</section>`;
+  const backLabel = state.goal ? "回到" + GOALS[state.goal].title : "回到照顧資源首頁";
+  return `<p class="nav-row">${actBtn("to-goal", backLabel, "secondary", fk("to-goal"))}${actBtn("home", "回首頁")}${actBtn("edit-all", "修改回答", "secondary", fk("edit-all"))}</p>
+  ${state.updated ? `<p class="notice" id="r-updated" role="status">結果已依新答案更新</p>` : ""}
+  ${summaryHtml()}
+  <article class="card" id="r-main" data-row="${n}">
+    <h1 id="r-title">${esc(M.title)}</h1>
+    <p id="r-lead">${esc(M.lead)}</p>
+    ${GRADE_RE.test([M.lead, M.applied, M.afterNote || "", ...M.how, ...M.after].join(" ")) ? `<p class="hint" id="r-grade"><b>長照等級是什麼</b>　${esc(GRADE_HELP)}</p>` : ""}
+    ${M.unsureNote ? `<p class="hint" id="r-unsure">${UNSURE_NOTE_HTML()}</p>` : ""}
+    <div class="actions" id="r-cta">${ctaHtmlV2(M.cta)}</div>
+    ${M.cta && M.cta.who ? `<p class="hint" id="r-cta-who">${esc(M.cta.who)}</p>` : ""}
+    <p id="r-applied">${esc(M.applied)}</p>
+    ${sec("r-how", "怎麼做", `<ul>${M.how.map((h) => `<li>${h.includes("<") ? h : esc(h)}</li>`).join("")}</ul>`)}
+    ${sec("r-after", "下一步", `<ol>${M.after.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>${M.afterNote ? `<p id="r-after-note">${esc(M.afterNote)}</p>` : ""}`)}
+    ${M.near ? nearHtml(M.near) : ""}
+    ${codoHtmlV2(M.codo)}
+  </article>
+  <p class="nav-row">${actBtn("share-open", "存下來給家人")}</p>`;
+}
+
+/* 分享：存下來給家人 */
+/* 預設只放建議、下一步、正式網址與電話、資料來源與查核日。長輩的回答（確診、日常生活、住院、身分）和由回答推出的「原因」，勾選「附上我的回答」才加入 */
+function shareText() {
+  const o = state.share.from;
+  if (o === "result") {
+    const lines = nextStepsText(resultMo(state.resultNo)).split("\n");
+    const i = lines.findIndex((l) => l.startsWith("原因："));
+    const why = lines[i];
+    if (i >= 0) lines.splice(i, 1);
+    if (state.share.withAnswers && i >= 0) {
+      const mine = summaryItems().filter((x) => !x[2]).map((x) => x[1]);
+      lines.splice(i, 0, why, "我的回答：" + (mine.length ? mine.join("、") : "（沒有）"));
+    }
+    return lines.join("\n");
+  }
+  const G = GOALS[o] || { title: "照顧資源", includes: [] }, L = ["照顧長輩的下一步" + (cityName() ? "（" + cityName() + "）" : ""), "目標：" + G.title, "包含：" + G.includes.join("、")];
+  if (o === "G2") { const M = resultModel(6); M.how.forEach((h) => L.push("・" + h)); }
+  if (o === "G3" && state.near === "done") { nearUnits("cc").forEach((u) => L.push("・" + u.name + "：" + u.phone)); }
+  if (o === "G5" && cityReady()) { const c = cd(byId.bracelet); L.push("預防走失手鍊：" + (state.place.city === "taipei" ? c.form : c.url)); }
+  return glossText(L.join("\n"));
+}
+function shareView() {
+  const st = state.share.status;
+  const label = canShare() ? "傳給家人" : "複製文字給家人";
+  const fromResult = state.share.from === "result";
+  return `<h1>存下來給家人</h1>
+  <p id="share-preview-label"><b>預覽：</b>按下「${label}」後，家人會收到下面這段文字。</p>
+  <div class="next-text" id="next-text">${esc(state.share.text)}</div>
+  ${fromResult ? `<label class="chk" for="share-answers"><input type="checkbox" id="share-answers" data-share="answers"${state.share.withAnswers ? " checked" : ""}${fk("share-answers")}> 附上我的回答（確診狀況、日常生活、住院、長輩條件）</label><p class="hint">預設不附上，家人只會看到建議、下一步、正式網址與電話、資料來源。</p>` : ""}
+  <div class="actions">${actBtn("share-do", label, "primary", fk("share-do"))}${actBtn("print", "列印或存成 PDF", "secondary", fk("print"))}</div>
+  <div id="share-status" role="status">
+    ${st === "shared" ? `<p class="notice" id="share-ok">已開啟系統分享。</p>` : ""}
+    ${st === "copied" ? `<p class="notice" id="share-hint">已複製。${SHARE_HINT}</p>` : ""}
+    ${state.share.fellBack ? `<p class="notice" id="share-fallback">這個瀏覽器不能開啟系統分享，已改成複製文字。</p>` : ""}
+    ${st === "print-fail" ? `<p class="notice" id="print-fail">這個瀏覽器無法列印，請改用「複製文字給家人」。</p>` : ""}
+  </div>
+  ${st === "manual" ? `<div class="notice" id="share-manual-box"><label for="share-manual">複製失敗，請選取下方文字後手動複製</label><textarea class="manual" id="share-manual" readonly>${esc(state.share.text)}</textarea></div>` : ""}
+  <p class="nav-row">${actBtn("back", "回上一頁")}${actBtn("home", "回首頁")}</p>`;
+}
+function copyFlow(text) {
+  const manual = () => { state.share.status = "manual"; render(); const t = $("share-manual"); if (t) { t.focus(); t.select(); } };
+  const done = () => { state.share.status = "copied"; render(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    let p; try { p = navigator.clipboard.writeText(text); } catch (e) { return execFallback(); }
+    p.then(done, execFallback);
+  } else execFallback();
+  function execFallback() {
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove(); if (ok) done(); else manual();
+  }
+}
+function doShare() {
+  const text = state.share.text;
+  const useCopy = () => { state.share.fellBack = true; state.share.status = "idle"; render(); copyFlow(text); };
+  if (!canShare()) { copyFlow(text); return; }
+  let p; try { p = navigator.share({ title: "照顧長輩的下一步", text }); } catch (e) { useCopy(); return; }
+  state.share.status = "shared"; render();
+  if (p && p.catch) p.catch((err) => { if (!err || err.name !== "AbortError") useCopy(); });
+}
+
+const SCREENS = {
+  home: homeView, G1: g1View, G2: g2View, G3: g3View, G4: g4View, G5: g5View,
+  directory: directoryView, resource: () => resourceView(state.param),
+  q: qView, result: resultView, share: shareView,
+};
+function render(focusTop) {
+  const root = $("screen"), a = document.activeElement, key = a && a.dataset ? a.dataset.fk : null;
+  root.innerHTML = `<div class="screen" data-screen="${state.screen}" data-param="${esc(state.param)}">${SCREENS[state.screen]()}</div>`;
+  glossDom(root);
+  if (focusTop) {
+    const h = root.querySelector("h1");
+    if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+    window.scrollTo(0, 0);
+  } else if (key) { const el = root.querySelector(`[data-fk="${key}"]`); if (el) el.focus(); }
+}
+
+/* ----- 事件 ----- */
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-go],[data-act],[data-opt]"); if (!el || el.disabled) return;
+  const d = el.dataset;
+  if (d.go) return go(d.go, d.param || "");
+  if (d.opt) return setOption(d.opt, el.value);
+  switch (d.act) {
+    case "back": return goBack();
+    case "home": return goHome();
+    case "start-flow": return startFlow();
+    case "toggle": state.open[d.key] = !state.open[d.key]; return render();
+    case "to-g1-ltc": state.open["g1-ltc"] = true; return go("G1");
+    case "browse": return go("directory");
+    case "to-goal": return state.goal ? go(state.goal) : goHome();
+    case "next": return advance();
+    case "skip": { const def = QS[state.step]; if (def.noSkip) return; state.ans[state.step] = def.multi ? [] : ""; return advance(); }
+    case "prev": {
+      const p = prevQ(state.step);
+      if (p) { state.edit = false; return showQ(p); }
+      if (state.hasResult) { state.revisiting = false; state.edit = false; return showResult(); }
+      return goBack();
+    }
+    case "edit": state.edit = true; state.revisiting = true; return showQ(d.q);
+    case "edit-all": state.edit = false; state.revisiting = true; return showQ(seqFor(state.ans)[0]);
+    case "query":
+      state.near = "loading"; render();
+      state.timer = setTimeout(() => { state.near = "done"; render(); }, QUERY_DELAY_MS);
+      return;
+    case "place-edit": state.placeEdit = true; return render();
+    case "dir-apply": state.dir.applied = { topic: state.dir.topic, chan: state.dir.chan }; return render();
+    case "share-open": state.share = { text: "", status: "idle", from: state.screen === "result" ? "result" : state.screen }; state.share.text = shareText(); return go("share");
+    case "share-do": return doShare();
+    case "print": try { window.print(); } catch (err) { state.share.status = "print-fail"; render(); } return;
+  }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target, ds = t.dataset || {};
+  if (ds.place) {
+    if (ds.place === "city") setPlace(t.value, ""); else setPlace(undefined, t.value);
+    if (cityReady() && (state.placeNeed !== "district" || state.place.district)) state.placeEdit = false;
+    render();
+  }
+  else if (ds.dir) { state.dir[ds.dir] = t.value; }
+  else if (ds.calc) { state.calc[ds.calc] = ds.calc === "foreign" ? t.checked : t.value; render(); }
+  else if (ds.share === "answers") { state.share.withAnswers = t.checked; state.share.text = shareText(); state.share.status = "idle"; render(); }
+});
+render(true);
+</script>
+</body>
+</html>

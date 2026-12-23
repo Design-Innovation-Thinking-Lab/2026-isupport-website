@@ -1,0 +1,142 @@
+URL: https://law.moj.gov.tw/LawClass/LawParaDeatil.aspx?pcode=B0000001&bp=121
+FETCHED: 2026-11-15
+HTTP: 200
+---
+民法-編章節條文-全國法規資料庫
+跳至主要內容
+:::
+網站導覽 [https://law.moj.gov.tw/SiteMap.aspx]
+English [https://law.moj.gov.tw/Eng/index.aspx]
+會員登入 [https://law.moj.gov.tw/Mem/Login.aspx]
+小字型
+中字型
+大字型
+[https://law.moj.gov.tw/Index.aspx]
+整合查詢 [https://law.moj.gov.tw/]
+整合查詢
+最新訊息
+中央法規
+司法解釋
+條約協定
+兩岸協議
+智慧查找
+熱門詞彙：刑法 [https://law.moj.gov.tw/Hot/HOT_LAWWORD.ashx?ty=ONEBAR&kw=刑法] 、職業安全衛生 [https://law.moj.gov.tw/Hot/HOT_LAWWORD.ashx?ty=ONEBAR&kw=職業安全衛生] 、憲法 [https://law.moj.gov.tw/Hot/HOT_LAWWORD.ashx?ty=ONEBAR&kw=憲法] 、勞基法 [https://law.moj.gov.tw/Hot/HOT_LAWWORD.ashx?ty=ONEBAR&kw=勞基法] 、採購法 [https://law.moj.gov.tw/Hot/HOT_LAWWORD.ashx?ty=ONEBAR&kw=採購法]
+全國法規資料庫
+最新訊息 [https://law.moj.gov.tw/News/NewsList.aspx]
+中央法規 [https://law.moj.gov.tw/Law/LawSearchLaw.aspx]
+司法解釋 [https://law.moj.gov.tw/Law/LawSearchJudge.aspx]
+條約協定 [https://law.moj.gov.tw/Law/LawSearchAgree.aspx]
+兩岸協議 [https://law.moj.gov.tw/Law/LawSearchTwo.aspx]
+綜合查詢 [https://law.moj.gov.tw/Law/LawSearchAll.aspx]
+跨機關檢索 [https://law.moj.gov.tw/CrossGov/CrossGov.aspx]
+熱門法規 [https://law.moj.gov.tw/Hot/Hot.aspx]
+相關連結 [https://law.moj.gov.tw/RelatedLink.aspx]
+網站導覽 [https://law.moj.gov.tw/SiteMap.aspx]
+English [https://law.moj.gov.tw/Eng/index.aspx]
+會員登入 [https://law.moj.gov.tw/Mem/Login.aspx]
+:::
+現在位置：
+首頁 [https://law.moj.gov.tw/Index.aspx]
+中央法規 [https://law.moj.gov.tw/Law/LawSearchLaw.aspx]
+編章節 [https://law.moj.gov.tw/LawClass/LawAllPara.aspx?pcode=B0000001]
+編章節條文
+友善列印 [https://law.moj.gov.tw/LawClass/LawParaDeatil.aspx?media=print&pcode=B0000001&bp=121]
+編章節條文
+法規名稱：
+民法 [https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001]
+EN [https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=B0000001]
+生效狀態：
+※本法規部分或全部條文尚未生效，最後生效日期：未定
+連結舊法規內容 [https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0000001]
+1.八十八年四月二十一日增訂之第 166-1 條條文施行日期，由行政院會同司法院另定之。
+2.一百十五年八月十七日修正公布第 1223 條條文，自公布六個月後施行。
+法規類別：
+行政 ＞ 法務部 ＞ 法律事務目
+所有條文 [https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001]
+編章節 [https://law.moj.gov.tw/LawClass/LawAllPara.aspx?pcode=B0000001]
+條號查詢 [https://law.moj.gov.tw/LawClass/LawSearchCNKey.aspx?BTNType=NO&pcode=B0000001]
+條文檢索 [https://law.moj.gov.tw/LawClass/LawSearchCNKey.aspx?BTNType=CON&pcode=B0000001]
+授權子法 [https://law.moj.gov.tw/LawClass/LawSlaveAll.aspx?pcode=B0000001]
+沿革 [https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=B0000001]
+立法歷程(附帶決議) [https://law.moj.gov.tw/LawClass/LawRedirectLY.aspx?pcode=B0000001]
+※如已配合行政院組織改造，公告變更管轄或停止辦理業務之法規條文，請詳見沿革
+第 四 編 親屬
+第 四 章 監護
+第 三 節 成年人之意定監護
+第 1113-2 條 [https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1113-2]
+稱意定監護者，謂本人與受任人約定，於本人受監護宣告時，受任人允為擔任監護人之契約。
+前項受任人得為一人或數人；其為數人者，除約定為分別執行職務外，應共同執行職務。
+第 1113-3 條 [https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1113-3]
+意定監護契約之訂立或變更，應由公證人作成公證書始為成立。公證人作成公證書後七日內，以書面通知本人住所地之法院。
+前項公證，應有本人及受任人在場，向公證人表明其合意，始得為之。
+意定監護契約於本人受監護宣告時，發生效力。
+第 1113-4 條 [https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1113-4]
+法院為監護之宣告時，受監護宣告之人已訂有意定監護契約者，應以意定監護契約所定之受任人為監護人，同時指定會同開具財產清冊之人。其意定監護契約已載明會同開具財產清冊之人者，法院應依契約所定者指定之，但意定監護契約未載明會同開具財產清冊之人或所載明之人顯不利本人利益者，法院得依職權指定之。
+法院為前項監護之宣告時，有事實足認意定監護受任人不利於本人或有顯不適任之情事者，法院得依職權就第一千一百十一條第一項所列之人選定為監護人。
+第 1113-5 條 [https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1113-5]
+法院為監護之宣告前，意定監護契約之本人或受任人得隨時撤回之。
+意定監護契約之撤回，應以書面先向他方為之，並由公證人作成公證書後，始生撤回之效力。公證人作成公證書後七日內，以書面通知本人住所地之法院。契約經一部撤回者，視為全部撤回。
+法院為監護之宣告後，本人有正當理由者，得聲請法院許可終止意定監護契約。受任人有正當理由者，得聲請法院許可辭任其職務。
+法院依前項許可終止意定監護契約時，應依職權就第一千一百十一條第一項所列之人選定為監護人。
+第 1113-6 條 [https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1113-6]
+法院為監護之宣告後，監護人共同執行職務時，監護人全體有第一千一百零六條第一項或第一千一百零六條之一第一項之情形者，法院得依第十四條第一項所定聲請權人之聲請或依職權，就第一千一百十一條第一項所列之人另行選定或改定為監護人。
+法院為監護之宣告後，意定監護契約約定監護人數人分別執行職務時，執行同一職務之監護人全體有第一千一百零六條第一項或第一千一百零六條之一第一項之情形者，法院得依前項規定另行選定或改定全體監護人。但執行其他職務之監護人無不適任之情形者，法院應優先選定或改定其為監護人。
+法院為監護之宣告後，前二項所定執行職務之監護人中之一人或數人有第一千一百零六條第一項之情形者，由其他監護人執行職務。
+法院為監護之宣告後，第一項及第二項所定執行職務之監護人中之一人或數人有第一千一百零六條之一第一項之情形者，法院得依第十四條第一項所定聲請權人之聲請或依職權解任之，由其他監護人執行職務。
+第 1113-7 條 [https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1113-7]
+意定監護契約已約定報酬或約定不給付報酬者，從其約定；未約定者，監護人得請求法院按其勞力及受監護人之資力酌定之。
+第 1113-8 條 [https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1113-8]
+前後意定監護契約有相牴觸者，視為本人撤回前意定監護契約。
+第 1113-9 條 [https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1113-9]
+意定監護契約約定受任人執行監護職務不受第一千一百零一條第二項、第三項規定限制者，從其約定。
+第 1113-10 條 [https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1113-10]
+意定監護，除本節有規定者外，準用關於成年人監護之規定。
+:::
+最新訊息 [https://law.moj.gov.tw/News/NewsList.aspx]
+中央法規 [https://law.moj.gov.tw/Law/LawSearchLaw.aspx]
+司法解釋 [https://law.moj.gov.tw/Law/LawSearchJudge.aspx]
+條約協定 [https://law.moj.gov.tw/Law/LawSearchAgree.aspx]
+兩岸協議 [https://law.moj.gov.tw/Law/LawSearchTwo.aspx]
+綜合查詢 [https://law.moj.gov.tw/Law/LawSearchAll.aspx]
+跨機關檢索 [https://law.moj.gov.tw/CrossGov/CrossGov.aspx]
+法治宣導專區
+智慧查找 [https://law.moj.gov.tw/SmartSearch/main.aspx]
+法律扶助 [https://law.moj.gov.tw/Service/LegalAid.aspx]
+創意教案 [https://law.moj.gov.tw/Digital/index.aspx]
+法律時事漫談 [https://www.moj.gov.tw/2204/2528/2547/2576/]
+網站使用說明
+網站使用手冊 [https://law.moj.gov.tw/Service/網站使用手冊.pdf]
+會員服務介紹 [https://law.moj.gov.tw/Service/全國法規資料庫會員服務介紹.pdf]
+網站單元簡介 [https://law.moj.gov.tw/Service/Intro.aspx]
+法規資料檢索範圍 [https://law.moj.gov.tw/Service/LawData.aspx]
+資料更新頻率說明 [https://law.moj.gov.tw/Service/refresh.aspx]
+資訊服務
+全國法規連結圖示 [https://law.moj.gov.tw/Service/Link.aspx]
+全國法規作業要點 [https://law.moj.gov.tw/Service/standard.aspx]
+法規名稱英譯標準表 [https://www.ey.gov.tw/Page/4F152FEBB9602003]
+相關網站 [https://law.moj.gov.tw/RelatedWebsite.aspx]
+訂閱電子報
+瀏覽人次總計
+1,665,762,775人
+本月瀏覽人次
+10,329,225人
+目前使用人次
+1,652人
+電子報訂閱人數
+223,281人
+本網站係提供法規之最新動態資訊及資料檢索，並不提供法規及法律諮詢之服務。
+若有任何法律上的疑義，建議您可逕向發布法規之主管機關洽詢。
+本網站法規資料係由政府各機關提供之電子檔或書面文字登打製作，若與各法規主管機關之公布文字有所不同，仍以各法規主管機關之公布資料為準。
+部分資料內容，使用特殊文字或符號，如欲詳閱內容，請連結至司法院網站 [https://www.judicial.gov.tw/jfont/wordsearch.asp] 下載造字檔。
+全國法規資料庫之內容每週五定期更新，當週發布之法律、命令資料，將於完成法規整編作業後，於下週五更新上線。
+法規整編資料截止日：民國 115 年 11 月 06 日
+瀏覽人次總計：1,665,762,775人
+本月瀏覽人次：10,329,225人
+目前使用人次：1,652人
+電子報訂閱：223,281人
+│ 政府網站資料開放宣告 [https://law.moj.gov.tw/Service/Copyright.aspx] │ 隱私權保護宣告 [https://law.moj.gov.tw/Service/Privacy.aspx] │ 資訊安全政策 [https://www.moj.gov.tw/2204/2645/2700/] │ Q & A [https://law.moj.gov.tw/Qanda.aspx] │ 意見回饋 [https://law.moj.gov.tw/ServiceMail.aspx] │ API文件 [https://law.moj.gov.tw/api/swagger] │
+本網站由法務部全國法規資料庫工作小組維運管理.
+法務部地址：100204 台北市重慶南路一段130號 電話：(02)2191-0189
+第二辦公室地址：100006 台北市貴陽街1段235號 電話：(02)2191-0189
+[https://accessibility.moda.gov.tw/Applications/Detail?category=20260806090705]
+回上方

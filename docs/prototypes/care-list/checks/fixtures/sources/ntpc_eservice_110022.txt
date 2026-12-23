@@ -1,0 +1,96 @@
+URL: https://service.ntpc.gov.tw/eservice/CaseData.action?itemId=110022
+FETCHED: 2026-12-22
+HTTP: 200
+---
+新北市政府線上申辦-案件說明
+新北市政府申辦E服務
+跳到主要內容區塊
+:::
+回雲端櫃檯
+．網站導覽 [https://service.ntpc.gov.tw/service/SiteMap.action]
+．會員登入
+．會員註冊
+回雲端櫃檯
+您好
+登出
+漢堡選單icon
+我的申辦案件 [https://service.ntpc.gov.tw/eservice/MyCaseList.action]
+滿意度意見調查表 [https://docs.google.com/forms/d/e/1FAIpQLScJFpCl1d00B_1pN8anB39XUIfAMRzj9Irttcy8FaUlbLT2og/viewform?formkey=dG9ORjdQWTEyUFc1SWtYc0lpUXBUVVE6MQ#gid=3]
+機關案件處理期限表
+公所案件處理期限表
+免書證證明文件
+相關連結 [https://service.ntpc.gov.tw/eservice/RelatedLink.action]
+案件進度查詢
+案件編號
+案件查詢碼
+輸入圖形碼
+送出查詢
+各類公文進度查詢
+[https://doc2-exthird.ntpc.gov.tw/ODQuery/ODQuery/ODQuery.ASPX]
+::: 現在位置：
+首頁
+案件說明
+核發身心障礙證明
+線上申辦
+[https://service.ntpc.gov.tw/eservice/Ac110022.action]
+線上申辦
+[https://dpws.sfaa.gov.tw/online_apply.jsp]
+線上申辦
+[https://service.ntpc.gov.tw/eservice/PubAC.action?itemId=110022]
+書表下載
+網頁維護：
+新北市政府社會局身心障礙福利科
+申請說明：
+經衛生福利部指定醫院合格醫師鑑定，符合身心障礙證明核發標準者。
+申請對象：
+一般民眾
+承辦資訊：
+承辦單位:新北市政府社會局身心障礙福利科
+地址:新北市板橋區中山路1段161號1樓
+承辦人員:林先生、陳先生、陳先生、沈小姐、李先生
+聯絡電話:(02)2960-3456 分機3620、3792、3794；(02)29597121分機19、22
+承辦單位:新北市政府社會局身心障礙福利科
+地址:新北市板橋區中山路1段161號1樓
+承辦人員:林先生、陳先生、陳先生、沈小姐、李先生
+聯絡電話:(02)2960-3456 分機3620、3792、3794；(02)29597121分機19、22
+−
+應備證件：
+申請人應自行檢附之文件：
+一、申請人之國民身分證正背面影本（未滿14歲未請領國民身分證者檢附戶口名簿）。
+二、申請人之3個月內1吋半身照片3張。
+三、申請人印章。
+四、身心障礙證明（初次鑑定者免持）。
+五、受委託申請者須檢附受委託人之個人身分證明文件及印章（或簽名）。
+六、身心障礙者因自認原障礙類別有程度改變或障礙類別增加等情形，欲自行申請重新鑑定者，應另檢具3個月內身心障礙相關診斷證明。（惟如近3個月內有至欲辦理鑑定之醫院就醫者，可填寫鑑定表第1頁之聲明書先行領取鑑定表，並於鑑定時補開立診斷書）
+七、如欲申請到宅鑑定，請攜帶足資證明(1)全癱無法自行下床、(2)需二十四小時使用呼吸器或維生設備、(3)長期重度昏迷或(4)其他特殊困難：現診斷為長期臥床或行動困難，且經前次身心障礙鑑定重度(含)以上者，診斷為失智症(b117.3、b164.3)、特定肢體障礙(b710b.3、b730a.3及b730b.3、b735.3、b765.3)、平衡障礙(b235.3)者。以上情形任一之診斷證明書或身心障礙者到宅鑑定里長證明（含病歷摘要）。【到宅鑑定流程可至新北市政府衛生局網站查詢：https://www.health.ntpc.gov.tw/basic/?node=10657】 【另如申請到宅鑑定時，鑑定場所為外縣市者，應備文件請洽新北市政府衛生局：（02）2257-7155】
+系統代為查調，申請人免自行檢附之文件：
+※戶籍謄本。
+※社福資料。
+申請方式：
+1.檢附應備文件至各區公所領取1份身心障礙鑑定表
+2.至合格指定醫療院所申請鑑定
+交付方式：
+戶籍地區公所發放
+處理期限：
+30天
+備 註：
+*處理天數係自申請人至醫院完成鑑定流程後，醫院將鑑定表送出至新北市政府衛生局起算。
+*另區公所完成身心障礙證明製作後尚需7日進行通知或郵寄發放。
+*各縣市指定鑑定醫院名單，可至衛生福利部護理及健康照護司網站（https://dep.mohw.gov.tw/DONAHC/np-1030-104.html）查詢。(身心障礙鑑定專區>身心障礙鑑定醫院名冊及鑑定類別)
+線上申辦
+[https://service.ntpc.gov.tw/eservice/Ac110022.action]
+線上申辦 [https://dpws.sfaa.gov.tw/online_apply.jsp]
+線上申辦
+[https://service.ntpc.gov.tw/eservice/PubAC.action?itemId=110022]
+書表下載
+本府聯絡資訊 [https://www.ntpc.gov.tw/ch/home.jsp?id=1313&parentpath=0,6] |
+為民服務櫃檯服務時間 [https://www.ntpc.gov.tw/ch/home.jsp?id=1102&parentpath=0,6] |
+政府網站資料開放宣告 [https://www.ntpc.gov.tw/ch/home.jsp?id=1104&parentpath=0,6]
+地 址：220242新北市板橋區中山路1段161號 [https://www.ntpc.gov.tw/ch/home.jsp?id=1448&parentpath=0,6]
+業務諮詢：02-29603456 (轉業務機關分機 [https://www.ntpc.gov.tw/ch/home.jsp?id=1313&parentpath=0,6] )
+建議最佳瀏覽器解析度為1024 x768
+建議使用Microsoft Edge、FireFox 、Safari 、Chrome 瀏覽器瀏覽本網站
+[https://accessibility.moda.gov.tw/Applications/Detail?category=20250813141049]
+[https://www.gov.tw/]
+瀏覽人次：0066445112
+回最上方

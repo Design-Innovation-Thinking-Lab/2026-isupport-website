@@ -1,0 +1,273 @@
+URL: https://www.mol.gov.tw/1607/28690/83093/83096/83102/83116/lpsimplelist
+FETCHED: 2026-11-08
+HTTP: 200
+---
+申請流程-勞動部全球資訊網中文網
+按Enter到主內容區
+:::
+政府資訊公開 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=27414]
+常見問答 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=3275]
+RSS [https://www.mol.gov.tw/2578/2582/3271/post]
+回首頁 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=3267]
+勞動法令 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=3274]
+English [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=3273]
+民意信箱 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=3272]
+網站導覽 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=3268]
+字級：
+A-
+A
+A+
+[https://www.mol.gov.tw/]
+查詢
+搜尋功能
+搜尋
+熱門關鍵字：
+勞工申訴 [https://www.mol.gov.tw/2578/2597/?q=勞工申訴]
+年金 [https://www.mol.gov.tw/2578/2597/?q=年金]
+勞動檢查 [https://www.mol.gov.tw/2578/2597/?q=勞動檢查]
+勞動基準法修法
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=23486]
+文字客服
+文字客服
+有任何問題嗎？ 歡迎試試智能機器人: 樂博
+文字客服
+本部簡介 [https://www.mol.gov.tw/1607/1608/normalnodelist]
+正副首長介紹 [https://www.mol.gov.tw/1607/1608/80563/lpsimplelist]
+職掌及組織 [https://www.mol.gov.tw/1607/1608/1614/nodelist]
+勞動大事紀 [https://www.mol.gov.tw/1607/1608/1620/lpsimplelist]
+勞動部辦公位置地圖點位 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=2973]
+聯絡資訊 [https://www.mol.gov.tw/1607/1608/1624/2976/post]
+新聞公告 [https://www.mol.gov.tw/1607/1632/normalnodelist]
+新聞稿 [https://www.mol.gov.tw/1607/1632/1633/lpsimplelist]
+即時新聞澄清 [https://www.mol.gov.tw/1607/1632/2660/lpsimplelist]
+公布欄 [https://www.mol.gov.tw/1607/1632/2665/lpsimplelist]
+就業資訊 [https://www.mol.gov.tw/1607/1632/1638/lpsimplelist]
+歷史新聞 [https://www.mol.gov.tw/1607/1632/1640/lpsimplelist]
+業務專區 [https://www.mol.gov.tw/1607/28162/normalnodelist]
+勞動政策、國際事務 [https://www.mol.gov.tw/1607/28162/28600/nodelist]
+勞動關係 [https://www.mol.gov.tw/1607/28162/28296/nodelist]
+勞動條件、就業平等 [https://www.mol.gov.tw/1607/28162/28166/nodelist]
+勞動保險 [https://www.mol.gov.tw/1607/28162/28472/nodelist]
+勞動福祉、退休 [https://www.mol.gov.tw/1607/28162/28540/nodelist]
+職業安全衛生及勞動檢查 [https://www.mol.gov.tw/1607/28162/28598/lpsimplelist]
+就業服務、職業訓練、外國人才事務 [https://www.mol.gov.tw/1607/28162/86024/nodelist]
+其他重要專區 [https://www.mol.gov.tw/1607/28162/28652/nodelist]
+便民服務 [https://www.mol.gov.tw/1607/28690/normalnodelist]
+線上服務系統 [https://www.mol.gov.tw/1607/28690/82567/nodelist]
+行政救濟/申訴專區 [https://www.mol.gov.tw/1607/28690/28700/nodelist]
+常見問答 [https://www.mol.gov.tw/1607/28690/2282/nodeListSearch]
+因應天災之勞工協助措施 [https://www.mol.gov.tw/1607/28690/86491/86498/lpsimplelist]
+從懷孕到養育子女，有什麼保障? [https://www.mol.gov.tw/1607/28690/82752/nodelist]
+我要退休了，有什麼保障與權利? [https://www.mol.gov.tw/1607/28690/82833/nodelist]
+就業安定費怎麼繳？繳多少？ [https://www.mol.gov.tw/1607/28690/83030/nodelist]
+我要找外籍家庭看護 / 幫傭 [https://www.mol.gov.tw/1607/28690/83093/nodelist]
+從上班到休假，我該瞭解的權益有哪些? [https://www.mol.gov.tw/1607/28690/83306/nodelist]
+被資遣（解僱），我的權益要注意什麼？ [https://www.mol.gov.tw/1607/28690/83245/nodelist]
+發生職災怎麼辦? [https://www.mol.gov.tw/1607/28690/83284/nodelist]
+我失業了該怎麼辦? [https://www.mol.gov.tw/1607/28690/82583/nodelist]
+青年就業協助 [https://www.mol.gov.tw/1607/28690/85011/nodelist]
+我想聘僱外國專業人士(白領)該怎麼做？ [https://www.mol.gov.tw/1607/28690/85508/nodelist]
+移工聘僱後管理 [https://www.mol.gov.tw/1607/28690/85770/nodelist]
+發生職場霸凌怎麼辦? [https://www.mol.gov.tw/1607/28690/86099/nodelist]
+我想要參加職業訓練 [https://www.mol.gov.tw/1607/28690/87707/nodelist]
+部分工時／工讀生，我該瞭解的權益有哪些? [https://www.mol.gov.tw/1607/28690/87756/nodelist]
+我有工作了，勞、就、災保應如何處理? [https://www.mol.gov.tw/1607/28690/87626/nodelist]
+職場性騷擾預防及處理 [https://www.mol.gov.tw/1607/28690/87973/nodelist]
+勞工若生病或受傷，有什麼保障？ [https://www.mol.gov.tw/1607/28690/88598/nodelist]
+發生勞資爭議怎麼辦？ [https://www.mol.gov.tw/1607/28690/89680/nodelist]
+我不服勞動法令之行政處分，如何提起救濟？ [https://www.mol.gov.tw/1607/28690/89764/nodelist]
+政府資訊公開 [https://www.mol.gov.tw/1607/28752/normalnodelist]
+勞動部因應國際情勢我國出口供應鏈支持方案 [https://www.mol.gov.tw/1607/28752/79749/79773/post]
+預算、決算書及會計月報 [https://www.mol.gov.tw/1607/28752/28754/nodelist]
+研究報告與出版品 [https://www.mol.gov.tw/1607/28752/28764/nodelist]
+捐補助專區 [https://www.mol.gov.tw/1607/28752/28774/nodelist]
+性別平等專區 [https://www.mol.gov.tw/1607/28752/28798/nodelist]
+廉政專區 [https://www.mol.gov.tw/1607/28752/28820/nodelist]
+人權專區 [https://www.mol.gov.tw/1607/28752/28856/nodelist]
+書面之公共工程及採購契約 [https://www.mol.gov.tw/1607/28752/28862/lpsimplelist]
+人民申請提供政府資訊案件統計 [https://www.mol.gov.tw/1607/28752/28864/30071/post]
+公共設施維護管理資訊 [https://www.mol.gov.tw/1607/28752/28866/30873/post]
+本部及所屬機關行動服務發展現況 [https://www.mol.gov.tw/1607/28752/28868/lpsimplelist]
+開放資料 [https://www.mol.gov.tw/1607/28752/28870/30082/post]
+辦理政策宣導相關廣告執行情形 [https://www.mol.gov.tw/1607/28752/28872/lpsimplelist]
+主管勞動業務財團法人 [https://www.mol.gov.tw/1607/28752/54697/nodelist]
+內部控制聲明書 [https://www.mol.gov.tw/1607/28752/28876/30107/post]
+法規命令草案年度立法計畫專區 [https://www.mol.gov.tw/1607/28752/65417/nodelist]
+本部辦理所屬機關員額評鑑專區 [https://www.mol.gov.tw/1607/28752/68738/68898/post]
+遊說法專區 [https://www.mol.gov.tw/1607/28752/28726/nodelist]
+個人資料管理 [https://www.mol.gov.tw/1607/28752/28732/nodelist]
+國家賠償
+[https://www.mol.gov.tw/1607/28752/28744/nodelist]
+勞動部檔案資訊應用申請區
+[https://www.mol.gov.tw/1607/28752/28712/nodelist]
+因公派員出國計畫考察費用執行情形 [https://www.mol.gov.tw/1607/28752/86364/lpsimplelist]
+安全防護專區 [https://www.mol.gov.tw/1607/28752/87344/lpsimplelist]
+勞動部人民申請案件處理時限表 [https://www.mol.gov.tw/media/h2mlv024/勞動部人民申請案件處理時限表.pdf?mediaDL=true]
+勞動統計專網 [https://www.mol.gov.tw/1607/71771/normalnodelist]
+最新消息 [https://www.mol.gov.tw/1607/71771/71774/76068/nodelist]
+統計查詢 [https://www.mol.gov.tw/1607/71771/71799/nodelist]
+統計專刊 [https://www.mol.gov.tw/1607/71771/72772/statisticalReportList]
+統計調查 [https://www.mol.gov.tw/1607/71771/72867/nodelist]
+薪資統計 [https://www.mol.gov.tw/1607/71771/72956/nodelist]
+族群統計 [https://www.mol.gov.tw/1607/71771/73009/nodelist]
+性別統計專區 [https://www.mol.gov.tw/1607/71771/73363/nodelist]
+統計名詞與分類 [https://www.mol.gov.tw/1607/71771/73495/nodelist]
+網路填報 [https://www.mol.gov.tw/1607/71771/73514/nodelist]
+關於勞動統計 [https://www.mol.gov.tw/1607/71771/73524/nodelist]
+相關連結 [https://www.mol.gov.tw/1607/2566/normalnodelist]
+國外勞工業務網站 [https://www.mol.gov.tw/1607/2566/2567/lpsimplelist]
+消費者保護 [https://www.mol.gov.tw/1607/2566/2570/lpsimplelist]
+勞工體格及健康檢查認可醫療機構名單 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=3439]
+公文附件下載 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=26923]
+外部連結 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=61684]
+:::
+國外引進
+工作內容
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=83110]
+資格規範
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=83114]
+申請流程
+[https://www.mol.gov.tw/1607/28690/83093/83096/83102/83116/lpsimplelist]
+常見問答
+[https://www.mol.gov.tw/1607/28690/83093/83096/83102/83119/lpsimplelist]
+勞動部所屬機關
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=23460]
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=23464]
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=23468]
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=23472]
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=23476]
+首頁 [https://www.mol.gov.tw/]
+便民服務 [https://www.mol.gov.tw/1607/28690/normalnodelist]
+我要找外籍家庭看護 / 幫傭 [https://www.mol.gov.tw/1607/28690/83093/nodelist]
+申請家庭看護工 [https://www.mol.gov.tw/1607/28690/83093/83096/nodelist]
+國外引進 [https://www.mol.gov.tw/1607/28690/83093/83096/83102/nodelist]
+申請流程
+瀏覽人次：
+最後更新時間：114-09-22
+移工轉換雇主專區
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=89728]
+申請作業流程圖
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=83126]
+申請書表
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=83125]
+外國人申請案件網路線上申辦系統
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=83123]
+家庭看護工雇主可以經由網路線上申辦系統，申辦外國人各類招募許可、聘僱許可、轉出及資料異動等聘僱外國人相關申請案。
+移工案件申辦進度查詢
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=83122]
+透過直聘中心申辦服務
+[https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=83121]
+共
+6筆資料，第
+1/1頁，每頁顯示
+10
+20
+30
+40
+筆
+第一頁 [https://www.mol.gov.tw/1607/28690/83093/83096/83102/83116/lpsimplelist?Page=1&PageSize=10]
+1 [https://www.mol.gov.tw/1607/28690/83093/83096/83102/83116/lpsimplelist?Page=1&PageSize=10]
+最後一頁 [https://www.mol.gov.tw/1607/28690/83093/83096/83102/83116/lpsimplelist?Page=1&PageSize=10]
+收合
+本部簡介 [https://www.mol.gov.tw/1607/1608/normalnodelist]
+正副首長介紹 [https://www.mol.gov.tw/1607/1608/80563/lpsimplelist]
+職掌及組織 [https://www.mol.gov.tw/1607/1608/1614/nodelist]
+勞動大事紀 [https://www.mol.gov.tw/1607/1608/1620/lpsimplelist]
+勞動部辦公位置地圖點位 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=2973]
+聯絡資訊 [https://www.mol.gov.tw/1607/1608/1624/2976/post]
+新聞公告 [https://www.mol.gov.tw/1607/1632/normalnodelist]
+新聞稿 [https://www.mol.gov.tw/1607/1632/1633/lpsimplelist]
+即時新聞澄清 [https://www.mol.gov.tw/1607/1632/2660/lpsimplelist]
+公布欄 [https://www.mol.gov.tw/1607/1632/2665/lpsimplelist]
+就業資訊 [https://www.mol.gov.tw/1607/1632/1638/lpsimplelist]
+歷史新聞 [https://www.mol.gov.tw/1607/1632/1640/lpsimplelist]
+業務專區 [https://www.mol.gov.tw/1607/28162/normalnodelist]
+勞動政策、國際事務 [https://www.mol.gov.tw/1607/28162/28600/nodelist]
+勞動關係 [https://www.mol.gov.tw/1607/28162/28296/nodelist]
+勞動條件、就業平等 [https://www.mol.gov.tw/1607/28162/28166/nodelist]
+勞動保險 [https://www.mol.gov.tw/1607/28162/28472/nodelist]
+勞動福祉、退休 [https://www.mol.gov.tw/1607/28162/28540/nodelist]
+職業安全衛生及勞動檢查 [https://www.mol.gov.tw/1607/28162/28598/lpsimplelist]
+就業服務、職業訓練、外國人才事務 [https://www.mol.gov.tw/1607/28162/86024/nodelist]
+其他重要專區 [https://www.mol.gov.tw/1607/28162/28652/nodelist]
+便民服務 [https://www.mol.gov.tw/1607/28690/normalnodelist]
+線上服務系統 [https://www.mol.gov.tw/1607/28690/82567/nodelist]
+行政救濟/申訴專區 [https://www.mol.gov.tw/1607/28690/28700/nodelist]
+常見問答 [https://www.mol.gov.tw/1607/28690/2282/nodeListSearch]
+因應天災之勞工協助措施 [https://www.mol.gov.tw/1607/28690/86491/86498/lpsimplelist]
+從懷孕到養育子女，有什麼保障? [https://www.mol.gov.tw/1607/28690/82752/nodelist]
+我要退休了，有什麼保障與權利? [https://www.mol.gov.tw/1607/28690/82833/nodelist]
+就業安定費怎麼繳？繳多少？ [https://www.mol.gov.tw/1607/28690/83030/nodelist]
+我要找外籍家庭看護 / 幫傭 [https://www.mol.gov.tw/1607/28690/83093/nodelist]
+從上班到休假，我該瞭解的權益有哪些? [https://www.mol.gov.tw/1607/28690/83306/nodelist]
+被資遣（解僱），我的權益要注意什麼？ [https://www.mol.gov.tw/1607/28690/83245/nodelist]
+發生職災怎麼辦? [https://www.mol.gov.tw/1607/28690/83284/nodelist]
+我失業了該怎麼辦? [https://www.mol.gov.tw/1607/28690/82583/nodelist]
+青年就業協助 [https://www.mol.gov.tw/1607/28690/85011/nodelist]
+我想聘僱外國專業人士(白領)該怎麼做？ [https://www.mol.gov.tw/1607/28690/85508/nodelist]
+移工聘僱後管理 [https://www.mol.gov.tw/1607/28690/85770/nodelist]
+發生職場霸凌怎麼辦? [https://www.mol.gov.tw/1607/28690/86099/nodelist]
+我想要參加職業訓練 [https://www.mol.gov.tw/1607/28690/87707/nodelist]
+部分工時／工讀生，我該瞭解的權益有哪些? [https://www.mol.gov.tw/1607/28690/87756/nodelist]
+我有工作了，勞、就、災保應如何處理? [https://www.mol.gov.tw/1607/28690/87626/nodelist]
+職場性騷擾預防及處理 [https://www.mol.gov.tw/1607/28690/87973/nodelist]
+勞工若生病或受傷，有什麼保障？ [https://www.mol.gov.tw/1607/28690/88598/nodelist]
+發生勞資爭議怎麼辦？ [https://www.mol.gov.tw/1607/28690/89680/nodelist]
+我不服勞動法令之行政處分，如何提起救濟？ [https://www.mol.gov.tw/1607/28690/89764/nodelist]
+政府資訊公開 [https://www.mol.gov.tw/1607/28752/normalnodelist]
+勞動部因應國際情勢我國出口供應鏈支持方案 [https://www.mol.gov.tw/1607/28752/79749/79773/post]
+預算、決算書及會計月報 [https://www.mol.gov.tw/1607/28752/28754/nodelist]
+研究報告與出版品 [https://www.mol.gov.tw/1607/28752/28764/nodelist]
+捐補助專區 [https://www.mol.gov.tw/1607/28752/28774/nodelist]
+性別平等專區 [https://www.mol.gov.tw/1607/28752/28798/nodelist]
+廉政專區 [https://www.mol.gov.tw/1607/28752/28820/nodelist]
+人權專區 [https://www.mol.gov.tw/1607/28752/28856/nodelist]
+書面之公共工程及採購契約 [https://www.mol.gov.tw/1607/28752/28862/lpsimplelist]
+人民申請提供政府資訊案件統計 [https://www.mol.gov.tw/1607/28752/28864/30071/post]
+公共設施維護管理資訊 [https://www.mol.gov.tw/1607/28752/28866/30873/post]
+本部及所屬機關行動服務發展現況 [https://www.mol.gov.tw/1607/28752/28868/lpsimplelist]
+開放資料 [https://www.mol.gov.tw/1607/28752/28870/30082/post]
+辦理政策宣導相關廣告執行情形 [https://www.mol.gov.tw/1607/28752/28872/lpsimplelist]
+主管勞動業務財團法人 [https://www.mol.gov.tw/1607/28752/54697/nodelist]
+內部控制聲明書 [https://www.mol.gov.tw/1607/28752/28876/30107/post]
+法規命令草案年度立法計畫專區 [https://www.mol.gov.tw/1607/28752/65417/nodelist]
+本部辦理所屬機關員額評鑑專區 [https://www.mol.gov.tw/1607/28752/68738/68898/post]
+遊說法專區 [https://www.mol.gov.tw/1607/28752/28726/nodelist]
+個人資料管理 [https://www.mol.gov.tw/1607/28752/28732/nodelist]
+國家賠償
+[https://www.mol.gov.tw/1607/28752/28744/nodelist]
+勞動部檔案資訊應用申請區
+[https://www.mol.gov.tw/1607/28752/28712/nodelist]
+因公派員出國計畫考察費用執行情形 [https://www.mol.gov.tw/1607/28752/86364/lpsimplelist]
+安全防護專區 [https://www.mol.gov.tw/1607/28752/87344/lpsimplelist]
+勞動部人民申請案件處理時限表 [https://www.mol.gov.tw/media/h2mlv024/勞動部人民申請案件處理時限表.pdf?mediaDL=true]
+勞動統計專網 [https://www.mol.gov.tw/1607/71771/normalnodelist]
+最新消息 [https://www.mol.gov.tw/1607/71771/71774/76068/nodelist]
+統計查詢 [https://www.mol.gov.tw/1607/71771/71799/nodelist]
+統計專刊 [https://www.mol.gov.tw/1607/71771/72772/statisticalReportList]
+統計調查 [https://www.mol.gov.tw/1607/71771/72867/nodelist]
+薪資統計 [https://www.mol.gov.tw/1607/71771/72956/nodelist]
+族群統計 [https://www.mol.gov.tw/1607/71771/73009/nodelist]
+性別統計專區 [https://www.mol.gov.tw/1607/71771/73363/nodelist]
+統計名詞與分類 [https://www.mol.gov.tw/1607/71771/73495/nodelist]
+網路填報 [https://www.mol.gov.tw/1607/71771/73514/nodelist]
+關於勞動統計 [https://www.mol.gov.tw/1607/71771/73524/nodelist]
+相關連結 [https://www.mol.gov.tw/1607/2566/normalnodelist]
+國外勞工業務網站 [https://www.mol.gov.tw/1607/2566/2567/lpsimplelist]
+消費者保護 [https://www.mol.gov.tw/1607/2566/2570/lpsimplelist]
+勞工體格及健康檢查認可醫療機構名單 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=3439]
+公文附件下載 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=26923]
+外部連結 [https://www.mol.gov.tw/umbraco/surface/Ini/CountAndRedirectUrl?nodeId=61684]
+:::
+本部總機：(02)8995-6866本部傳真：(02)8590-2960
+勞工諮詢申訴專線：1955
+104472 臺北市中山區松江路207號
+政府網站資料開放宣告 [https://www.mol.gov.tw/2578/2584/3276/post]
+隱私權政策及網站安全政策 [https://www.mol.gov.tw/2578/2584/3277/post]
+本部網址：https://www.mol.gov.tw/
+為提供更為穩定的瀏覽品質與使用體驗，建議更新瀏覽器至以下版本：IE10(含)以上、最新版本Chrome、最新版本Firefox 最佳解析度1024*768
+更新日期:115-11-06
+累計瀏覽人次:
+[https://accessibility.moda.gov.tw/Applications/Detail?category=20250116134214]
+[https://www.gov.tw/]
+回頁首

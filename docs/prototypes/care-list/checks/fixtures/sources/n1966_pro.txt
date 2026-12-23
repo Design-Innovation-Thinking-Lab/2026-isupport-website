@@ -1,0 +1,159 @@
+URL: https://1966.gov.tw/LTC/cp-6451-70123-207.html
+FETCHED: 2026-11-08
+HTTP: 200
+---
+專業服務-
+衛福部 長照專區(1966專線)
+按Enter到主內容區
+:::
+[https://1966.gov.tw/LTC/mp-207.html]
+部長信箱 [https://www.email.mohw.gov.tw/]
+衛生福利部 [https://www.mohw.gov.tw/]
+網站導覽 [https://1966.gov.tw/LTC/sitemap-207.html]
+專區首頁 [https://1966.gov.tw/LTC/mp-207.html]
+搜尋
+最新消息 [https://1966.gov.tw/LTC/lp-6440-207.html]
+政策與公開資訊
+政策總覽 [https://1966.gov.tw/LTC/lp-6572-207.html]
+資訊公開 [https://1966.gov.tw/LTC/lp-6443-207.html]
+長照服務發展基金獎(補)助專區 [https://1966.gov.tw/LTC/np-6444-207.html]
+服務項目
+給付及支付 [https://1966.gov.tw/LTC/np-6450-207.html]
+家庭照顧者支持服務 [https://1966.gov.tw/LTC/lp-6455-207.html]
+失智照護 [https://1966.gov.tw/LTC/lp-6456-207.html]
+住宿式機構服務 [https://1966.gov.tw/LTC/lp-6457-207.html]
+醫療銜接長照 [https://1966.gov.tw/LTC/lp-6458-207.html]
+社區整體照顧服務體系 [https://1966.gov.tw/LTC/np-6459-207.html]
+聘僱外看家庭可使用長照服務 [https://1966.gov.tw/LTC/lp-6460-207.html]
+照顧服務相關指引 [https://1966.gov.tw/LTC/lp-7565-207.html]
+長照地理資訊地圖 [https://ltcpgis.mohw.gov.tw/]
+影音與資源
+長照識別標誌(LOGO)及相關標章 [https://1966.gov.tw/LTC/lp-6463-207.html]
+影音、平面文宣與活動 [https://1966.gov.tw/LTC/lp-6464-207.html]
+授權說明 [https://1966.gov.tw/LTC/np-7408-207.html]
+統計專區
+長期十年計畫3.0相關統計表 [https://1966.gov.tw/LTC/lp-7438-207.html]
+長期十年計畫2.0相關統計表 [https://1966.gov.tw/LTC/lp-6485-207.html]
+高齡及長期照顧統計/長期照顧類 [https://dep.mohw.gov.tw/dos/cp-5223-62358-113.html#_4.%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7]
+臺灣高齡健康與長照服務年報 [https://1966.gov.tw/LTC/lp-6487-207.html]
+長照服務滿意度調查 [https://1966.gov.tw/LTC/lp-6526-207.html]
+長照服務人員專區
+長照人員相關法規 [https://1966.gov.tw/LTC/np-6638-207.html]
+長照人員資格、認證與登錄 [https://1966.gov.tw/LTC/np-7606-207.html]
+長照人員訓練課程與進階課程 [https://1966.gov.tw/LTC/np-6641-207.html]
+長照人員繼續教育與積分 [https://1966.gov.tw/LTC/np-7607-207.html]
+長照人員繼續教育積分認可單位與開課單位 [https://1966.gov.tw/LTC/np-6640-207.html]
+地方政府辦理長照人員認證、補換發、更新認證申請聯絡資訊 [https://1966.gov.tw/LTC/np-6708-207.html]
+:::
+首頁 [https://1966.gov.tw/LTC/mp-207.html]
+服務項目 [https://1966.gov.tw/LTC/np-6449-207.html]
+給付及支付 [https://1966.gov.tw/LTC/np-6450-207.html]
+照顧及專業服務 [https://1966.gov.tw/LTC/np-6451-207.html]
+回上一頁
+友善列印
+[
+javascript:FBShare('https://1966.gov.tw/LTC/cp-6451-70123-207.html')
+]
+[
+javascript:TwitterShare('https://1966.gov.tw/LTC/cp-6451-70123-207.html')
+]
+[
+javascript:LineShare('https://1966.gov.tw/LTC/cp-6451-70123-207.html')
+]
+專業服務
+資料來源：長期照顧司
+建檔日期：111-06-21
+更新時間：114-12-15
+長照專業服務照顧組合，置入復能(reablement)觀念，目的是為了讓長照個案學習自主生活，不再總是被照顧，透過專業人員短時間且密集性之介入服務，指導個案及主要照顧者，達到訓練目標，讓個案學習自我照顧能力或家屬學習照顧技巧。長照失能個案如有使用專業服務之需求可向居住地政府照管中心或A單位個管員提出。
+專業服務之使用，係以指導個案及照顧者學習自主獨立或照顧技巧，達成訓練目標即予結案，因此，同一專業服務目標，不超過12次（每週至多1次為原則）， 並於6個月內完成訓練。個案及主要照顧者應就原服務訓練所指導之內容，於日常生活中加強個案自我訓練，以維專業服務之效益。倘有新訓練目標之需求且為同代碼之照顧組合則需間隔90天，再啟動下一階段新的訓練目標，以循序漸進方式達成訓練與學習成效。
+專業服務項目說明如下：
+碼別
+專業服務項目
+給付標準
+CA07
+IADLs復能、ADLs復能照護
+1組(3次) / 4,500元
+CA08
+「個別化服務計畫(ISP)」擬定與執行
+1組(4次) / 6,000元
+CB01a
+營養照護
+1組(3次) / 4,500元
+CB02
+進食與吞嚥照護
+1組(6次) / 9,000元
+CB03
+困擾行為照護
+1組(3次) / 4,500元
+CB04
+臥床或長期活動受限照護
+1組(6次) / 9,000元
+CC01
+居家環境安全或無障礙空間規劃指導
+1組(2次) / 2,000元
+CD02
+居家護理指導與諮詢
+1組(4次) / 6,000元
+備註：1.原民區或離島支付加計兩成。 2.給付金額含民眾部分負擔。
+附件下載
+長照專業服務手冊1120109(公告修正).pdf [https://www.mohw.gov.tw/dl-78065-407f8a74-8c0d-483d-b8c3-2a62b1c1ee33.html] 112-01-17
+長照專業服務手冊-修正說明表(公告).pdf [https://www.mohw.gov.tw/dl-81730-73c04f35-f89f-4f8a-a9f1-445fcef62caa.html] 112-01-09
+長照專業服務操作指引-觀念篇_公告.pdf [https://www.mohw.gov.tw/dl-78071-b58019b7-cbf9-4e18-a743-5361e2adde87.html] 112-01-10
+長照專業服務操作指引-操作篇-共通操作指引_公告.pdf [https://www.mohw.gov.tw/dl-78070-2ee0d1d0-44f0-4f7f-88a5-49e246165693.html] 112-01-10
+長照專業服務操作指引-操作篇-居家護理指導與諮詢操作指引_公告.pdf [https://www.mohw.gov.tw/dl-78068-fdcfd988-1303-4a60-85ed-a9d9ffdb57f1.html] 112-01-10
+長照專業服務操作指引-附錄一-服務紀錄參考格式_公告.pdf [https://www.mohw.gov.tw/dl-78067-3e55d58e-3f43-446b-ac25-c8a1428688aa.html] 112-02-17
+長照專業服務操作指引-附錄二-居家護理指導與諮詢服務的處置指引_公告.pdf [https://www.mohw.gov.tw/dl-78066-984e6be2-8995-4d86-bcd9-a2750c5f4bac.html] 112-01-10
+長照專業服務操作指引-附錄三-案例說明_公告.pdf [https://www.mohw.gov.tw/dl-78069-31ac20ce-2315-4f92-9de3-e563a0f6ee95.html] 112-01-10
+L2+L3課程及師資公告函.pdf [https://www.mohw.gov.tw/dl-82307-9bbc8425-3dff-4c48-af1f-e1d3f8a6138d.html] 112-02-17
+長期照顧專業課程(LevelⅡ).pdf [https://www.mohw.gov.tw/dl-82308-59643a2b-70d8-47af-8e48-a8399918e72c.html] 112-02-17
+長期照顧整合課程(LevelⅢ).pdf [https://www.mohw.gov.tw/dl-82309-c30a3098-b6d3-4ab0-a5c0-f406d96797c5.html] 112-02-17
+長期照顧專業課程(LevelⅡ)及整合課程(LevelⅢ)授課講師資格.pdf [https://www.mohw.gov.tw/dl-82310-9f6bc2b4-d9ce-4ea0-a9b2-612d787323b6.html] 112-02-17
+收合
+最新消息 [https://1966.gov.tw/LTC/lp-6440-207.html]
+政策與公開資訊 [https://1966.gov.tw/LTC/np-6441-207.html]
+政策總覽 [https://1966.gov.tw/LTC/lp-6572-207.html]
+資訊公開 [https://1966.gov.tw/LTC/lp-6443-207.html]
+長照服務發展基金獎(補)助專區 [https://1966.gov.tw/LTC/np-6444-207.html]
+服務項目 [https://1966.gov.tw/LTC/np-6449-207.html]
+給付及支付 [https://1966.gov.tw/LTC/np-6450-207.html]
+家庭照顧者支持服務 [https://1966.gov.tw/LTC/lp-6455-207.html]
+失智照護 [https://1966.gov.tw/LTC/lp-6456-207.html]
+住宿式機構服務 [https://1966.gov.tw/LTC/lp-6457-207.html]
+醫療銜接長照 [https://1966.gov.tw/LTC/lp-6458-207.html]
+社區整體照顧服務體系 [https://1966.gov.tw/LTC/np-6459-207.html]
+聘僱外看家庭可使用長照服務 [https://1966.gov.tw/LTC/lp-6460-207.html]
+照顧服務相關指引 [https://1966.gov.tw/LTC/lp-7565-207.html]
+長照地理資訊地圖 [https://ltcpgis.mohw.gov.tw/]
+影音與資源 [https://1966.gov.tw/LTC/np-6462-207.html]
+長照識別標誌(LOGO)及相關標章 [https://1966.gov.tw/LTC/lp-6463-207.html]
+影音、平面文宣與活動 [https://1966.gov.tw/LTC/lp-6464-207.html]
+授權說明 [https://1966.gov.tw/LTC/np-7408-207.html]
+統計專區 [https://1966.gov.tw/LTC/np-6480-207.html]
+長期十年計畫3.0相關統計表 [https://1966.gov.tw/LTC/lp-7438-207.html]
+長期十年計畫2.0相關統計表 [https://1966.gov.tw/LTC/lp-6485-207.html]
+高齡及長期照顧統計/長期照顧類 [https://dep.mohw.gov.tw/dos/cp-5223-62358-113.html#_4.%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7]
+臺灣高齡健康與長照服務年報 [https://1966.gov.tw/LTC/lp-6487-207.html]
+長照服務滿意度調查 [https://1966.gov.tw/LTC/lp-6526-207.html]
+長照服務人員專區 [https://1966.gov.tw/LTC/np-6637-207.html]
+長照人員相關法規 [https://1966.gov.tw/LTC/np-6638-207.html]
+長照人員資格、認證與登錄 [https://1966.gov.tw/LTC/np-7606-207.html]
+長照人員訓練課程與進階課程 [https://1966.gov.tw/LTC/np-6641-207.html]
+長照人員繼續教育與積分 [https://1966.gov.tw/LTC/np-7607-207.html]
+長照人員繼續教育積分認可單位與開課單位 [https://1966.gov.tw/LTC/np-6640-207.html]
+地方政府辦理長照人員認證、補換發、更新認證申請聯絡資訊 [https://1966.gov.tw/LTC/np-6708-207.html]
+:::
+服務時間
+週一至週五 8:30-12:00 ｜ 13:30-17:30
+聯絡資訊
+長照專線1966
+衛生福利部總機電話：(02) 8590-6666
+衛生福利部地址：115204 台北市南港區忠孝東路 6 段 488 號
+政府網站資料開放宣告 [https://1966.gov.tw/ltc/cp-6476-70761-207.html]
+資訊安全與隱私權政策 [https://1966.gov.tw/ltc/cp-6476-70762-207.html]
+[https://accessibility.moda.gov.tw/Applications/Detail?category=20250826102534]
+[https://www.youtube.com/watch?v=nL3fz7w42b8]
+[https://twitter.com/MOHW_Taiwan]
+[https://www.mohw.gov.tw/cp-81-37724-1.html]
+[https://www.facebook.com/mohw.gov.tw/]
+Copyright©2022 衛生福利部版權所有
+回頁首
