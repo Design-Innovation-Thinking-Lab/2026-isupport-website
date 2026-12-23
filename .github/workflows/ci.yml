@@ -71,6 +71,9 @@ jobs:
       - name: Set up throwaway database
         run: npx prisma migrate deploy
       - name: Add sample content
+        # 照顧指南原文是授權教材，不在公開 repo 裡；自動檢查改用格式相同的假內容。
+        env:
+          SEED_CONTENT_DIR: e2e/fixtures/care-guide-sample
         run: |
           npx --yes tsx@4 prisma/seed.ts
           npx --yes tsx@4 prisma/seed-resources.ts

@@ -94,6 +94,8 @@ npm run db:seed
 npm run dev                    # http://localhost:3000
 ```
 
+還沒拿到照顧指南原文時，可以先用假內容建庫：`SEED_CONTENT_DIR=e2e/fixtures/care-guide-sample npm run db:seed`（6 個主題、12 篇，文字都是虛構的；GitHub 上的自動檢查也用這份）。
+
 瀏覽器測試（e2e）偵測到非本機資料庫會中止。
 
 ## 測試
