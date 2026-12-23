@@ -290,7 +290,7 @@ for (const width of [860, 900, 950, 1024, 1099]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     await expect(page.getByRole("button", { name: "開啟選單" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "免費註冊" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "免費註冊", exact: true })).toBeVisible();
     expect(await noSideScroll(page)).toBeLessThanOrEqual(0);
   });
 }
@@ -312,7 +312,7 @@ test("電腦寬度 1100px 的訪客，導覽列全部攤開、沒有漢堡選單
   await page.setViewportSize({ width: 1100, height: 800 });
   await page.goto("/");
   await expect(page.getByRole("button", { name: "開啟選單" })).toBeHidden();
-  const tab = await page.getByRole("link", { name: "免費註冊" }).boundingBox();
+  const tab = await page.getByRole("link", { name: "免費註冊", exact: true }).boundingBox();
   expect(tab!.x + tab!.width).toBeLessThanOrEqual(1100);
   expect(await noSideScroll(page)).toBeLessThanOrEqual(0);
 });
