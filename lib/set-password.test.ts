@@ -94,15 +94,23 @@ describe("completeSetPassword", () => {
     expect((await completeSetPassword(bad, 7, "long-enough")).status).toBe("invalid");
   });
 
-  it("refuses a token whose address or user was edited", async () => {
-    const [, signature] = token().split(".");
-    const forged = Buffer.from(
-      JSON.stringify({ userId: 7, email: "evil@example.com", expiresAt: Date.now() + 1000 })
-    ).toString("base64url");
-    expect((await completeSetPassword(`${forged}.${signature}`, 7, "long-enough")).status).toBe("invalid");
+  it("refuses a token with any part edited", async () => {
+    const raw = Buffer.from(token(), "base64url");
+    for (const index of [0, 12, raw.length - 1]) {
+      const edited = Buffer.from(raw);
+      edited[index] ^= 1;
+      const result = await completeSetPassword(edited.toString("base64url"), 7, "long-enough");
+      expect(result.status).toBe("invalid");
+    }
   });
 
-  it("refuses a token signed with another secret", async () => {
+  it("does not expose the address in the link", () => {
+    const signed = token();
+    expect(signed).toMatch(/^[A-Za-z0-9_-]+$/);
+    expect(Buffer.from(signed, "base64url").toString("latin1")).not.toContain("example.com");
+  });
+
+  it("refuses a token made with another secret", async () => {
     const signed = token();
     vi.stubEnv("AUTH_SECRET", "other-secret");
     expect((await completeSetPassword(signed, 7, "long-enough")).status).toBe("invalid");

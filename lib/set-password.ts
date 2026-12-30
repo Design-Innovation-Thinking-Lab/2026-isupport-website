@@ -7,37 +7,53 @@ import { sendSetPasswordEmail } from "@/lib/mailer";
 const TOKEN_TTL_MS = 60 * 60 * 1000;
 const TOKEN_PURPOSE = "set-password:v1";
 const MIN_PASSWORD_LENGTH = 8;
+const IV_BYTES = 12;
+const TAG_BYTES = 16;
 
 // Lets a signed-in account that has no password (created through LINE) add an
 // email address and a password.
 //
-// The link carries a signed token instead of a database row: the address must
-// not be written to the account before its owner opens the link, and the
-// existing token tables have no column for a pending address. The token needs
-// no "used" flag, because it only works while the account has no password.
+// The link carries an encrypted token instead of a database row: the address
+// must not be written to the account before its owner opens the link, and the
+// existing token tables have no column for a pending address. It is encrypted,
+// not only signed, because page addresses reach Google Analytics and server
+// logs. The token needs no "used" flag: it only works while the account has no
+// password.
 type TokenPayload = { userId: number; email: string; expiresAt: number };
 
-function sign(body: string) {
+function encryptionKey() {
   const secret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
   if (!secret) throw new Error("AUTH_SECRET is not set");
-  return crypto.createHmac("sha256", secret).update(`${TOKEN_PURPOSE}.${body}`).digest();
+  return Buffer.from(crypto.hkdfSync("sha256", secret, "", TOKEN_PURPOSE, 32));
 }
 
 export function createSetPasswordToken(userId: number, email: string, now = Date.now()) {
   const payload: TokenPayload = { userId, email, expiresAt: now + TOKEN_TTL_MS };
-  const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
-  return `${body}.${sign(body).toString("base64url")}`;
+  const iv = crypto.randomBytes(IV_BYTES);
+  const cipher = crypto.createCipheriv("aes-256-gcm", encryptionKey(), iv);
+  const encrypted = Buffer.concat([cipher.update(JSON.stringify(payload), "utf8"), cipher.final()]);
+  return Buffer.concat([iv, cipher.getAuthTag(), encrypted]).toString("base64url");
 }
 
 function readToken(token: string): TokenPayload | null {
-  const [body, signature, ...rest] = token.split(".");
-  if (!body || !signature || rest.length > 0) return null;
+  const raw = Buffer.from(token, "base64url");
+  if (raw.length <= IV_BYTES + TAG_BYTES) return null;
 
-  const expected = sign(body);
-  const actual = Buffer.from(signature, "base64url");
-  if (actual.length !== expected.length || !crypto.timingSafeEqual(actual, expected)) return null;
-
-  return JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as TokenPayload;
+  const decipher = crypto.createDecipheriv(
+    "aes-256-gcm",
+    encryptionKey(),
+    raw.subarray(0, IV_BYTES),
+    { authTagLength: TAG_BYTES }
+  );
+  decipher.setAuthTag(raw.subarray(IV_BYTES, IV_BYTES + TAG_BYTES));
+  try {
+    const body = raw.subarray(IV_BYTES + TAG_BYTES);
+    const json = Buffer.concat([decipher.update(body), decipher.final()]).toString("utf8");
+    return JSON.parse(json) as TokenPayload;
+  } catch {
+    // Edited, or made with another secret.
+    return null;
+  }
 }
 
 export type SetPasswordLinkStatus =
