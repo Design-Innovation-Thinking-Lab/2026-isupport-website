@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Noto_Sans_TC } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
-import GaClickTracker from "@/components/analytics/GaClickTracker";
+import SiteAnalytics from "@/components/analytics/SiteAnalytics";
 import "./globals.css";
 
 // Outfit: Latin decorative font (numbers, English labels)
@@ -57,8 +56,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
-        {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
-        {process.env.NEXT_PUBLIC_GA_ID && <GaClickTracker />}
+        {process.env.NEXT_PUBLIC_GA_ID && <SiteAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
       </body>
     </html>
   );

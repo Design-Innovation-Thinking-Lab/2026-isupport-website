@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const result = await requestSetPassword(userId, email, req.nextUrl.origin);
+  const result = await requestSetPassword(userId, email);
   switch (result.status) {
     case "no_user":
       return fail("請先登入", 401);

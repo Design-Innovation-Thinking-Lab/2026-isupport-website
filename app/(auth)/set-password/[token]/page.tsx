@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AuthCard from "@/components/auth/AuthCard";
+import HideTokenInUrl from "@/components/auth/HideTokenInUrl";
 import SetPasswordForm from "@/components/auth/SetPasswordForm";
 import { auth } from "@/lib/auth";
 import { checkSetPasswordLink } from "@/lib/set-password";
@@ -16,7 +17,7 @@ const UNAVAILABLE = {
   },
   invalid: {
     title: "連結無效",
-    body: "請確認打開的是最新一封信，或重新寄送驗證信。",
+    body: "請從信裡重新打開連結，或重新寄送驗證信。",
     link: { href: "/set-password", label: "重新寄送驗證信" },
   },
   expired: {
@@ -47,11 +48,19 @@ export default async function SetPasswordTokenPage({
     ? await checkSetPasswordLink(token, parseInt(session.user.id))
     : { status: "signed_out" as const };
 
-  if (result.status === "valid") return <SetPasswordForm token={token} email={result.email} />;
+  if (result.status === "valid") {
+    return (
+      <>
+        <HideTokenInUrl path="/set-password/link" />
+        <SetPasswordForm token={token} email={result.email} />
+      </>
+    );
+  }
 
   const content = UNAVAILABLE[result.status];
   return (
     <AuthCard title={content.title} center>
+      <HideTokenInUrl path="/set-password/link" />
       <p className="tw-alead">{content.body}</p>
       <p className="tw-afoot">
         <Link href={content.link.href}>{content.link.label}</Link>

@@ -56,6 +56,30 @@ function readToken(token: string): TokenPayload | null {
   }
 }
 
+// The site address comes from server settings: the request's own origin is taken
+// from headers the sender controls, and this link goes out by email.
+function siteUrl(): string | null {
+  const value = process.env.NEXTAUTH_URL || process.env.AUTH_URL;
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
+
+// Ignores letter case, because older rows may hold mixed-case addresses and the
+// database unique index is case-sensitive. The insensitive match can treat "_"
+// and "%" as wildcards, so its results are compared again here.
+async function isEmailUsedByAnother(email: string, userId: number) {
+  const candidates = await db.user.findMany({
+    where: { id: { not: userId }, emailAddress: { equals: email, mode: "insensitive" } },
+    select: { emailAddress: true },
+  });
+  return candidates.some((c) => c.emailAddress !== null && normalizeEmail(c.emailAddress) === email);
+}
+
 export type SetPasswordLinkStatus =
   | "valid"
   | "invalid"
@@ -88,7 +112,7 @@ export async function checkSetPasswordLink(
 
 // Always sends a link, even when email_verified_at is set: accounts created
 // through LINE get that timestamp without anyone having opened a link.
-export async function requestSetPassword(userId: number, rawEmail: string, baseUrl: string) {
+export async function requestSetPassword(userId: number, rawEmail: string) {
   const user = await db.user.findUnique({
     where: { id: userId },
     select: { passwordDigest: true, emailAddress: true },
@@ -102,8 +126,13 @@ export async function requestSetPassword(userId: number, rawEmail: string, baseU
     return { status: "different_email" as const };
   }
 
-  const owner = await db.user.findUnique({ where: { emailAddress: email }, select: { id: true } });
-  if (owner && owner.id !== userId) return { status: "email_taken" as const };
+  if (await isEmailUsedByAnother(email, userId)) return { status: "email_taken" as const };
+
+  const baseUrl = siteUrl();
+  if (!baseUrl) {
+    console.error("NEXTAUTH_URL 或 AUTH_URL 未設定，無法寄送設定密碼信");
+    return { status: "send_failed" as const };
+  }
 
   const url = new URL(`/set-password/${createSetPasswordToken(userId, email)}`, baseUrl).toString();
   const sent = await sendSetPasswordEmail(email, url);
@@ -120,6 +149,8 @@ export async function completeSetPassword(token: string, userId: number, passwor
   if (password.length < MIN_PASSWORD_LENGTH) return { status: "invalid_password" as const };
 
   const passwordDigest = await bcrypt.hash(password, 12);
+  // Checked again just before writing: the link may have been sent an hour ago.
+  if (await isEmailUsedByAnother(link.email, userId)) return { status: "email_taken" as const };
   try {
     // Conditional on the account still having no password and no other address,
     // so two submissions of the same link cannot both succeed.
@@ -136,7 +167,7 @@ export async function completeSetPassword(token: string, userId: number, passwor
     });
     return { status: updated.count === 1 ? ("success" as const) : ("has_password" as const) };
   } catch (error) {
-    // Someone else registered the address after the link was sent.
+    // Someone else registered the address between the check above and the write.
     if (isUniqueViolation(error)) return { status: "email_taken" as const };
     throw error;
   }

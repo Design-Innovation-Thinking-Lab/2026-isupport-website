@@ -63,7 +63,7 @@ describe("POST /api/auth/set-password/request", () => {
   ])("maps %s to %i", async (status, code) => {
     mocks.request.mockResolvedValue({ status });
     expect((await requestLink(post({ email: " A@Example.com" }))).status).toBe(code);
-    expect(mocks.request).toHaveBeenCalledWith(7, "a@example.com", "http://localhost");
+    expect(mocks.request).toHaveBeenCalledWith(7, "a@example.com");
   });
 });
 
