@@ -22,7 +22,7 @@ const TourOverlay = dynamic(() => import("@/components/onboarding/TourOverlay"),
  * 使用者正在填表的頁面不跳首次導覽（研究者 2026-11-19 定）：登入、註冊、忘記密碼、重設密碼、驗證信，
  * 以及加入研究 /join（受測者掃紙本 QR 後第一次登入就到這頁，導覽會蓋住綁定表單；2026-11-28 照同一前例加入）。
  */
-const FORM_PATHS = ["/login", "/register", "/forgot-password", "/reset-password", "/verify-email", "/join"];
+const FORM_PATHS = ["/login", "/register", "/forgot-password", "/reset-password", "/set-password", "/verify-email", "/join"];
 
 /** 這一頁不顯示首次導覽：首頁（由 TourModal 負責）、研究同意書、填表頁。 */
 export function isTourFreePath(pathname: string | null): boolean {

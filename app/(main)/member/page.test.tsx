@@ -56,6 +56,13 @@ describe("會員專區", () => {
 
   const html = async () => renderToStaticMarkup(await MemberPage());
 
+  it("沒有密碼的帳號看得到設定信箱和密碼的入口，有密碼的看不到", async () => {
+    mocks.findUnique.mockResolvedValue({ ...user(null), passwordDigest: null });
+    expect(await html()).toContain('href="/set-password"');
+    mocks.findUnique.mockResolvedValue({ ...user(null), passwordDigest: "digest" });
+    expect(await html()).not.toContain('href="/set-password"');
+  });
+
   it("沒登入的人被帶到登入頁，不查資料庫", async () => {
     mocks.auth.mockResolvedValue(null);
     await expect(MemberPage()).rejects.toThrow("REDIRECT:/login");

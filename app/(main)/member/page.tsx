@@ -170,6 +170,19 @@ export default async function MemberPage() {
           )}
         </section>
 
+        {/* 用 LINE 建立的帳號沒有密碼，可以在這裡加上信箱登入 */}
+        {!user.passwordDigest && (
+          <section className="tw-card" aria-labelledby="member-password-h">
+            <div className="tw-mhd">
+              <h2 id="member-password-h">信箱和密碼登入</h2>
+              <Link href="/set-password" className="tw-mlnk">
+                設定 →
+              </Link>
+            </div>
+            <p>這個帳號還沒有密碼。設定後，也可以用電子信箱和密碼登入。</p>
+          </section>
+        )}
+
         {/* LINE 小幫手：會員專屬，所有登入者都看得到（含研究受測者） */}
         <section className="tw-card" aria-labelledby="member-line-h">
           <div className="tw-mhd">

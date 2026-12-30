@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { sendPasswordResetEmail, sendVerificationEmail } from "@/lib/mailer";
+import { sendPasswordResetEmail, sendSetPasswordEmail, sendVerificationEmail } from "@/lib/mailer";
 
 describe("sendVerificationEmail", () => {
   afterEach(() => {
@@ -190,5 +190,35 @@ describe("sendPasswordResetEmail", () => {
 
     expect(errorSpy).toHaveBeenCalledWith("密碼重設信寄送失敗");
     expect(errorSpy.mock.calls.flat().join(" ")).not.toContain(rawToken);
+  });
+});
+
+describe("sendSetPasswordEmail", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it.each([
+    [{ ok: true, status: 200 }, true],
+    [{ ok: false, status: 403 }, false],
+  ])("reports whether the provider accepted the email (%#)", async (response, expected) => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("RESEND_API_KEY", "resend-test-key");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const fetchSpy = vi.fn().mockResolvedValue(response);
+    vi.stubGlobal("fetch", fetchSpy);
+    const url = "https://twisupport.com/set-password/token";
+
+    await expect(sendSetPasswordEmail("new@example.com", url)).resolves.toBe(expected);
+    expect(JSON.parse(fetchSpy.mock.calls[0][1].body).html).toContain(url);
+  });
+
+  it("reports failure when the API key is missing", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("RESEND_API_KEY", "");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(sendSetPasswordEmail("new@example.com", "https://x.test")).resolves.toBe(false);
   });
 });
