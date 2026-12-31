@@ -10,6 +10,8 @@ export const RATE_LIMITS = {
   verifyEmailResendPerIp: { limit: 10, windowSeconds: 60 * 60 },
   passwordResetRequestPerEmail: { limit: 3, windowSeconds: 60 * 60 },
   passwordResetRequestPerIp: { limit: 10, windowSeconds: 60 * 60 },
+  setPasswordPerUser: { limit: 5, windowSeconds: 60 * 60 },
+  setPasswordPerEmail: { limit: 3, windowSeconds: 60 * 60 },
   // 研究編號綁定：每個帳號 15 分鐘內最多 5 次嘗試（鍵 join:user:<userId>）
   joinBindPerUser: { limit: 5, windowSeconds: 15 * 60 },
   // 每個研究編號 24 小時內最多 10 次嘗試（鍵 join:study:<研究編號>），不分帳號。
